@@ -20,20 +20,38 @@ permissions:
   pull-requests: write
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Раннер выбирается ПЕРЕМЕННОЙ, а не зашит. `ubuntu-latest` существует только у
+    # GitHub: в организации со своими раннерами джоба с этим ярлыком просто висит в
+    # очереди и никогда не стартует. Задайте `vars.CI_RUNNER_LINUX` (Settings ->
+    # Secrets and variables -> Actions -> Variables) — и кит поедет на вашей машине.
+    # Обкатано на живом self-hosted стенде ии-среды, а не придумано.
+    runs-on: ${{ vars.CI_RUNNER_LINUX || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
+      # Python ставим ТОЛЬКО на раннерах GitHub. На своей машине `setup-python` уходит в
+      # tool cache по пути раннеров GitHub (`/Users/runner`), которого там нет, а `pip install`
+      # в системный python Ubuntu 24.04 запрещён (PEP 668, externally-managed-environment).
       - uses: actions/setup-python@v5
+        if: ${{ !vars.CI_RUNNER_LINUX }}
         with: {python-version: "3.12"}
       - run: pip install pyyaml
+        if: ${{ !vars.CI_RUNNER_LINUX }}
+      # На своём раннере предустановку не молчим, а ПРОВЕРЯЕМ: иначе первое падение случится
+      # глубже и невнятнее — так у ии-среды `net::ERR_CONNECTION_REFUSED` прятал отсутствие
+      # утилиты. Здесь причина названа сразу.
+      - name: Проверить python и pyyaml (свой раннер)
+        if: ${{ vars.CI_RUNNER_LINUX }}
+        run: |
+          python3 -c 'import sys, yaml; print("python", sys.version.split()[0], "· pyyaml", yaml.__version__)' \
+            || { echo "на раннере '${{ vars.CI_RUNNER_LINUX }}' нет python3 с pyyaml — поставьте их на машину раннера (кит ставить их в системный python не будет: PEP 668)"; exit 1; }
       - name: Сравнить версии parent-пакета
         id: ver
         run: |
           PARENT=$(python3 -c "import yaml; s=yaml.safe_load(open('.ai-ops.yaml'))['parent']['source']; print(s[4:] if s.startswith('git+') else s)")
           INSTALLED=$(python3 -c "import yaml; print(yaml.safe_load(open('.ai-ops.yaml'))['parent']['installed_version'])")
           AUTO=$(python3 -c "import yaml; print(str(yaml.safe_load(open('.ai-ops.yaml'))['parent'].get('auto_update', True)).lower())")
-          git clone --depth 1 "$PARENT" /tmp/ai-ops-kit
-          AVAILABLE=$(tr -d '[:space:]' < /tmp/ai-ops-kit/VERSION)
+          git clone --depth 1 "$PARENT" "$RUNNER_TEMP/ai-ops-kit"
+          AVAILABLE=$(tr -d '[:space:]' < "$RUNNER_TEMP/ai-ops-kit/VERSION")
           echo "installed=$INSTALLED available=$AVAILABLE auto_update=$AUTO event=${{ github.event_name }}"
           echo "installed=$INSTALLED" >> "$GITHUB_OUTPUT"
           echo "available=$AVAILABLE" >> "$GITHUB_OUTPUT"
@@ -44,9 +62,14 @@ jobs:
       - name: Пропуск (auto_update:false, запуск по расписанию)
         if: steps.ver.outputs.needs_update == 'true' && steps.ver.outputs.proceed != 'true'
         run: echo "Доступно обновление $INSTALLED -> $AVAILABLE, но parent.auto_update=false (опт-аут) и запуск по расписанию — PR не открывается. Запустите workflow вручную (Run workflow) или включите auto_update."
+      # `--in-place` ОБЯЗАТЕЛЕН здесь и появился вместе с F-022. Без него `update` при
+      # `parent.update_policy: pr` уходит в отдельную ветку сам — и этот workflow, который делает
+      # ветку и PR СЛЕДУЮЩИМ шагом, получил бы ветку в ветке и пустой diff. Флаг говорит: применяй
+      # на месте, PR открою я. Политика при этом соблюдена — просто другим механизмом, и здесь это
+      # видно, а не подразумевается.
       - name: Запустить ai-ops update
         if: steps.ver.outputs.proceed == 'true'
-        run: python3 /tmp/ai-ops-kit/installer/ai_ops.py update
+        run: python3 "$RUNNER_TEMP"/ai-ops-kit/installer/ai_ops.py update --in-place
       - name: Открыть PR с обновлением
         if: steps.ver.outputs.proceed == 'true'
         env:
