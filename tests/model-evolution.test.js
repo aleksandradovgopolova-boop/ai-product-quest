@@ -5,11 +5,12 @@ import {initial,load,select,submit,start,advance,recall,missions,activeMission,v
 import {LEGACY_V1_MISSION_ID,LEGACY_V2_CAMPAIGN} from '../dist/campaign-content.js';
 import {runCandidate} from '../dist/code-lab.js';
 import {runRaceSuite} from '../dist/quality-lab.js';
+import {runSimulation} from '../dist/simulation-evidence.js';
 
 const first=missions[0],second=missions[1],third=missions[2];
 const inserted={...first,id:'discovery.new',xp:25};
 const save=s=>JSON.stringify(s);
-const evidence={code:{A:runCandidate('A'),B:runCandidate('B')},qualityRace:{old:runRaceSuite('old'),fixed:runRaceSuite('fixed')}};
+const evidence={code:{A:runCandidate('A'),B:runCandidate('B')},qualityRace:{old:runRaceSuite('old'),fixed:runRaceSuite('fixed')},production:{unsafe:runSimulation('production','unsafe'),safe:runSimulation('production','safe')},launch:{baseline:runSimulation('launch','baseline'),candidate:runSimulation('launch','candidate')}};
 function finish(s,catalog=missions){
  s=start(s,catalog);
  while(s.view==='mission'){

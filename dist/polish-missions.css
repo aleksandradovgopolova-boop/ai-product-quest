@@ -194,3 +194,26 @@ body[data-view=duet] .layout{max-width:1120px}
  .successgrid .receipt[data-enter=true]>.rewardrow>.reward{animation:none}
  .missionhead .progress>i{transition:none}
 }
+/* Local scenario console: compact game controls, no card-within-card borders. */
+.simulation-panel{min-width:0;overflow-wrap:anywhere}
+.simulation-panel .variant-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.simulation-panel .variant-tabs button{flex:1 1 100px;min-width:0;white-space:normal}
+.simulation-count{font-size:.8rem;color:#e8c78f;font-variant-numeric:tabular-nums}
+.simulation-run{justify-self:start}
+.simulation-results{display:grid;gap:8px;min-width:0}
+.simulation-case{background:#30263a;border-radius:10px;padding:10px;display:grid;gap:8px;min-width:0}
+.simulation-case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;font-size:.85rem}
+.simulation-case.pass .simulation-case-head span{color:#b4dbcb}
+.simulation-case.fail .simulation-case-head span{color:#ffb1a8}
+.simulation-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.simulation-metrics span{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:.7rem;color:#cfc2d4}
+.simulation-metrics b{font-size:1.15rem;color:#f6e7d1;font-variant-numeric:tabular-nums}
+.simulation-case summary{font-size:.8rem;cursor:pointer;color:#e8c78f}
+.simulation-trace{padding-inline-start:19px;font-size:.75rem;line-height:1.5}
+.simulation-funnel{display:grid;gap:7px}
+.funnel-label{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:3px}
+.funnel-track{height:7px;border-radius:8px;background:#221e2b;overflow:hidden}
+.funnel-track i{display:block;height:100%;border-radius:8px;background:#e8c78f}
+.simulation-guard{font-size:.8rem;margin:0;color:#b4dbcb}
+.simulation-guard.bad{color:#ffb1a8}
+@media(max-width:390px){.simulation-metrics{gap:5px}.simulation-metrics b{font-size:1rem}}

@@ -1,5 +1,5 @@
 // Original scripted training episodes. All order events, logs and metrics below are synthetic.
-const q=(id,correct,ru,en)=>({id,optionIds:['opt-a','opt-b','opt-c'],correct,ru,en});
+const q=(id,correct,ru,en)=>({id,optionIds:['opt-a','opt-b','opt-c'],correct,ru,en,...(id==='contain-regression'?{demo:'production'}:{})});
 export const productionMissions=[
  {
   id:'production.environments',minutes:4,xp:10,

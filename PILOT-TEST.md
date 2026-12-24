@@ -1,4 +1,11 @@
 # Buildworld — закрытый пилот 25 декабря 2026 / closed pilot
+
+## Candidate update — v0.24.0 (2026-12-24)
+
+Current candidate: ZOE & ZERO, 18 missions in six chapters, 54 decisions, 180 XP, 18 recall tasks and optional personal project drafts. Production and launch exercises are simulated, not real deployments or analytics. Guest progress is local; account sync is a separate opt-in flow awaiting real OAuth configuration. Three flexible days are suggested, not three additional playable missions. The historical v0.8 pilot instructions below refer to an earlier private build and its 9-mission scope.
+
+QA: Node route checks cover both languages, evidence gates, wrong answers, serialized checkpoints, XP and mastery. The old browser harness generated invalid v3 fixtures with an empty earned ledger; fixed the two fixtures to use v2 migration, and added valid v3 ledger fixtures for the new labs. Browser execution was attempted with installed Playwright, but Chromium executable was missing; the isolated remote browser could not connect to the local preview. No responsive/visual sign-off, real account test or participant test is claimed. Repeat the loopback harness at all listed viewport sizes when a browser is available; do not run the harness on the published origin.
+
 **Кандидат:** First Playable 0.8.0 (перед тестом зафиксировать фактически развёрнутую версию и commit, не подменять измерения целями). **Статус:** план и критерии приёмки; результатов пользовательского тестирования пока нет.
 
 ## 1. Цель и допустимый объём
