@@ -1,0 +1,4 @@
+# Source and reference art
+- founder-workshop.png — original generated Buildworld art (2026-12-24). Reference was the game's existing duet-highfive.webp. Brief: new studio location, Zoe and Zero collaborate with prototype card, exact appearance, matte twilight animation style, no text/branding. Runtime derivative founder-workshop.webp (960×540) produced by FFmpeg/libwebp quality 81; use source for future edits, never upscale the derivative. Generated still, not a rig.
+- reference/intro-camera.webp and reference/intro-wave.webp — prior standalone alpha plates moved from runtime distribution, preserved byte-for-byte for continuity review. They are not current playable animation layers.
+- Older runtime assets are canonical reference inputs where originals are not available in this checkout. Do not claim they are editable master rigs or establish unverified provenance.

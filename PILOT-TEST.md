@@ -119,3 +119,9 @@ Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a nor
 - Chapter handoff opens only on an explicit action after a chapter receipt; Escape returns to the map, with no XP change. No new progress gate.
 - Ring/glasses contextual poses (generated original art; only consistent cells used) and companion dialogue. Headphones retains approved art. Three generated SFX edits, selected on deliberate gadget actions. No new music.
 - Full character rigs, human playtesting and subjective audio mix review are not represented by these tests.
+
+### v0.17.0 — solo founder workshop and art pipeline
+- 86/86 module tests, 1,296/1,296 local browser assertions, six viewports × RU/EN (muted, reduced-motion campaign regression). New checks cover draft board counts, challenge wrong/correct/replay, zero XP or artifact mutations, catalog metadata and reduced-motion computed CSS.
+- Opened internal Asset Studio and inspected actual stage screenshot at high-five start and settled pose; toggle showed static reduced-motion pose. Bodies and face displayed, no screenshot proof of frame-accurate palm contact. Legacy fractional Zero atlas and inconsistent separate room stills remain tracked visual debt.
+- New scope illustration is a separate studio scene, not a new room angle. Raw generation source preserved outside dist. Two unused old alpha plates moved outside dist byte-for-byte, so not fetched or packaged as runtime assets; no references in shipping code.
+- Asset integrity check and generated motion CSS freshness check pass. No measured real-device load time or actual user playtest; no new audio or full skeletal rig.

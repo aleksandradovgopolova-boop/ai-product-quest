@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "canonical": {
+    "cover": "cover.webp",
+    "world": "world.webp",
+    "introRoom": "intro-room.webp",
+    "baseRoom": "duet-stage.webp",
+    "zoePortrait": "zoe.webp",
+    "zeroPortrait": "zero-body.webp",
+    "zoeWalk": "zoe-walk.webp",
+    "zeroWalk": "zero-walk.webp",
+    "wearables": "wearables.webp",
+    "dock": "dock-items.webp",
+    "music": "audio/blue-hour.mp3"
+  },
+  "budgets": {
+    "totalBytes": 4000000,
+    "openingBytes": 800000,
+    "openingAssets": [
+      "cover.webp",
+      "intro-room.webp",
+      "zoe-walk.webp",
+      "zero-walk.webp"
+    ]
+  },
+  "assets": [
+    {
+      "path": "audio/artifact.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "8b27da1084480f4db110a3a355629f493be649d52d424832946f080e27395f61"
+    },
+    {
+      "path": "audio/blue-hour.mp3",
+      "kind": "music",
+      "maxBytes": 200000,
+      "sha256": "c5731efe538554815748253b071c13c1d36a29dab500a54c2203f66a39adc780"
+    },
+    {
+      "path": "audio/camera.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "5d6c407e6601abb251d32c7e51e004438ec0402d8549f55b12f7230adc9e729e"
+    },
+    {
+      "path": "audio/correct.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "e67d325dadeabb200e3981ef8fa4d1baa9853c4aacfb7e3c77f803c828c9efd7"
+    },
+    {
+      "path": "audio/glasses.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "9b5504de6edc7f36d3a3042104e276b463adc9d7ae58be2b6f5efbf654b8ff0f"
+    },
+    {
+      "path": "audio/headphones.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "d20cfae60bd9c0d1eb833261ca5e1dab09ba4e2ecbc69a007d2807dcdbe679bd"
+    },
+    {
+      "path": "audio/retry.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "4425a4a40688123f5fefdebcd2110b8a0d2d3279be9a04def35313bb9f25c3da"
+    },
+    {
+      "path": "audio/ring.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "7662f639222c67a3afb6ce0a60eb215d7d80840fb30cb65fc8c89d95a5db579d"
+    },
+    {
+      "path": "audio/select.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "21dd77043bd87a8afaa69fe0c476f94708f47a0a061547b6ed3068763fd83773"
+    },
+    {
+      "path": "audio/success.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "e89b0bac8084798921d85088ee325932e4c0e0a466a164ee43fe94ff785c3161"
+    },
+    {
+      "path": "audio/zero.mp3",
+      "kind": "effect",
+      "maxBytes": 16000,
+      "sha256": "ff1215578ea922faa8dbcdfc656885e448316892b600853b5505f2f20dff7640"
+    },
+    {
+      "path": "cover.webp",
+      "kind": "scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 140000,
+      "sha256": "86b13f27ed3b67660dcee79e85bef32a0f9d4407dab1bed0bdd3c69d4e786a16"
+    },
+    {
+      "path": "dock-items.webp",
+      "kind": "atlas",
+      "width": 768,
+      "height": 512,
+      "alpha": true,
+      "maxBytes": 80000,
+      "sha256": "bb041f8a672632e47bed6ea36afbb68f3af756f052ae15ec996b671f3616a3d3",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frames": [
+          "map",
+          "codex",
+          "practice",
+          "project",
+          "gear",
+          "unused"
+        ],
+        "edgeTolerancePixels": 0
+      }
+    },
+    {
+      "path": "duet-headphones.webp",
+      "kind": "scene",
+      "width": 1670,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 200000,
+      "sha256": "c294c0a2ac80ab762f4360aaa257cf858695efe69464dc596ff1e072ed028d28"
+    },
+    {
+      "path": "duet-highfive.webp",
+      "kind": "scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 200000,
+      "sha256": "ad307e3a67af3265e19746662177942e5229bccfcbc1d19f5ca0d6f478f1103a"
+    },
+    {
+      "path": "duet-stage.webp",
+      "kind": "scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 220000,
+      "sha256": "9bca730d659e25f7ad22aa2bc2557a1903c290ea883749e6ce3875aa724e0cfe"
+    },
+    {
+      "path": "duet-support.webp",
+      "kind": "scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 200000,
+      "sha256": "164056512c3442dc522381ae38f292393136ad5c359c338f7ee8477112c2ede0"
+    },
+    {
+      "path": "founder-workshop.webp",
+      "kind": "scene",
+      "width": 960,
+      "height": 540,
+      "alpha": false,
+      "maxBytes": 100000,
+      "sha256": "7c611299d68bf2b6aa6727d65329aa5d8319533a15d5cad48457ff0d50c92895"
+    },
+    {
+      "path": "intro-room.webp",
+      "kind": "scene",
+      "width": 1671,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 190000,
+      "sha256": "7c4026837a2088af2793aa67432b743dd9de4c6f780df97170b82ef5a169a6ce"
+    },
+    {
+      "path": "story-hero.webp",
+      "kind": "scene",
+      "width": 1672,
+      "height": 941,
+      "alpha": false,
+      "maxBytes": 170000,
+      "sha256": "ee3f9fca6f3fb1727bef19627a5be50c14e0566f7f34c677af0b463f7d787f7b"
+    },
+    {
+      "path": "wearables.webp",
+      "kind": "atlas",
+      "width": 768,
+      "height": 512,
+      "alpha": true,
+      "maxBytes": 90000,
+      "sha256": "d5ea7e1e5ea45bed668ce604a5a6c3e8b7624ba2d0062d3529fd7c5a4052f6f7",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frames": [
+          "ring-folded",
+          "glasses-folded",
+          "headphones-folded",
+          "ring-deployed",
+          "glasses-deployed",
+          "headphones-deployed"
+        ],
+        "edgeTolerancePixels": 0
+      }
+    },
+    {
+      "path": "world.webp",
+      "kind": "scene",
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "maxBytes": 360000,
+      "sha256": "536a135d558b3d21fb1f08bebc98baa9b5077d4d00904fdece5c5b8bfde84901"
+    },
+    {
+      "path": "zero-body.webp",
+      "kind": "portrait",
+      "width": 1312,
+      "height": 1199,
+      "alpha": true,
+      "maxBytes": 120000,
+      "sha256": "ed2c085565c0af60ffb382e3ef1ecdc14d3ee857e182c26e7b3d75012d249b43"
+    },
+    {
+      "path": "zero-walk.webp",
+      "kind": "atlas",
+      "width": 1774,
+      "height": 887,
+      "alpha": true,
+      "maxBytes": 300000,
+      "sha256": "d49f42d1d5f88b27f2dd6b8e16bb4dedb76a332ad68691665dd39e1cf6d3ae6b",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frames": [
+          "walk-1",
+          "walk-2",
+          "walk-3",
+          "walk-4",
+          "idle",
+          "wave",
+          "laugh",
+          "highfive"
+        ],
+        "edgeTolerancePixels": 0.5
+      }
+    },
+    {
+      "path": "zoe-celebrate.webp",
+      "kind": "portrait",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "maxBytes": 120000,
+      "sha256": "bdfc2a14079607b32006979a983455d6bc8788fe29d08236d6fbd1b11141a751"
+    },
+    {
+      "path": "zoe-think.webp",
+      "kind": "portrait",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "maxBytes": 120000,
+      "sha256": "2ca9ed03dbbcd495aedf653b9a9e53d5a198a864def66aa3fe486dac502cea07"
+    },
+    {
+      "path": "zoe-walk.webp",
+      "kind": "atlas",
+      "width": 1536,
+      "height": 1024,
+      "alpha": true,
+      "maxBytes": 280000,
+      "sha256": "056b68bef7dd45050ad29637cce09dc523945644271b8dc69b9e8277c718ec66",
+      "grid": {
+        "columns": 4,
+        "rows": 2,
+        "frames": [
+          "walk-1",
+          "walk-2",
+          "walk-3",
+          "walk-4",
+          "idle",
+          "wave",
+          "laugh",
+          "highfive"
+        ],
+        "edgeTolerancePixels": 0
+      }
+    },
+    {
+      "path": "zoe-wearables.webp",
+      "kind": "atlas",
+      "width": 900,
+      "height": 600,
+      "alpha": true,
+      "maxBytes": 130000,
+      "sha256": "9b835d5bd4155e642de1553ab4babe54c3d2dffe750a10925dea1867553d4495",
+      "grid": {
+        "columns": 3,
+        "rows": 2,
+        "frames": [
+          "ring",
+          "glasses",
+          "unused-headphone",
+          "ring-action",
+          "glasses-action",
+          "unused-headphone-action"
+        ],
+        "edgeTolerancePixels": 0
+      }
+    },
+    {
+      "path": "zoe.webp",
+      "kind": "portrait",
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "maxBytes": 120000,
+      "sha256": "9db6a140f19f5733fc31a868922a685a604df718de040e7f4c42c0669267431b"
+    }
+  ]
+}

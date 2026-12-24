@@ -1,3 +1,4 @@
+import {renderMotionActor} from './motion-catalog.js';
 // Optional, non-graded visit to the duo's Base. Never writes mission state or XP.
 const pair=(ru,en)=>Object.freeze({ru,en});
 const beats=Object.freeze({
@@ -66,8 +67,8 @@ export function renderDuet({locale,sceneState}={}){
   </div>
   <div class="duet-visuals">
     <div class="duet-stage duet-beat-${current.beat}" data-beat="${current.beat}" data-motion="${beat.motion}" data-revision="${current.revision}" aria-label="${esc(beat.title[lang])}">
-      <div class="duet-actor zoe-actor" data-motion="${beat.zoeMotion}" role="img" aria-label="${L('Зои','Zoe')}"></div>
-      <div class="duet-actor zero-actor" data-motion="${beat.zeroMotion}" role="img" aria-label="${L('Зеро','Zero')}"></div>
+      ${renderMotionActor({actor:'zoe',motion:beat.zoeMotion,locale:lang})}
+      ${renderMotionActor({actor:'zero',motion:beat.zeroMotion,locale:lang})}
     </div>
     ${beat.art?`<figure class="duet-interlude"><img src="${beat.art}" alt="${esc(beat.artAlt[lang])}" width="1600" height="900" loading="eager" decoding="async"></figure>`:''}
   </div>
