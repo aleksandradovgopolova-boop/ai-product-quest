@@ -15,6 +15,35 @@ function configOf(config){
   return {url:u.origin,key:config.publishableKey};
  }catch{return null}
 }
+// Supabase-hosted social sign-in via /authorize and /token?grant_type=pkce.
+// The Auth server validates provider OAuth state; S256 binds the returned
+// authorization code to this initiating tab. Do not accept implicit tokens.
+const OAUTH_PROVIDERS=new Set(['google','github']);
+const OAUTH_ATTEMPT_TTL_MS=30*60*1000;
+const AUTH_URL_KEYS=['code','sb_flow_id','state','error','error_code','error_description','access_token','refresh_token','provider_token','provider_refresh_token','expires_in','expires_at','token_type','type'];
+const AUTH_MARKERS=['code','sb_flow_id','error','error_code','error_description','access_token','refresh_token','provider_token','provider_refresh_token'];
+const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+function pageUrl(value){
+ try{
+  const url=new URL(typeof value==='string'?value:value?.href);
+  const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+  if(url.username||url.password||!(url.protocol==='https:'||url.protocol==='http:'&&local))return null;
+  return url;
+ }catch{return null}
+}
+const cleanPage=url=>url.origin+url.pathname;
+function oauthCallback(url){
+ const query=url.searchParams,fragment=new URLSearchParams(url.hash.slice(1));
+ const has=params=>AUTH_MARKERS.some(key=>params.has(key));
+ if(!has(query)&&!has(fragment))return null;
+ const clean=new URL(url.href);
+ for(const key of AUTH_URL_KEYS)clean.searchParams.delete(key);
+ if(has(fragment))clean.hash='';
+ const tokens=AUTH_URL_KEYS.filter(key=>key.endsWith('token'));
+ const invalid=has(fragment)||tokens.some(key=>query.has(key))||query.getAll('code').length!==1||query.has('error')||query.has('error_code')||query.has('error_description');
+ const code=invalid?null:query.get('code');
+ return {clean:clean.href,code:typeof code==='string'&&code.length>0&&code.length<=2048?code:null,cancelled:query.has('error')||fragment.has('error')};
+}
 const isRecord=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const userOf=u=>isRecord(u)&&typeof u.id==='string'&&u.id?{id:u.id,email:typeof u.email==='string'?u.email:''}:null;
 const storageRecord=raw=>{
@@ -32,10 +61,17 @@ function rowOf(data){
  return isRecord(data)?data:undefined;
 }
 
-export function createAccountClient({config=accountConfig,fetchImpl=globalThis.fetch?.bind(globalThis),storage=()=>globalThis.localStorage,locks=globalThis.navigator?.locks,now=()=>Date.now(),idFactory=()=>globalThis.crypto.randomUUID()}={}){
+export function createAccountClient({config=accountConfig,fetchImpl=globalThis.fetch?.bind(globalThis),storage=()=>globalThis.localStorage,locks=globalThis.navigator?.locks,now=()=>Date.now(),idFactory=()=>globalThis.crypto.randomUUID(),sessionStorage=()=>globalThis.sessionStorage,location=()=>globalThis.location,history=()=>globalThis.history,crypto=globalThis.crypto}={}){
  const settings=configOf(config),configured=!!settings&&typeof fetchImpl==='function';
  const storageKey=settings?'buildworld.auth.refresh.v1.'+settings.url:'';
+ const attemptKey=settings?'buildworld.auth.oauth.v1.'+settings.url:'';
  let current=null,pending=Promise.resolve(),restoreBlocked=false;
+ const getSessionStorage=()=>typeof sessionStorage==='function'?sessionStorage():sessionStorage;
+ const getLocation=()=>typeof location==='function'?location():location;
+ const getHistory=()=>typeof history==='function'?history():history;
+ const canOAuth=()=>{
+  try{return configured&&!!pageUrl(getLocation())&&typeof crypto?.getRandomValues==='function'&&typeof crypto?.subtle?.digest==='function'&&typeof getSessionStorage()?.getItem==='function'&&typeof getSessionStorage()?.setItem==='function'&&typeof getSessionStorage()?.removeItem==='function'&&typeof getHistory()?.replaceState==='function'}catch{return false}
+ };
  const publicSession=()=>current?{user:{...current.user},persistent:current.persistent}:null;
  const getStorage=()=>typeof storage==='function'?storage():storage;
  const canRemember=()=>{
@@ -114,8 +150,60 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
   if(!result.ok)return result;const row=rowOf(result.data);
   return row===null?good(null):row&&row.user_id===current?.user.id&&row.game_id===id&&Number.isSafeInteger(row.revision)&&row.revision>0&&row.revision<=2147483647&&isRecord(row.campaign)&&isRecord(row.project)?good(row):fail('error');
  };
+ async function adoptSession(value,remember){
+   const next=parsedSession(value,now);if(!next)return fail('error');
+   current=next;restoreBlocked=false;
+   if(remember&&canRemember()){
+    try{return await withLock(()=>{
+     // Do not overwrite a session belonging to an unrelated existing tab.
+     if(readRecord()!==null)return good(publicSession(),{warning:'persistence_unavailable'});
+     next.owner=idFactory();persist(next);next.persistent=true;return good(publicSession());
+    })}catch{discardIfOwned(next.owner);next.owner=null;next.persistent=false;return good(publicSession(),{warning:'persistence_unavailable'})}
+   }
+   return good(publicSession(),remember?{warning:'persistence_unavailable'}:{});
+ }
  return {
-  configured,get canRemember(){return canRemember()},session:publicSession,
+  configured,get canRemember(){return canRemember()},get canOAuth(){return canOAuth()},session:publicSession,
+  beginOAuth(provider,{remember=false}={}){return sequential(async()=>{
+   if(!configured)return fail('not_configured');
+   if(!OAUTH_PROVIDERS.has(provider)||current)return fail('invalid');
+   if(!canOAuth())return fail('oauth_unavailable');
+   try{
+    const page=pageUrl(getLocation());
+    const destination=cleanPage(page);
+    const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));
+    const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    const attempt={v:1,provider,verifier,redirect:destination,created:now(),remember:remember===true};
+    const storage=getSessionStorage();
+    const raw=JSON.stringify(attempt);
+    storage.setItem(attemptKey,raw);
+    if(storage.getItem(attemptKey)!==raw)return fail('oauth_unavailable');
+    const authorize=new URL(settings.url+'/auth/v1/authorize');
+    authorize.search=new URLSearchParams({provider,redirect_to:destination,code_challenge:challenge,code_challenge_method:'s256'});
+    return good({url:authorize.href});
+   }catch{return fail('oauth_unavailable')}
+  })},
+  completeOAuth(){return sequential(async()=>{
+   let page,callback;try{page=pageUrl(getLocation());callback=page&&oauthCallback(page)}catch{}
+   if(!callback)return good(null,{handled:false});
+   const done=result=>({...result,handled:true});
+   // Strip auth data before any async exchange or UI error. If we cannot
+   // safely clean the URL, refuse to complete the authorization.
+   try{const h=getHistory();h.replaceState(h.state,'',callback.clean)}catch{return done(fail('oauth_unavailable'))}
+   if(!configured)return done(fail('not_configured'));
+   let attempt;
+   try{
+    const storage=getSessionStorage(),raw=storage.getItem(attemptKey);
+    storage.removeItem(attemptKey);
+    if(storage.getItem(attemptKey)!==null)return done(fail('oauth_unavailable'));
+    attempt=JSON.parse(raw);
+   }catch{return done(fail('oauth_unavailable'))}
+   if(!isRecord(attempt)||attempt.v!==1||!OAUTH_PROVIDERS.has(attempt.provider)||typeof attempt.verifier!=='string'||!/^[-_A-Za-z0-9]{43}$/.test(attempt.verifier)||attempt.redirect!==cleanPage(page)||!Number.isFinite(attempt.created)||attempt.created>now()||now()-attempt.created>OAUTH_ATTEMPT_TTL_MS||typeof attempt.remember!=='boolean'||current)return done(fail('invalid'));
+   if(!callback.code)return done(fail(callback.cancelled?'oauth_cancelled':'invalid'));
+   const result=await request('/auth/v1/token?grant_type=pkce',{method:'POST',body:{auth_code:callback.code,code_verifier:attempt.verifier}});
+   if(!result.ok)return done(result);
+   return done(await adoptSession(result.data,attempt.remember));
+  })},
   async requestOtp(email){
    const e=emailValue(email);if(!validEmail(e))return fail('invalid');
    const result=await request('/auth/v1/otp',{method:'POST',body:{email:e,create_user:true}});
@@ -126,22 +214,15 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
    if(!validEmail(e)||!/^\d{6,10}$/.test(token)||current)return fail('invalid');
    const result=await request('/auth/v1/verify',{method:'POST',body:{type:'email',email:e,token}});
    if(!result.ok)return result;
-   const next=parsedSession(result.data,now);if(!next)return fail('error');
-   current=next;restoreBlocked=false;
-   if(remember&&canRemember()){
-    try{return await withLock(()=>{
-     // Do not overwrite a session belonging to an unrelated existing tab.
-     if(readRecord()!==null)return good(publicSession(),{warning:'persistence_unavailable'});
-     next.owner=idFactory();persist(next);next.persistent=true;return good(publicSession());
-    })}catch{discardIfOwned(next.owner);next.owner=null;next.persistent=false;return good(publicSession(),{warning:'persistence_unavailable'})}
-   }
-   return good(publicSession(),remember?{warning:'persistence_unavailable'}:{});
+   try{getSessionStorage().removeItem(attemptKey)}catch{}
+   return adoptSession(result.data,remember);
   })},
   restore(){return sequential(async()=>{
    if(!configured)return fail('not_configured');if(current)return ensure();if(restoreBlocked||!canRemember())return good(null);
    try{return await withLock(async()=>{const stored=readRecord();if(stored===undefined)return fail('error');if(!stored)return good(null);return rotate(stored.refresh_token,{owner:stored.owner})})}catch{return fail('error')}
   })},
   signOut(){return sequential(async()=>{
+   try{getSessionStorage().removeItem(attemptKey)}catch{}
    if(!current)return good();
    const prior=current;restoreBlocked=true;
    // Server logout is local scope, not a global sign-out of all devices.

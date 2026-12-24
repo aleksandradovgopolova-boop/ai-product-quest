@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCloudSave} from '../dist/cloud-save.js';
+import {createAccountDraftStore} from '../dist/account-drafts.js';
 const gameId='product-engineering';
 const campaign=n=>({v:3,n}),project=n=>({v:2,n});
 const row=(revision,n,user_id='user-a')=>({game_id:gameId,revision,campaign:campaign(n),project:project(n),user_id});
@@ -70,4 +71,47 @@ test('network timeout may have committed: reverting to old baseline still requir
  assert.equal(cloud.status,'error');assert.equal(cloud.dirty,true);
  const retry=cloud.flush();await tick();assert.equal(calls.length,2);assert.equal(calls[1].input.expectedRevision,1);assert.equal(calls[1].input.campaign.n,1);
  calls[1].resolve({ok:false,status:'conflict',code:'40001'});assert.equal(await retry,false);assert.equal(cloud.status,'conflict');
+});
+
+function localFixture(){
+ const map=new Map();
+ const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ const store=createAccountDraftStore({gameId,storage,validate:s=>s.campaign.v===3&&s.project.v===2});
+ const attach=(cloud,remote,ownerId='user-a',remember=true)=>cloud.attach(remote,{ownerId,draftStore:store.open(ownerId),remember});
+ return {store,attach};
+}
+test('durable queue survives reload, resumes same revision, and clears only after acknowledged save',async()=>{
+ const {store,attach}=localFixture();
+ let f=setup();attach(f.cloud,row(4,1));f.cloud.enqueue(campaign(2),project(2));
+ assert.equal(f.cloud.durable,true);assert.equal(store.open('user-a').read().value.baseRevision,4);
+ await tick();f.calls[0].reject(Error('offline'));await tick();
+ f.cloud.detach();f=setup();assert.deepEqual(attach(f.cloud,row(4,1)),{campaign:campaign(2),project:project(2)});
+ await tick();assert.equal(f.calls[0].input.expectedRevision,4);
+ f.cloud.enqueue(campaign(3),project(3));success(f.calls[0]);await tick();
+ assert.equal(store.open('user-a').read().value.baseRevision,5);assert.equal(f.calls[1].input.campaign.n,3);
+ success(f.calls[1]);await tick();assert.equal(store.open('user-a').read().status,'missing');assert.equal(f.cloud.dirty,false);
+});
+test('recovery of stale local copy never writes; explicit discard clears only this owner',async()=>{
+ const {store,attach}=localFixture();let f=setup();attach(f.cloud,row(4,1));f.cloud.enqueue(campaign(2),project(2));f.cloud.detach();
+ f=setup();assert.deepEqual(attach(f.cloud,row(5,8)),{campaign:campaign(2),project:project(2)});
+ assert.equal(f.cloud.status,'conflict');assert.equal(f.cloud.durable,true);assert.equal(await f.cloud.flush(),false);assert.equal(f.calls.length,0);
+ f.cloud.enqueue(campaign(7),project(7));assert.equal(store.open('user-a').read().value.baseRevision,4);
+ const other=setup();assert.deepEqual(attach(other.cloud,row(2,9,'user-b'),'user-b'),{campaign:campaign(9),project:project(9)});
+ assert.equal(other.cloud.dirty,false);
+ assert.equal(f.cloud.discardPending(),true);assert.equal(store.open('user-a').read().status,'missing');
+});
+test('ambiguous committed write is recognized without sending a duplicate revision',async()=>{
+ const {store,attach}=localFixture();let f=setup();attach(f.cloud,row(4,1));f.cloud.enqueue(campaign(2),project(2));f.cloud.detach();
+ f=setup();assert.deepEqual(attach(f.cloud,row(5,2)),{campaign:campaign(2),project:project(2)});
+ await tick();assert.equal(f.calls.length,0);assert.equal(store.open('user-a').read().status,'missing');assert.equal(f.cloud.status,'clean');
+});
+test('simultaneous tab local draft cannot be overwritten or discarded by stale handle',async()=>{
+ const {store,attach}=localFixture();const a=setup(),b=setup();attach(a.cloud,row(4,1));attach(b.cloud,row(4,1));
+ a.cloud.enqueue(campaign(2),project(2));assert.equal(b.cloud.enqueue(campaign(3),project(3)),false);
+ assert.equal(b.cloud.status,'conflict');assert.equal(b.cloud.discardPending(),false);assert.equal(store.open('user-a').read().value.campaign.n,2);
+ await tick();assert.equal(b.calls.length,0);
+});
+test('non-remembered account keeps pending only in memory, first save is bound to authenticated owner',async()=>{
+ const {store,attach}=localFixture();const f=setup();attach(f.cloud,null,'user-a',false);f.cloud.enqueue(campaign(1),project(1));assert.equal(f.cloud.durable,false);
+ assert.equal(store.open('user-a').read().status,'missing');await tick();success(f.calls[0],1,'user-b');await tick();assert.equal(f.cloud.status,'invalid');
 });

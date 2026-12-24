@@ -1,0 +1,134 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createAccountDraftStore} from '../dist/account-drafts.js';
+import {initial,validateCampaignRecord} from '../dist/model.js';
+import {initialProject,validateProjectRecord} from '../dist/project.js';
+
+const gameId='product-engineering';
+const owner='user-a';
+const validate=s=>s.campaign.v===3&&s.project.v===2;
+const pending=(n=1,baseRevision=2)=>({baseRevision,campaign:{v:3,n},project:{v:2,n}});
+function fixture(){
+ const values=new Map();let denied=false,quota=false,removeDenied=false,writes=0,clears=0;
+ const storage={
+  getItem(key){if(denied)throw Error('access');return values.get(key)??null},
+  setItem(key,value){if(quota){const e=Error('full');e.name='QuotaExceededError';throw e}writes++;values.set(key,value)},
+  removeItem(key){if(removeDenied)throw Error('access');clears++;values.delete(key)}
+ };
+ const store=options=>createAccountDraftStore({storage,gameId,validate,...options});
+ return {values,store,key:()=>[...values.keys()][0],deny:v=>{denied=v},quota:v=>{quota=v},denyRemove:v=>{removeDenied=v},writes:()=>writes,clears:()=>clears};
+}
+
+test('explicit read enables durable, versioned account snapshots; successful writes never retain top-level credentials',()=>{
+ const f=fixture(),draft=f.store().open(owner),value=pending();
+ assert.equal(draft.save(value).status,'blocked');
+ assert.equal(draft.clear().status,'blocked');
+ assert.deepEqual(draft.read(),{ok:true,status:'missing',value:null,canWrite:true});
+ assert.equal(draft.save({...value,refresh_token:'secret',access_token:'secret'}).status,'saved');
+ assert.equal(f.values.size,1);
+ assert.doesNotMatch([...f.values.values()][0],/secret|token/);
+ value.campaign.n=99;
+ const recovered=f.store().open(owner).read();
+ assert.deepEqual(recovered.value,pending());
+ assert.equal(draft.save(pending()).status,'unchanged');
+ assert.equal(f.writes(),1);
+ assert.equal(draft.clear().status,'cleared');
+ assert.equal(f.store().open(owner).read().status,'missing');
+ assert.equal(draft.clear().status,'unchanged');
+ assert.equal(f.clears(),1);
+});
+
+test('owner, game and backend namespace scopes remain independent; guest keys never touched',()=>{
+ const f=fixture(),a=f.store().open(owner);
+ f.values.set('guest-progress','guest');
+ a.read();a.save(pending());
+ for(const other of [f.store().open('user-b'),f.store({gameId:'dex'}).open(owner),f.store({namespace:'another-backend'}).open(owner)]){
+  assert.equal(other.read().status,'missing');
+  assert.equal(other.save(pending(9)).status,'saved');
+ }
+ assert.deepEqual(a.read().value,pending());
+ assert.equal(a.clear().status,'cleared');
+ assert.equal(f.values.get('guest-progress'),'guest');
+ assert.equal(f.values.size,4);
+});
+
+test('different tabs cannot update or delete newer drafts after reading a stale snapshot',()=>{
+ const f=fixture(),a=f.store().open(owner),b=f.store().open(owner);
+ a.read();a.save(pending());
+ b.read();a.save(pending(2));
+ assert.equal(b.clear().status,'conflict');
+ assert.equal(b.save(pending(3)).status,'conflict');
+ assert.deepEqual(f.store().open(owner).read().value,pending(2));
+ assert.equal(b.read().status,'ok'); // caller's explicit reconciliation
+ assert.equal(b.save(pending(3,3)).status,'saved');
+ assert.equal(a.save(pending(2)).status,'conflict'); // compare before noop
+ assert.equal(b.clear().status,'cleared');
+ assert.equal(a.clear().status,'conflict');
+});
+
+test('missing baseline compares even before a no-op; external deletion is a conflict',()=>{
+ const f=fixture(),a=f.store().open(owner),b=f.store().open(owner);
+ a.read();b.read();
+ b.save(pending());
+ assert.equal(a.clear().status,'conflict');
+ a.read();
+ b.clear();
+ assert.equal(a.save(pending()).status,'conflict');
+ assert.equal(f.values.size,0);
+});
+
+test('corrupt, foreign and future-version records are never cleared or overwritten',()=>{
+ const f=fixture(),seed=f.store().open(owner);seed.read();seed.save(pending());
+ const key=f.key(),original=JSON.parse(f.values.get(key));
+ for(const [raw,status] of [
+  ['{','invalid'],['null','invalid'],[JSON.stringify({...original,v:2}),'unsupported'],
+  [JSON.stringify({...original,ownerId:'user-b'}),'invalid'],
+  [JSON.stringify({...original,gameId:'dex'}),'invalid'],
+  [JSON.stringify({...original,namespace:'other'}),'invalid'],
+  [JSON.stringify({...original,baseRevision:-1}),'invalid'],
+  [JSON.stringify({...original,campaign:{v:99}}),'invalid'],
+  [JSON.stringify({...original,extra:'unknown schema'}),'invalid']
+ ]){
+  f.values.set(key,raw);
+  const d=f.store().open(owner);
+  assert.equal(d.read().status,status);
+  assert.equal(d.save(pending()).status,'blocked');
+  assert.equal(d.clear().status,'blocked');
+  assert.equal(f.values.get(key),raw);
+ }
+});
+
+test('unavailable storage and failed writes/removal retain the original safe baseline',()=>{
+ const f=fixture(),d=f.store().open(owner);
+ f.deny(true);
+ assert.equal(d.read().status,'unavailable');
+ f.deny(false);
+ assert.equal(d.save(pending()).status,'blocked');
+ d.read();d.save(pending());
+ f.quota(true);
+ assert.equal(d.save(pending(2)).reason,'quota');
+ assert.deepEqual(f.store().open(owner).read().value,pending());
+ f.quota(false);assert.equal(d.save(pending(2)).status,'saved');
+ f.denyRemove(true);assert.equal(d.clear().status,'unavailable');
+ f.denyRemove(false);assert.equal(d.clear().status,'cleared');
+});
+
+test('rejects invalid input and revisions with no storage write, including thrown validators',()=>{
+ const f=fixture(),d=f.store().open(owner);d.read();
+ const cycle=pending();cycle.campaign.self=cycle;
+ for(const bad of [undefined,null,{},pending(1,-1),pending(1,1.5),pending(1,2147483647),pending(1,NaN),{...pending(),campaign:{v:99}},cycle])
+  assert.equal(d.save(bad).status,'invalid');
+ assert.equal(f.writes(),0);
+ const broken=f.store({validate:()=>{throw Error()}}).open(owner);broken.read();
+ assert.equal(broken.save(pending()).status,'invalid');
+ assert.throws(()=>f.store().open(''));
+ assert.throws(()=>f.store({gameId:'bad/id'}));
+});
+
+test('actual campaign/project validators accept current snapshots and preserve both together',()=>{
+ const f=fixture(),store=f.store({validate:s=>validateCampaignRecord(s.campaign)&&validateProjectRecord(s.project)}),d=store.open(owner);
+ const value={baseRevision:0,campaign:initial(),project:initialProject()};
+ d.read();
+ assert.equal(d.save(value).status,'saved');
+ assert.deepEqual(store.open(owner).read().value,value);
+});

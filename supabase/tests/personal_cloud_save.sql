@@ -7,6 +7,11 @@ insert into auth.users (id, aud, role, email)
 values
   ('0d910000-5c43-4a40-8a1c-000000000001', 'authenticated', 'authenticated', 'cloud-save-fixture-a@example.invalid'),
   ('0d910000-5c43-4a40-8a1c-000000000002', 'authenticated', 'authenticated', 'cloud-save-fixture-b@example.invalid');
+-- Simulate data that could have existed before the game ID allowlist. Trusted
+-- migration-owner fixtures only: ordinary callers cannot insert this row.
+insert into public.game_saves (user_id, game_id, revision, campaign, project)
+values ('0d910000-5c43-4a40-8a1c-000000000001', 'legacy-unsupported', 1,
+        '{"step":9}', '{"title":"Legacy export"}');
 
 do $$
 begin
@@ -19,7 +24,9 @@ begin
     raise exception 'anon access must be revoked';
   end if;
 
-  if not pg_catalog.has_table_privilege('authenticated', 'public.game_saves', 'SELECT')
+  if not pg_catalog.has_function_privilege('authenticated', 'game_private.save_game(text,integer,jsonb,jsonb)', 'EXECUTE')
+    or not pg_catalog.has_schema_privilege('authenticated', 'game_private', 'USAGE')
+    or not pg_catalog.has_table_privilege('authenticated', 'public.game_saves', 'SELECT')
     or pg_catalog.has_any_column_privilege('authenticated', 'public.game_saves', 'INSERT,UPDATE')
     or pg_catalog.has_table_privilege('authenticated', 'public.game_saves', 'DELETE,TRUNCATE')
     or pg_catalog.has_column_privilege('authenticated', 'public.profiles', 'created_at', 'INSERT,UPDATE')
@@ -39,7 +46,7 @@ select pg_catalog.set_config('request.jwt.claim.sub', '', true);
 do $$
 begin
   begin
-    perform public.save_game('buildworld', 0, '{}', '{}');
+    perform public.save_game('product-engineering', 0, '{}', '{}');
     raise exception 'JWT-less save unexpectedly succeeded';
   exception when insufficient_privilege then
     null;
@@ -89,45 +96,79 @@ begin
     null;
   end;
 
-  select * into strict v_row from public.save_game('buildworld', 0, '{"step":1}', '{"title":"A"}');
-  if v_row.revision <> 1 or v_row.user_id <> auth.uid() or v_row.game_id <> 'buildworld'
+  begin
+    perform public.save_game('product-engineering', 1, '{}', '{}');
+    raise exception 'missing registered row accepted positive revision';
+  exception when sqlstate '40001' then
+    if sqlerrm <> 'cloud_save_revision_conflict' then raise; end if;
+  end;
+
+  select * into strict v_row from public.save_game('product-engineering', 0, '{"step":1}', '{"title":"A"}');
+  if v_row.revision <> 1 or v_row.user_id <> auth.uid() or v_row.game_id <> 'product-engineering'
     or v_row.campaign <> '{"step":1}'::jsonb or v_row.project <> '{"title":"A"}'::jsonb
   then
     raise exception 'first save data incorrect';
   end if;
 
-  select * into strict v_row from public.save_game('buildworld', 1, '{"step":2}', '{"title":"A v2"}');
+  select * into strict v_row from public.save_game('product-engineering', 1, '{"step":2}', '{"title":"A v2"}');
   if v_row.revision <> 2 or v_row.campaign <> '{"step":2}'::jsonb or v_row.project <> '{"title":"A v2"}'::jsonb then
     raise exception 'second save data incorrect';
   end if;
 
   begin
-    perform public.save_game('buildworld', 1, '{"stale":true}', '{"stale":true}');
+    perform public.save_game('product-engineering', 1, '{"stale":true}', '{"stale":true}');
     raise exception 'stale revision unexpectedly succeeded';
   exception when sqlstate '40001' then
     if sqlerrm <> 'cloud_save_revision_conflict' then raise; end if;
   end;
   begin
-    perform public.save_game('buildworld', 0, '{}', '{}');
+    perform public.save_game('product-engineering', 0, '{}', '{}');
     raise exception 'existing row accepted first-write revision';
   exception when sqlstate '40001' then
     if sqlerrm <> 'cloud_save_revision_conflict' then raise; end if;
   end;
-  begin
-    perform public.save_game('missing-game', 1, '{}', '{}');
-    raise exception 'missing row accepted positive revision';
-  exception when sqlstate '40001' then
-    if sqlerrm <> 'cloud_save_revision_conflict' then raise; end if;
-  end;
-
-  select * into strict v_row from public.game_saves where game_id = 'buildworld';
+  select * into strict v_row from public.game_saves where game_id = 'product-engineering';
   if v_row.revision <> 2 or v_row.campaign <> '{"step":2}'::jsonb or v_row.project <> '{"title":"A v2"}'::jsonb then
     raise exception 'failed save modified persisted data';
   end if;
 
-  select * into strict v_row from public.save_game('another-game', 0, '{"step":9}', '{"title":"Separate game"}');
-  if v_row.revision <> 1 or (select count(*) from public.game_saves) <> 2 then
-    raise exception 'per-game save isolation failed';
+  -- Only one campaign is registered; do not authorize a synthetic second
+  -- campaign just to test storage. Instead, verify unknown IDs cannot be
+  -- created or updated and the previous unsupported row remains unchanged.
+  for v_case in
+    select * from (values
+      ('another-game', 0),
+      ('buildworld', 0),
+      ('missing-game', 1),
+      ('legacy-unsupported', 0),
+      ('legacy-unsupported', 1),
+      (null::text, 0),
+      ('PRODUCT-ENGINEERING', 0),
+      ('product-engineering ', 0)
+    ) as cases (game_id, expected_revision)
+  loop
+    begin
+      perform public.save_game(v_case.game_id, v_case.expected_revision, '{}', '{}');
+      raise exception 'unregistered game unexpectedly accepted: %', v_case.game_id;
+    exception when invalid_parameter_value then
+      if sqlerrm <> 'invalid_cloud_save' then raise; end if;
+    end;
+    -- The private implementation is executable by authenticated as part of
+    -- the public SECURITY INVOKER wrapper. It must enforce the same gate.
+    begin
+      perform game_private.save_game(v_case.game_id, v_case.expected_revision, '{}', '{}');
+      raise exception 'private function accepted unregistered game: %', v_case.game_id;
+    exception when invalid_parameter_value then
+      if sqlerrm <> 'invalid_cloud_save' then raise; end if;
+    end;
+  end loop;
+
+  select * into strict v_row from public.game_saves where game_id = 'legacy-unsupported';
+  if v_row.revision <> 1 or v_row.campaign <> '{"step":9}'::jsonb
+    or v_row.project <> '{"title":"Legacy export"}'::jsonb
+    or (select count(*) from public.game_saves) <> 2
+  then
+    raise exception 'legacy row or game isolation modified';
   end if;
 
   begin
@@ -138,13 +179,13 @@ begin
     null;
   end;
   begin
-    update public.game_saves set project = '{}' where game_id = 'buildworld';
+    update public.game_saves set project = '{}' where game_id = 'product-engineering';
     raise exception 'direct update unexpectedly succeeded';
   exception when insufficient_privilege then
     null;
   end;
   begin
-    delete from public.game_saves where game_id = 'buildworld';
+    delete from public.game_saves where game_id = 'product-engineering';
     raise exception 'direct delete unexpectedly succeeded';
   exception when insufficient_privilege then
     null;
@@ -154,14 +195,14 @@ begin
     select * from (values
       ('', 0, '{}'::jsonb, '{}'::jsonb),
       ('BAD', 0, '{}'::jsonb, '{}'::jsonb),
-      ('invalid-revision', null::integer, '{}'::jsonb, '{}'::jsonb),
-      ('invalid-revision', -1, '{}'::jsonb, '{}'::jsonb),
-      ('invalid-revision', 2147483647, '{}'::jsonb, '{}'::jsonb),
-      ('invalid-campaign', 0, null::jsonb, '{}'::jsonb),
-      ('invalid-campaign', 0, '[]'::jsonb, '{}'::jsonb),
-      ('invalid-project', 0, '{}'::jsonb, 'null'::jsonb),
-      ('invalid-campaign', 0, pg_catalog.jsonb_build_object('x', pg_catalog.repeat('a', 131073)), '{}'::jsonb),
-      ('invalid-project', 0, '{}'::jsonb, pg_catalog.jsonb_build_object('x', pg_catalog.repeat('a', 262145)))
+      ('product-engineering', null::integer, '{}'::jsonb, '{}'::jsonb),
+      ('product-engineering', -1, '{}'::jsonb, '{}'::jsonb),
+      ('product-engineering', 2147483647, '{}'::jsonb, '{}'::jsonb),
+      ('product-engineering', 0, null::jsonb, '{}'::jsonb),
+      ('product-engineering', 0, '[]'::jsonb, '{}'::jsonb),
+      ('product-engineering', 0, '{}'::jsonb, 'null'::jsonb),
+      ('product-engineering', 0, pg_catalog.jsonb_build_object('x', pg_catalog.repeat('a', 131073)), '{}'::jsonb),
+      ('product-engineering', 0, '{}'::jsonb, pg_catalog.jsonb_build_object('x', pg_catalog.repeat('a', 262145)))
     ) as cases (game_id, expected_revision, campaign, project)
   loop
     begin
@@ -193,7 +234,7 @@ begin
   end if;
 
   begin
-    perform public.save_game('buildworld', 2, '{}', '{}');
+    perform public.save_game('product-engineering', 2, '{}', '{}');
     raise exception 'cross-account revision unexpectedly succeeded';
   exception when sqlstate '40001' then
     null;
@@ -202,7 +243,7 @@ begin
   insert into public.profiles (user_id, display_name, locale)
   values (auth.uid(), 'Fixture B', 'ru');
 
-  select * into strict v_row from public.save_game('buildworld', 0, '{"step":10}', '{"title":"B"}');
+  select * into strict v_row from public.save_game('product-engineering', 0, '{"step":10}', '{"title":"B"}');
   if v_row.user_id <> auth.uid() or v_row.revision <> 1 or (select count(*) from public.game_saves) <> 1
     or (select count(*) from public.profiles) <> 1
   then
@@ -224,7 +265,7 @@ begin
     null;
   end;
   begin
-    perform public.save_game('buildworld', 0, '{}', '{}');
+    perform public.save_game('product-engineering', 0, '{}', '{}');
     raise exception 'anonymous RPC unexpectedly succeeded';
   exception when insufficient_privilege then
     null;
@@ -239,7 +280,7 @@ begin
     '0d910000-5c43-4a40-8a1c-000000000001', '0d910000-5c43-4a40-8a1c-000000000002'
   )) <> 3 or not exists (
     select 1 from public.game_saves
-    where user_id = '0d910000-5c43-4a40-8a1c-000000000001' and game_id = 'buildworld'
+    where user_id = '0d910000-5c43-4a40-8a1c-000000000001' and game_id = 'product-engineering'
       and revision = 2 and campaign = '{"step":2}'::jsonb and project = '{"title":"A v2"}'::jsonb
   ) then
     raise exception 'persisted rows not isolated';
@@ -265,5 +306,5 @@ begin
 end;
 $$;
 
-select 'personal_cloud_save checks passed (fixtures rolled back)' as result;
+select 'personal_cloud_save and registered game checks passed (fixtures rolled back)' as result;
 rollback;
