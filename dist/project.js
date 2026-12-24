@@ -1,0 +1,48 @@
+// Local, separate workspace. A campaign reset must not erase a real product draft.
+import {game} from './game-config.js';
+export const PROJECT_KEY='buildworld.project.'+game.id+'.v1';
+export const MAX_NOTE=3000, MAX_NAME=100;
+const pair=(ru,en)=>({ru,en});
+export const prompts={
+ 'discovery.problem-vs-solution':pair('Кто испытывает затруднение? Что происходит? Чем это подтверждено?','Who struggles? What happens? What evidence do you have?'),
+ 'discovery.user-interview':pair('Кого спросишь? О каком недавнем событии? Что уже наблюдалось?','Who will you interview? Which recent event? What have you observed so far?'),
+ 'discovery.hypothesis-test':pair('Если… ожидаем… Проверка… Метрика…','If… expect… Test… Metric…'),
+ 'design.user-flow':pair('Начало → ключевое действие → результат. Что при ошибке?','Start → key action → outcome. What if it fails?'),
+ 'design.prototype':pair('Что покажешь в первом прототипе? Какую гипотезу проверишь?','What will the first prototype show? Which hypothesis will it test?'),
+ 'design.acceptance':pair('Дано… Когда… Тогда… Что вне задачи?','Given… When… Then… Out of scope?'),
+ 'engineering.architecture':pair('Модули и обязанности. Какой контракт между ними?','Modules and responsibilities. What is their contract?'),
+ 'engineering.decomposition':pair('Задача → зависимость → критерий → кто проверяет.','Task → dependency → criterion → reviewer.'),
+ 'engineering.review':pair('Какой diff ожидается? Какие тесты обязательны? Что не менять?','Expected diff? Required tests? What stays untouched?'),
+ 'quality.risk':pair('Три риска. Какая проверка нужна каждому?','Three risks. Which test covers each?'),
+ 'quality.reproduce':pair('Шаги → ожидалось → факт → регрессия.','Steps → expected → actual → regression.'),
+ 'quality.gate':pair('Что блокирует релиз? Доказательства? План отката?','What blocks release? Evidence? Rollback?')
+};
+export const initialProject=()=>({v:1,name:'',notes:{}});
+const clean=(x,max)=>typeof x==='string'?x.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,max).trim():'';
+export function loadProject(raw){
+ try{const p=JSON.parse(raw);if(!p||p.v!==1)return initialProject();
+  const next={...initialProject(),name:clean(p.name,MAX_NAME).replace(/\n/g,' ')};
+  for(const id of Object.keys(prompts)){const text=clean(p.notes?.[id],MAX_NOTE);if(text)next.notes[id]=text}
+  return next;
+ }catch{return initialProject()}
+}
+export const canEdit=(p,completed,id)=>Object.hasOwn(prompts,id)&&(completed.includes(id)||Object.hasOwn(p.notes,id));
+export function setProjectName(p,name){return {...p,name:clean(name,MAX_NAME).replace(/\n/g,' ')}}
+export function setNote(p,completed,id,text){
+ if(!canEdit(p,completed,id))return p;
+ const body=clean(text,MAX_NOTE);if(!body)return p;
+ return {...p,notes:{...p.notes,[id]:body}}
+}
+export function removeNote(p,id){if(!Object.hasOwn(p.notes,id))return p;const notes={...p.notes};delete notes[id];return {...p,notes}}
+export const noteCount=p=>Object.keys(p.notes).length;
+export const availableNotes=(p,completed,missions)=>missions.filter(m=>canEdit(p,completed,m.id));
+// Human text is exported inside a fence longer than any backtick run; it never becomes executable Markdown.
+const fenceText=s=>{const count=Math.max(3,...(s.match(/`+/g)||[]).map(x=>x.length+1));const f='`'.repeat(count);return f+'text\n'+s+'\n'+f}
+export function exportProject(p,missions,locale){
+ if(!noteCount(p))return '';
+ const ru=locale==='ru',out=[ru?'# Мой проект — рабочий черновик':'# My project — working draft'];
+ if(p.name)out.push(fenceText(p.name));
+ out.push(ru?'Личные записи игрока; не проверенные факты и не готовая спецификация.':'Player notes; not verified facts or a finished specification.');
+ for(const m of missions){if(Object.hasOwn(p.notes,m.id))out.push('## '+m[locale].card+'\n'+fenceText(p.notes[m.id]))}
+ return out.join('\n\n')+'\n'
+}

@@ -38,3 +38,6 @@ Approved desk scene from 0.5.1 is the static title art; it is deliberately not p
 
 ## Observatory v0.8
 The gate opens after Workshop. Three missions: prioritize test risks; recreate a late delivery response (Zero changed addresses quickly); review evidence and stop before production. The local simulator compares old/fixed request handling, not a real network. Zoe checks risk and evidence; Zero owns the playful mistake, never blames the learner. Reward is a regression note and a release gate checklist. Production is next, not yet playable.
+
+## 0.9.0 — earned moments
+Discovery: stop and look; design: high-five for shared scope; engineering: checked changes before promises; quality: catching a price race before real orders. Two distinct character lines per chapter, unlocked solely by completed mission IDs. Optional Base album preserves the lines; no further rewards on revisiting. Existing high-five still illustrates the earned milestone; animations are limited authored poses. Zero's banter changes with active chapter and supports retries. No mockery of mistakes, streak pressure or paywalled progression.

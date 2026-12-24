@@ -29,3 +29,6 @@
 - Ensure readable disabled/correct/error states, 44px actions where practical, visible keyboard focus, dialogs with focus return/trap, supported system/app reduced motion.
 - Compare screenshots and gameplay before adding more styling. Validate key state transitions, reload, return, local-only progress. Keep private pilot scope clear; no external feedback sharing without user action.
 - Keep original audio cues optional, no load-blocking or reward pressure. Do not introduce dependencies solely for aesthetic novelty.
+
+## 0.9.0 — personal workspace
+The optional “My project” surface separates player-authored work from training notes. A short contextual prompt opens from each completed mission receipt or Codex card, and the editor can also be reached by the top-level navigation. Saved drafts are labeled as drafts, not validated evidence. Keep the action secondary to continuing the mission. One draft per stable mission ID, no XP or mandatory completion. Explicit save and separate deletion; local only; Markdown export fences user content. Name and notes survive campaign reset. Closing an unsaved editor keeps the input for this session only. Do not send notes to agents automatically. A future game must use its own game ID and note schema.

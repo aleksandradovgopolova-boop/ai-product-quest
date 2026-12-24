@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialProject,loadProject,setNote,setProjectName,removeNote,noteCount,availableNotes,exportProject,canEdit,prompts,PROJECT_KEY,MAX_NOTE} from '../dist/project.js';
+import {missions,initial,load,KEY} from '../dist/model.js';
+import {chapters,chapterFor} from '../dist/chapters.js';
+import {renderProject,renderProjectEditor} from '../dist/project-ui.js';
+import {unlockedMoments,moments,planCards,addPlan,planResult,momentReaction} from '../dist/moments.js';
+import {parseSoundPrefs} from '../dist/sound.js';
+const ids=missions.map(m=>m.id),id=ids[0];
+test('all 12 mission IDs have original bilingual project prompts',()=>{assert.deepEqual(Object.keys(prompts).sort(),ids.sort());for(const m of missions)assert.ok(prompts[m.id].ru&&prompts[m.id].en)});
+test('no blank or unearned notes, no XP/state mutation; project namespace separate',()=>{
+ const p=initialProject();assert.notEqual(PROJECT_KEY,KEY);assert.equal(setNote(p,[],id,'not yet'),p);assert.equal(setNote(p,[id],id,'  '),p);
+ const state={...initial(),completedIds:[id],xp:10};const next=setNote(p,state.completedIds,id,'A real observation');
+ assert.equal(next.notes[id],'A real observation');assert.equal(noteCount(next),1);assert.equal(state.xp,10);assert.equal(noteCount(p),0)
+});
+test('edit, persist, sanitize, keep notes after learning reset',()=>{
+ const p=setNote(initialProject(),[id],id,'Русский текст');assert.deepEqual(loadProject(JSON.stringify(p)),p);
+ const next=setNote(p,[],id,'Edited');assert.equal(noteCount(next),1);assert.equal(next.notes[id],'Edited');assert.ok(canEdit(next,[],id));assert.equal(availableNotes(next,[],missions).length,1);
+ assert.equal(noteCount(removeNote(next,id)),0);assert.equal(noteCount(next),1);assert.equal(loadProject('broken').v,1);
+ const corrupt=loadProject(JSON.stringify({v:1,notes:{[id]:'a'.repeat(MAX_NOTE+99),unknown:'x'},name:' A\nB '}));assert.equal(corrupt.notes[id].length,MAX_NOTE);assert.equal(corrupt.name,'A B');assert.equal(noteCount(corrupt),1)
+});
+test('Markdown exports only authored notes, protects fence and does not leak campaign context',()=>{
+ const p=setProjectName(setNote(initialProject(),[id],id,'<script>alert(1)</script>\n````'), 'My secret-free project');
+ const md=exportProject(p,missions,'en');assert.match(md,/working draft/);assert.match(md,/`````text/);assert.match(md,/My secret-free project/);assert.doesNotMatch(md,/XP|completedIds|feedback/);assert.equal(exportProject(initialProject(),missions,'ru'),'');
+});
+test('project surfaces escape markup, support both languages and editable saved notes',()=>{
+ const m=missions[0],p=setNote(initialProject(),[m.id],m.id,'<img src=x onerror=alert(1)>');
+ for(const locale of ['ru','en']){
+ const page=renderProject({p,missions,completed:[m.id],locale,chapters,chapterFor});const editor=renderProjectEditor({p,mission:m,draft:'</textarea><script>x</script>',locale});
+ assert.ok(page.includes('&lt;img'));assert.ok(!page.includes('<img src=x'));assert.ok(editor.includes('&lt;/textarea&gt;'));assert.ok(!editor.includes('<script>x</script>'));assert.match(editor,/aria-modal="true"/)
+ }
+ assert.equal(load(JSON.stringify({...initial(),view:'project'})).view,'project')
+});
+test('story moments unlock only on completed chapters, no XP or random currency',()=>{
+ const ordered=missions.map(m=>m.id);assert.deepEqual(unlockedMoments(missions,ordered.slice(0,2),chapters),[]);assert.deepEqual(unlockedMoments(missions,ordered.slice(0,3),chapters),['garden']);assert.deepEqual(unlockedMoments(missions,ordered,chapters),Object.keys(moments));
+ for(const c of chapters){assert.ok(moments[c.id].zoe.ru&&moments[c.id].zero.en);assert.ok(momentReaction(c.id,0).line.ru)}
+});
+test('optional ordering puzzle permits mistakes, retry, no duplicates',()=>{
+ let a=addPlan([],'verify');assert.equal(addPlan(a,'verify'),a);assert.equal(addPlan(a,'unknown'),a);a=addPlan(addPlan(a,'scope'),'change');assert.equal(planResult(a),false);assert.equal(planResult([]),null);assert.equal(planResult(planCards.reduce((x,c)=>addPlan(x,c.id),[])),true)
+});
+test('legacy sound mute remains muted and separate channels restore safely',()=>{
+ assert.deepEqual(parseSoundPrefs('off',null),{enabled:false,music:true,effects:true});assert.deepEqual(parseSoundPrefs('on','{"music":false,"effects":true}'),{enabled:true,music:false,effects:true});assert.deepEqual(parseSoundPrefs(null,'broken'),{enabled:true,music:true,effects:true})
+});

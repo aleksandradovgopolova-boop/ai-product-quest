@@ -39,7 +39,7 @@ const blockers=Object.freeze({
  none:pair('Затруднений не было','Nothing got in the way')
 });
 export const PILOT_NOTE_LIMIT=1000;
-const validViews=new Set(['cover','prologue','world','duet','briefing','mission','receipt','codex','practice']);
+const validViews=new Set(['cover','prologue','world','duet','briefing','mission','receipt','codex','practice','project']);
 const validRating=value=>Number.isInteger(value)&&value>=1&&value<=5;
 const rating=value=>typeof value==='string'&&/^[1-5]$/.test(value)?Number(value):validRating(value)?value:null;
 const validBlocker=value=>typeof value==='string'&&Object.hasOwn(blockers,value);

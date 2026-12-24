@@ -1,16 +1,17 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Buildworld local test</title><style>body{font:14px system-ui;background:#181820;color:#eee}iframe{border:1px solid #555}pre{white-space:pre-wrap}</style></head><body><h1>Buildworld local viewport smoke</h1><button id="run">Run isolated local checks</button><pre id="result"></pre><iframe title="Test viewport" id="frame"></iframe><script type="module">
 import {KEY,initial,missions} from './model.js';
+import {PROJECT_KEY} from './project.js';
 const frame=document.querySelector('#frame'),out=document.querySelector('#result');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const lines=[];const log=x=>{lines.push(x);out.textContent=lines.join('\n')};
 const check=(condition,label)=>{log((condition?'PASS ':'FAIL ')+label);return condition};
 document.querySelector('#run').onclick=async()=>{
- document.querySelector('#run').disabled=true;const saved=localStorage.getItem(KEY),audio=localStorage.getItem('buildworld.audio.v1');try{
+ document.querySelector('#run').disabled=true;const saved=localStorage.getItem(KEY),audio=localStorage.getItem('buildworld.audio.v1'),savedProject=localStorage.getItem(PROJECT_KEY),savedChannels=localStorage.getItem('buildworld.audio.channels.v1');try{
  localStorage.setItem('buildworld.audio.v1','off');
  for(const [w,h] of [[360,800],[390,844],[768,1024],[1440,900]]){
   frame.width=w;frame.height=h;
   for(const locale of ['ru','en']){
-   const s={...initial(),locale,nomotion:true};
+   localStorage.removeItem(PROJECT_KEY);const s={...initial(),locale,nomotion:true};
    localStorage.setItem(KEY,JSON.stringify(s));
    const ready=new Promise(r=>frame.onload=r);frame.src='index.html?local-qa='+w+'-'+locale;await ready;
    let d=frame.contentDocument,win=frame.contentWindow;
@@ -23,10 +24,14 @@ document.querySelector('#run').onclick=async()=>{
    const old={...initial(),locale,nomotion:true,storySeen:true,completedIds:missions.slice(0,10).map(m=>m.id),xp:100,view:'mission',started:true,step:1};
    localStorage.setItem(KEY,JSON.stringify(old)); const qualityReady=new Promise(r=>frame.onload=r); frame.src='index.html?quality='+w+'-'+locale; await qualityReady;d=frame.contentDocument;win=frame.contentWindow;
    fit('quality race');click('select',missions[10].questions[1].correct);check(d.querySelector('[data-action=submit]').disabled,w+' '+locale+' gate before checks');click('runRace');check(d.querySelectorAll('.race-panel .check-row.fail').length===2,w+' '+locale+' old fails two');check(d.querySelector('[data-action=submit]').disabled,w+' '+locale+' gate after one run');click('raceVariant','fixed');click('runRace');check(d.querySelectorAll('.race-panel .check-row.pass').length===3,w+' '+locale+' fixed passes three');fit('quality results');click('submit');check(!!d.querySelector('.feedback.good'),w+' '+locale+' quality choice accepted');click('advance');click('select',missions[10].questions[2].correct);click('submit');click('advance');check(d.querySelector('.xp').textContent.includes('110'),w+' '+locale+' quality XP');fit('quality receipt');
+   click('projectEdit',missions[10].id);fit('project editor');let note=d.querySelector('#project-note');note.value='My product <script> test';note.dispatchEvent(new win.Event('input',{bubbles:true}));click('projectSave');check(JSON.parse(localStorage.getItem(PROJECT_KEY)).notes[missions[10].id]==='My product <script> test',w+' '+locale+' saved note');check(d.querySelector('.xp').textContent.includes('110'),w+' '+locale+' note no XP change');click('project');fit('project');check([...d.querySelectorAll('.project-item-content')].some(el=>el.textContent.includes('My product <script> test')),w+' '+locale+' escaped own note');click('projectEdit',missions[10].id);check(d.querySelector('#project-note').value==='My product <script> test',w+' '+locale+' edit persisted');click('dismiss');
+   const reloadReady=new Promise(r=>frame.onload=r);frame.src='index.html?projectReload='+w+'-'+locale;await reloadReady;d=frame.contentDocument;win=frame.contentWindow;await wait(50);check([...d.querySelectorAll('.project-item-content')].some(el=>el.textContent.includes('My product <script> test')),w+' '+locale+' reload persisted');click('locale',locale==='ru'?'en':'ru');check([...d.querySelectorAll('.project-item-content')].some(el=>el.textContent.includes('My product <script> test')),w+' '+locale+' language preserved');
+   click('projectEdit',missions[7].id);fit('plan editor');click('planAdd','verify');click('planAdd','scope');click('planAdd','change');check(!!d.querySelector('.plan-game .feedback.bad'),w+' '+locale+' plan retry');click('planReset');click('planAdd','scope');click('planAdd','change');click('planAdd','verify');check(!!d.querySelector('.plan-game .feedback.good'),w+' '+locale+' plan success');click('dismiss');click('world');click('duet');check(d.querySelectorAll('.moments-album .moment-card').length===3,w+' '+locale+' unlocked moments');click('duetBeat','highfive');fit('highfive');click('settings');check(!!d.querySelector('[data-action=soundMusic]')&&!!d.querySelector('[data-action=soundEffects]'),w+' '+locale+' independent channels');const beforeMusic=d.querySelector('[data-action=soundMusic]').getAttribute('aria-pressed')==='true';click('soundMusic');check(JSON.parse(localStorage.getItem('buildworld.audio.channels.v1')).music===!beforeMusic,w+' '+locale+' channel persists');click('dismiss');click('project');check(!d.querySelector('[data-action=projectExport]').disabled,w+' '+locale+' export enabled');click('projectEdit',missions[10].id);click('projectDeleteAsk');click('projectDelete');check(!JSON.parse(localStorage.getItem(PROJECT_KEY)).notes[missions[10].id]&&d.querySelector('.xp').textContent.includes('110'),w+' '+locale+' delete leaves XP');
+
    const nav=win.performance.getEntriesByType('navigation')[0];if(nav)log('INFO local navigation '+Math.round(nav.domContentLoadedEventEnd)+' ms (not throttled)');
   }
  }
  log('DONE');
- }catch(e){log('FAIL '+e.message)}finally{if(saved===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,saved);if(audio===null)localStorage.removeItem('buildworld.audio.v1');else localStorage.setItem('buildworld.audio.v1',audio);document.querySelector('#run').disabled=false}
+ }catch(e){log('FAIL '+e.message)}finally{if(saved===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,saved);if(audio===null)localStorage.removeItem('buildworld.audio.v1');else localStorage.setItem('buildworld.audio.v1',audio);if(savedProject===null)localStorage.removeItem(PROJECT_KEY);else localStorage.setItem(PROJECT_KEY,savedProject);if(savedChannels===null)localStorage.removeItem('buildworld.audio.channels.v1');else localStorage.setItem('buildworld.audio.channels.v1',savedChannels);document.querySelector('#run').disabled=false}
 }
 </script></body></html>
