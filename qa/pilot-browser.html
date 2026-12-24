@@ -8,7 +8,7 @@ const check=(condition,label)=>{log((condition?'PASS ':'FAIL ')+label);return co
 document.querySelector('#run').onclick=async()=>{
  document.querySelector('#run').disabled=true;const saved=localStorage.getItem(KEY),audio=localStorage.getItem('buildworld.audio.v1'),savedProject=localStorage.getItem(PROJECT_KEY),savedChannels=localStorage.getItem('buildworld.audio.channels.v1');try{
  localStorage.setItem('buildworld.audio.v1','off');
- for(const [w,h] of [[360,800],[390,844],[768,1024],[1440,900]]){
+ for(const [w,h] of [[360,800],[390,844],[768,1024],[1280,720],[1440,900],[1920,1080]]){
   frame.width=w;frame.height=h;
   for(const locale of ['ru','en']){
    localStorage.removeItem(PROJECT_KEY);const s={...initial(),locale,nomotion:true};
@@ -23,7 +23,7 @@ document.querySelector('#run').onclick=async()=>{
    check(nodes.every(el=>!overlap(rect(el),rect(ribbon))&&!overlap(rect(el),rect(dock))),w+' '+locale+' markers clear of ribbon and dock');
    check(nodes.every((el,i)=>nodes.slice(i+1).every(other=>!overlap(rect(el),rect(other)))),w+' '+locale+' distinct map targets');
    check(!!d.querySelector('.quest-route'),w+' '+locale+' collapsible route');
-   click('toggleMap');check(d.querySelectorAll('.listmap [data-action=location]').length===nodes.length,w+' '+locale+' accessible list');click('toggleMap');
+   click('toggleMap');const list=d.querySelector('.listmap'),rows=[...list.querySelectorAll('[data-action=location]')],listRibbon=d.querySelector('.world-ribbon'),objective=d.querySelector('.world-objective'),hud=d.querySelector('.hud-right');fit('location list');check(rows.length===nodes.length,w+' '+locale+' accessible list');check(!overlap(rect(list),rect(objective))&&!overlap(rect(list),rect(hud)),w+' '+locale+' list clear of heading and HUD');check(!overlap(rect(list),rect(listRibbon))&&(rect(list).bottom<=rect(d.querySelector('.game-dock')).top||d.documentElement.scrollHeight>h),w+' '+locale+' list clear of ribbon and dock');check(rect(list).width<=560&&rows.every(r=>rect(r).width<=rect(list).width&&rect(r).height>=44),w+' '+locale+' compact list and touch targets');click('location','design');check(d.querySelector('.listmap [data-value=design]').getAttribute('aria-pressed')==='true',w+' '+locale+' selection visible');click('location','garden');click('toggleMap');check(d.querySelectorAll('.map .node').length===nodes.length,w+' '+locale+' switch restores map');
 
    check(d.querySelectorAll('.inventory-dock .dock-item').length===5,w+' '+locale+' five equipment actions');
    const mapBefore=localStorage.getItem(KEY);click('gearOpen');fit('gear inventory');check(!!d.querySelector('.gadget-bay')&&d.querySelector('[data-action=gearTab][data-value=ring]').disabled,w+' '+locale+' Ring only in mission');check(!d.querySelector('[data-action=gearTab][data-value=headphones]').disabled,w+' '+locale+' Headphones available');click('dismiss');check(d.activeElement.dataset.action==='gearOpen'&&localStorage.getItem(KEY)===mapBefore,w+' '+locale+' gear close restores focus and progress');

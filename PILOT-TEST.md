@@ -104,3 +104,6 @@ Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 7
 
 ### v0.13.0 wearable update
 61 Node tests passed. Browser harness: 512 checks passed, 0 failed across 360/390/768/1440 px and RU/EN; verifies role differences, layer differences, focus return, zero progress cost, read-only mid-mission and earned artifact edit. Visual inspection of gear inventory and headphones debrief completed on desktop after adding the atlas.
+
+### v0.13.1 location-list layout regression
+Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a normal-flow list with inherited 100% height. A dedicated list-mode layout limits the panel to 560px, respects the HUD/objective and mission ribbon, and scrolls within the available stage on constrained desktop viewports. Added geometry, row sizing, selection and switch-back checks at 360×800, 390×844, 768×1024, 1280×720, 1440×900, 1920×1080 in RU and EN. 840 browser checks passed, 61 unit tests passed. Desktop visual QA of both modes completed.
