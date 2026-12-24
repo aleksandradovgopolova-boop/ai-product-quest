@@ -2,7 +2,9 @@
 // New games require their own ID, content registry and progress namespace.
 export const game=Object.freeze({
  id:'product-engineering',
- workingTitle:'Buildworld',
- version:'0.20.0',
+ workingTitle:'ZOE & ZERO',
+ version:'0.22.0',
  progressKey:'buildworld.first-playable.v1',
 });
+
+export const brandName=locale=>locale==='ru'?'Зои и Зеро':game.workingTitle;

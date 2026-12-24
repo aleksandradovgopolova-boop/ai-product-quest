@@ -30,5 +30,8 @@ RLS isolation uses authenticated user ID from verified Supabase token, not user 
 
 ## Ordered backlog
 P0 before onboarding real users: configure email OTP and verified SMTP, email delivery and real two-user E2E, account deletion/export and recovery UX, durable account-scoped offline queue + explicit remote conflict reconciliation, smoke across RU/EN and responsive layout, hosting/CSP and access review. Reconcile separately staged animation changes with independent review.
-P0 course: add operations/production and launch chapters, complete 21-day story and exercises; preserve authored IDs, no duplicated XP. Actual 12 playable missions, 4 chapters, not full course.
+P0 course candidate: 18 missions across 6 chapters, 18 optional project drafts. Preserve authored IDs and earned XP. Proposed 21-day pace: 18 missions plus 3 flexible days for team/roles, recall, and applying artifacts to a real product; these flexible days are not new authored missions. Validate learning depth with pilot.
 P1 after pilot: anonymous consent-aware event telemetry, onboarding conversion, lesson funnel and repeat practice; optional team/roles only if validated. Monetization and certified outcomes separate, requiring server-trusted rules; no payment set up now.
+
+## Next architectural gates
+Google/GitHub OAuth with verified callback, account-scoped durable offline queue, explicit conflict recovery, server allowlist for stable game IDs, and domain-origin migration before public pilot. Keep legacy keys: changing the host still requires explicit guest transfer or cloud login. Introduce a shared catalog contract when a second real game exists; do not pre-build a generic engine.

@@ -94,7 +94,7 @@ export function createPilotReport(draft,context={},locale=context?.locale){
   if(entries.length)lines.push(`${lang==='ru'?'Локальный технический контекст':'Local diagnostics'}\n${entries.join('\n')}`);
  }
  if(!lines.length)return null;
- return `Buildworld — ${t(labels.title,lang)}\n\n${lines.join('\n\n')}\n`;
+ return `${lang==='ru'?'Зои и Зеро':'ZOE & ZERO'} — ${t(labels.title,lang)}\n\n${lines.join('\n\n')}\n`;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const checked=flag=>flag?' checked':'';

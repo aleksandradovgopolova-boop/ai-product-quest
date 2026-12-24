@@ -7,7 +7,7 @@ import {renderProject,renderProjectEditor} from '../dist/project-ui.js';
 import {unlockedMoments,moments,planCards,addPlan,planResult,momentReaction} from '../dist/moments.js';
 import {parseSoundPrefs} from '../dist/sound.js';
 const ids=missions.map(m=>m.id),id=ids[0];
-test('all 12 mission IDs have original bilingual project prompts',()=>{assert.deepEqual(Object.keys(prompts).sort(),ids.sort());for(const m of missions)assert.ok(prompts[m.id].ru&&prompts[m.id].en)});
+test('all 18 mission IDs have original bilingual project prompts',()=>{assert.deepEqual(Object.keys(prompts).sort(),ids.sort());for(const m of missions)assert.ok(prompts[m.id].ru&&prompts[m.id].en)});
 test('no blank or unearned notes, no XP/state mutation; project namespace separate',()=>{
  const p=initialProject();assert.notEqual(PROJECT_KEY,KEY);assert.equal(setNote(p,[],id,'not yet'),p);assert.equal(setNote(p,[id],id,'  '),p);
  const state={...initial(),completedIds:[id],xp:10};const next=setNote(p,state.completedIds,id,'A real observation');

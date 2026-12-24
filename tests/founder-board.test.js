@@ -7,7 +7,7 @@ import {chapters,chapterFor} from '../dist/chapters.js';
 
 const initial=(p=initialProject(),completed=[])=>({p,completed,missions,chapters,chapterFor});
 const ids=missions.map(m=>m.id);
-test('founder board uses the canonical four-stage artifact registry',()=>{
+test('founder board uses the canonical six-stage artifact registry',()=>{
  const result=founderBoardState(initial());
  assert.deepEqual(result.rows.map(r=>r.id),chapters.map(c=>c.id));
  assert.equal(result.total,missions.length);
@@ -28,7 +28,7 @@ test('saved note counts reflect actual persisted drafts and survive campaign res
  const reloaded=loadProject(JSON.stringify(next));
  const state=founderBoardState(initial(reloaded,[]));
  assert.equal(state.saved,2);
- assert.deepEqual(state.rows.map(r=>r.saved),[1,1,0,0]);
+ assert.deepEqual(state.rows.map(r=>r.saved),[1,1,0,0,0,0]);
  assert.equal(state.rows[0].artifacts[0].state,'saved');
  assert.equal(state.rows[1].artifacts[0].state,'saved');
  assert.deepEqual(state.next,{action:'world',id:ids[1]});
@@ -56,7 +56,7 @@ test('localized board has a single actionable recommendation and escapes dynamic
   const html=renderFounderBoard({...initial(initialProject(),[ids[0]]),missions:injected,locale});
   assert.match(html,/data-action="projectEdit"/);
   assert.equal((html.match(/<button /g)||[]).length,1);
-  assert.equal((html.match(/<li class="founder-stage"/g)||[]).length,4);
+  assert.equal((html.match(/<li class="founder-stage"/g)||[]).length,6);
   assert.doesNotMatch(html,/<script>|<img src=x/);
   assert.match(html,/&lt;/);
   assert.match(html,locale==='ru'?/Сборка продукта/:/Product workshop/);

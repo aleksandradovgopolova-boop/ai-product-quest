@@ -29,7 +29,7 @@ test('all three devices ordinary localized names and no artificial economy',()=>
   assert.match(headphonesButton({locale,id:'discovery.user-interview',saved:false}),/data-value="discovery.user-interview"/);
  }
 });
-test('four chapter-specific sets of authored agent briefs and evidence layers, RU/EN',()=>{
+test('six chapter-specific sets of authored agent briefs and evidence layers, RU/EN',()=>{
  for(const c of chapters)for(const locale of ['ru','en']){
   const roles=Object.keys(linkRoles).map(r=>wearableBrief(c.id,r,locale));
   assert.equal(new Set(roles).size,3);assert.ok(roles.every(Boolean));

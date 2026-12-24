@@ -15,10 +15,12 @@ export const chapterTransitions=Object.freeze({
   pair('Из мастерской — в обсерваторию','From the Workshop to the Observatory'),
   pair('Изменение работает в нашем примере. Следующий шаг — проверить, где оно может нас подвести.','The change works in our example. Next, let’s find where it might fail us.'),
   pair('Беру лупу. Если баг спрятался, это его проблемы.','Grab the magnifier. If a bug is hiding, that’s its problem.')),
- quality:handoff(null,
+ quality:handoff('production',
   pair('Проверка завершена','Checks complete'),
-  pair('Ты прошёл весь доступный маршрут: от идеи до проверенного изменения. Теперь можно применить этот подход к своему продукту.','You’ve completed the available route, from an idea to a verified change. Now you can apply that approach to your own product.'),
-  pair('Кнопку запуска пока не трогаю. Зато твои заметки уже готовы к следующему шагу.','I’m leaving the launch button alone. Your notes are ready for whatever comes next.'))
+  pair('Проверки пройдены. Пора разобраться, как выпускать изменения и восстанавливаться после сбоев.','Checks passed. Time to learn how to deploy changes and recover from failures.'),
+  pair('Кнопку запуска пока не трогаю. Зато твои заметки уже готовы к следующему шагу.','I’m leaving the launch button alone. Your notes are ready for whatever comes next.')),
+ production:handoff('launch',pair('Из энергоблока — к причалу','From the Powerhouse to the Dock'),pair('Теперь мы готовы к маленькому пилоту. Посмотрим, что скажут реальные пользователи.','Now we’re ready for a small pilot. Let’s see what real users say.'),pair('Жму не на кнопку «всем», а на кнопку «проверить».','Not pressing “everyone”. Pressing “verify”.')),
+ launch:handoff(null,pair('Мы открылись!','We’re open!'),pair('Ты прошёл маршрут от идеи до запуска. Теперь твой продукт — главный герой.','You’ve completed the journey from idea to launch. Now your product is the main character.'),pair('Ура! А теперь — данные, выводы и пицца.','Hooray! Now data, lessons, and pizza.'))
 });
 
 export const chapterTransition=chapterId=>Object.hasOwn(chapterTransitions,chapterId)?chapterTransitions[chapterId]:null;

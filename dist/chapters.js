@@ -4,7 +4,9 @@ export const chapters=[
  chapter('garden','discovery.',{complete:'Оранжерея ожила',description:'От проблемы до проверяемой гипотезы.'},{complete:'The greenhouse is back',description:'From problem to a testable hypothesis.'}),
  chapter('design','design.',{complete:'Студия в деле',description:'От пользовательского маршрута до спецификации.'},{complete:'Studio ready',description:'From user journey to an actionable specification.'}),
  chapter('engineering','engineering.',{complete:'Мастерская в деле',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Workshop online',description:'From architecture to a verified code change.'}),
- chapter('quality','quality.',{complete:'Обсерватория в деле',description:'От рисков до проверяемого решения о поставке.'},{complete:'Observatory online',description:'From risks to an evidence-based delivery decision.'})
+ chapter('quality','quality.',{complete:'Обсерватория в деле',description:'От рисков до проверяемого решения о поставке.'},{complete:'Observatory online',description:'From risks to an evidence-based delivery decision.'}),
+ chapter('production','production.',{complete:'Энергоблок в деле',description:'От безопасной поставки до восстановления.'},{complete:'Powerhouse online',description:'From safe deployment to recovery.'}),
+ chapter('launch','launch.',{complete:'Причал открыт',description:'От пилота к следующему улучшению.'},{complete:'The Dock is open',description:'From pilot launch to the next improvement.'})
 ];
 export const chapterFor=m=>chapters.find(c=>m?.id.startsWith(c.prefix));
 export const chapterMissions=(missions,c)=>missions.filter(m=>m.id.startsWith(c.prefix));

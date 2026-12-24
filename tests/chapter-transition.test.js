@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {chapters} from '../dist/chapters.js';
 import {chapterTransitions,chapterTransition,renderChapterTransition} from '../dist/chapter-transition.js';
 
-test('every implemented chapter has an ordered story handoff, with no future chapter beyond quality',()=>{
+test('every implemented chapter has an ordered story handoff, with no future chapter beyond launch',()=>{
  assert.deepEqual(Object.keys(chapterTransitions),chapters.map(c=>c.id));
  chapters.forEach((c,i)=>assert.equal(chapterTransition(c.id).nextChapter,chapters[i+1]?.id??null));
- for(const id of ['hub','production','pier','toString','__proto__',null,undefined])assert.equal(chapterTransition(id),null);
+ for(const id of ['hub','pier','toString','__proto__',null,undefined])assert.equal(chapterTransition(id),null);
 });
 
 test('every handoff has original localized title and one line per character, without progress mutation',()=>{
@@ -31,7 +31,7 @@ test('handoff renders one immediate, non-gated continue action with localized ch
   assert.doesNotMatch(html,/\bdisabled\b|localStorage|setTimeout|\bXP\b/);
   assert.match(html,locale==='ru'?/<b>Зои<\/b>.*<span>/s:/<b>Zoe<\/b>.*<span>/s);
   assert.match(html,locale==='ru'?/<b>Зеро<\/b>.*<span>/s:/<b>Zero<\/b>.*<span>/s);
-  if(chapter.id==='quality')assert.ok(html.includes(locale==='ru'?'На карту':'Back to map'));
+  if(chapter.id==='launch')assert.ok(html.includes(locale==='ru'?'На карту':'Back to map'));
  }
- assert.equal(renderChapterTransition({chapterId:'production',locale:'ru'}),'');
+ assert.equal(renderChapterTransition({chapterId:'hub',locale:'ru'}),'');
 });
