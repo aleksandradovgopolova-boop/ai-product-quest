@@ -98,3 +98,6 @@ Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 7
 
 ### 0.11.0 scene mode
 57 unit tests pass. Final managed browser preview: 392 assertions, zero failures across RU/EN and 360×800, 390×844, 768×1024, 1440×900. New checks verify no intersections between waypoint targets or with the default ribbon/dock, route disclosure and accessible list alternative. Desktop map and mission scene visually inspected after changes. No real-player testing yet.
+
+### 0.12.0 field kit
+61 unit tests pass. Browser preview: 464 assertions across four viewports and both languages, zero failures. New checks cover gear dialog, enabled/disabled context, focus restoration, non-mutating clue, explicit hint toggle, and earned-artifact direct editor. Desktop map and gear dialog visually inspected. Two new sprite sheets total about 141 KB compressed; no new runtime dependency.

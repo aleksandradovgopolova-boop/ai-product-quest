@@ -38,3 +38,6 @@ HUD: one gear, scene context and XP; no global locale or sound controls. Dock li
 
 ### Scene mode (0.11.0)
 Game canvas comes first. No full-width navigation bar, sidebar card stack, or framing border on the map. The desktop map uses the actual available height above its lower ribbon to keep waypoints reachable; the route is collapsible. On narrow screens the ribbon flows below the map and the dock keeps reserved space. Use surfaces and type rather than nested borders; retain focus and explicit answer feedback. Existing character assets are staged over the approved room art.
+
+### Field kit (0.12.0)
+The center gear slot is an action, never aria-current page. It opens a scoped dialog; dismiss restores gear focus. Pulse only reveals the existing authored clue on an unanswered mission; opening it does not change XP, attempts, selection, lab results, or progress. Remix opens the earned artifact directly after a mission or the existing archive outside a mission, not an additional progression step. It cannot interrupt an ongoing exercise through the gear dialog. Two fictional tools only: unfolding antenna-projector and cassette-charm archive. Use the actual gadget art in the related HUD slots, no encircling outlines.

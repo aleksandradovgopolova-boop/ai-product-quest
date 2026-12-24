@@ -39,3 +39,8 @@ Sound: separate music/effects preferences under the master mute, lower music/eff
 - Mission and receipt use the room backdrop and transparent character staging, with one task surface.
 - Matte surfaces replace most outlines. The focus ring, selected waypoint and feedback states remain distinct.
 - Original artwork, coordinates, progress and settings keys are preserved. Narrow screens use vertically flowing scenes.
+
+## 0.12.0 — Field kit
+- Five tactile inventory slots, with illustrated objects instead of line glyphs. Map, Codex, Gear, Practice, and Project.
+- Zero's Pulse is an unfolding antenna projector for the current authored clue. Zoe's Remix is a cassette charm that opens the existing artifact editor; no additional XP, charges, or forced steps.
+- Original 2.5D sprite sheets with folded/deployed appearances, compressed WebP; no new persistent state. Both tools respect existing accessibility, localization, and progress.

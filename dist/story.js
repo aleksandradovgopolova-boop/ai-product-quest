@@ -13,4 +13,4 @@ export const replayStory=s=>({...s,storyStep:0,view:'prologue'});
 export function nextStory(s){return s.view==='prologue'&&s.storyStep<story.length-1?{...s,storyStep:s.storyStep+1}:s}
 export const zeroWelcome=pair('Семнадцать логотипов. Ни одного заказа. У нас есть над чем работать.','Seventeen logos. Zero orders. Looks like we have work to do.');
 export const zeroDone=pair('Записал! В этот раз не на салфетке.','Saved it! Not on a napkin this time.');
-export const zeroHint=pair('Так, включаю режим детектива.','Right, detective mode activated.');
+export const zeroHint=pair('Пип! Лови зацепку.','Beep! Here’s a clue.');

@@ -3,8 +3,8 @@ const tr=(locale,ru,en)=>locale==='en'?en:ru;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const storyViews=['cover','prologue'];
 const tabs=[
- ['world','Карта','Map','⌖'],['codex','Кодекс','Codex','▤'],
- ['practice','Практика','Practice','◎'],['project','Мой проект','My project','▧']
+ ['world','Карта','Map','map'],['codex','Кодекс','Codex','codex'],
+ ['gearOpen','Гаджеты','Gear','gear'],['practice','Практика','Practice','practice'],['project','Проект','Project','project']
 ];
 export function gameHud({locale,view,title,xp,context}){
  const t=(ru,en)=>tr(locale,ru,en),story=storyViews.includes(view);
@@ -13,7 +13,7 @@ export function gameHud({locale,view,title,xp,context}){
 export function gameDock({locale,view}){
  if(storyViews.includes(view))return '';
  const active=['world','mission','receipt','duet','briefing'].includes(view)?'world':view;
- return `<nav class="nav game-dock" aria-label="${tr(locale,'Игровое меню','Game menu')}">${tabs.map(([id,ru,en,icon])=>`<button data-action="${id}" class="dock-item ${id===active?'active':''}" ${id===active?'aria-current="page"':''}><span class="dock-icon" aria-hidden="true">${icon}</span><span>${tr(locale,ru,en)}</span></button>`).join('')}</nav>`;
+ return `<nav class="nav game-dock inventory-dock" aria-label="${tr(locale,'Игровое меню','Game menu')}">${tabs.map(([id,ru,en,icon])=>`<button data-action="${id}" class="dock-item dock-${icon} ${id===active?'active':''}" ${id===active?'aria-current="page"':''} ${id==='gearOpen'?'aria-haspopup="dialog"':''} aria-label="${tr(locale,ru,en)}"><span class="dock-object" aria-hidden="true"></span><span class="dock-label">${tr(locale,ru,en)}</span></button>`).join('')}</nav>`;
 }
 export function gamePreferences({locale,sound,music,effects,nomotion}){
  const t=(ru,en)=>tr(locale,ru,en);
