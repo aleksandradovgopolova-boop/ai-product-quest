@@ -58,9 +58,9 @@ test('different beats produce distinct dialogue and preserve meaningful cinemati
   for(const locale of ['ru','en']){
     const results=beats.map(beat=>localized(locale,advanceDuet(initialDuet(),beat)));
     assert.equal(new Set(results).size,beats.length);
-    assert.match(results[1],/assets\/duet-headphones\.png/);
-    assert.match(results[2],/assets\/duet-highfive\.png/);
-    assert.match(results[3],/assets\/duet-support\.png/);
+    assert.match(results[1],/assets\/duet-headphones\.webp/);
+    assert.match(results[2],/assets\/duet-highfive\.webp/);
+    assert.match(results[3],/assets\/duet-support\.webp/);
   }
 });
 

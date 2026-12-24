@@ -1,0 +1,47 @@
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.boot-surface{min-height:100svh;display:grid;place-items:center;background:#191423;color:#f7e9e6;font-weight:800;letter-spacing:-.05em;font-size:22px}
+.cover-stage{min-height:100svh;position:relative;isolation:isolate;display:flex;align-items:center;padding:100px clamp(24px,7vw,112px) 48px;overflow:hidden;background:#1a1725}
+.cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2}
+.cover-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#161523df 0%,#16152380 37%,transparent 70%);z-index:-1}
+.cover-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:440px}
+.cover-copy h1{font-size:clamp(50px,6.2vw,94px);letter-spacing:-.075em;line-height:.98}
+.cover-copy p{font-size:clamp(18px,2vw,25px);font-weight:600;line-height:1.35;max-width:320px;color:#f8ecea}
+.cover-copy .primary{background:#ffa4cf;color:#2a1b2c;min-width:175px;box-shadow:0 4px 0 #8d557e}
+.cover-key{color:#ddd1e3;font-size:12px}
+kbd{font:inherit;font-weight:650;padding:3px 6px;border:1px solid #ffffff3d;border-radius:5px;background:#ffffff0c}
+.game-story{align-items:flex-end;justify-content:center;padding:80px 24px 30px;min-height:100svh}
+.game-story::before{background:linear-gradient(0deg,#171522b5 0%,transparent 47%)}
+.game-dialogue{background:#211b2df5;border:1px solid #e7c3db54;border-radius:19px;box-shadow:0 7px 0 #17111f9c,0 16px 45px #120c1d60;padding:18px 23px 17px;gap:12px;width:min(100%,850px);z-index:1}
+.story-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-dialogue .story-speaker{margin:0;font-size:16px;letter-spacing:.01em}
+.game-dialogue .story-dialogue h1,.game-story:not(.opening) .story-dialogue h1{font-size:clamp(20px,2.5vw,29px);line-height:1.28;font-weight:650;letter-spacing:-.025em;min-height:2.56em}
+.story-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.story-nav-left,.story-nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.story-nav-right{margin-left:auto}
+.story-key-hint{font-size:11px;color:#d0c3d5;display:flex;gap:4px}
+.game-dialogue .story-actions .primary{min-width:118px;min-height:42px;padding:10px 16px;font-size:14px}
+.game-dialogue .story-actions .textbtn{font-size:13px;padding:8px}
+.game-dialogue .story-cart{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;padding:10px 13px}
+.game-dialogue .story-cart small{grid-column:1/-1}
+.game-dialogue .story-cart .cart-total{grid-column:1/-1}
+.intro-visual[data-intro-ready=false],.intro-visual[data-intro-ready=failed]{background:#241a29 url(assets/cover.webp) right center/cover no-repeat}
+.intro-visual[data-intro-ready=false]>*,
+.intro-visual[data-intro-ready=failed]>*{visibility:hidden;animation:none!important}
+.intro-visual[data-intro-ready=false] *,.intro-visual[data-intro-ready=failed] *{animation:none!important}
+@media(max-width:700px){
+ .cover-stage{align-items:flex-end;padding:90px 22px 42px}
+ .cover-art{object-position:66% center;height:68svh;top:0;bottom:auto}
+ .cover-stage::before{background:linear-gradient(0deg,#191523 0%,#191523 27%,#19152300 72%)}
+ .cover-copy{gap:13px}
+ .cover-copy h1{font-size:clamp(46px,11vw,68px)}
+ .cover-key,.story-key-hint{display:none}
+ .game-story,.game-story.inspection{padding:min(50svh,380px) 12px 19px;align-items:flex-end;min-height:100svh}
+ .game-dialogue{padding:14px 14px 12px;gap:10px;border-radius:16px}
+ .game-dialogue .story-dialogue h1,.game-story:not(.opening) .story-dialogue h1{font-size:20px;line-height:1.33;min-height:3.5em}
+ .game-dialogue .story-cart{grid-template-columns:1fr;padding:10px}
+ .game-dialogue .story-actions .textbtn{padding:6px;font-size:12px}
+ .story-nav-left,.story-nav-right{gap:3px}
+ .story-progress span{width:18px}
+}
+.sound-button{font-weight:800;color:#e8c9d9;background:#2b2339cc;border:1px solid #ffffff25}
+.sound-button[aria-pressed=false]{color:#9e93a9}

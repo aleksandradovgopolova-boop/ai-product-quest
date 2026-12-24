@@ -108,7 +108,7 @@ body{background:var(--bg)}
 .story-mode .layout{max-width:none;padding:0}
 .story-header{position:absolute;top:0;left:0;right:0;background:linear-gradient(#171725b5,transparent);border:0;z-index:3}
 .story-stage{min-height:100svh;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:105px clamp(24px,7vw,112px) 48px;background:#171725}
-.story-picture{position:absolute;inset:0;background:url(assets/story-hero.png) center right / cover no-repeat;z-index:-3}
+.story-picture{position:absolute;inset:0;background:url(assets/story-hero.webp) center right / cover no-repeat;z-index:-3}
 .story-stage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#151521f2 0%,#191725de 27%,#191725ad 43%,#19172512 72%),linear-gradient(0deg,#14142150,transparent 25%);}
 .story-panel{width:min(100%,495px);display:flex;flex-direction:column;gap:20px;position:relative}
 .story-progress{display:flex;gap:6px}.story-progress span{height:3px;width:28px;border-radius:4px;background:#ffffff3b}.story-progress .lit{background:#f5a8d7}
@@ -141,33 +141,3 @@ body{background:var(--bg)}
 .zero-pet{aspect-ratio:1312/1199}
 .zero-display{top:27%;height:31%}
 
-/* Prologue: camera POV, quick close-up → settled wide shot.
-   All dialogue remains available immediately; reduced motion starts on the wide pose. */
-.story-stage.opening .story-picture {background-image:url(assets/intro-room.png);background-position:center;}
-.camera-closeup {position:absolute;inset:0;z-index:-3;pointer-events:none;background:url(assets/intro-camera.png) center / cover no-repeat;animation:camera-adjust 2.15s ease-in-out both;}
-.camera-frame{position:absolute;inset:clamp(14px,3vw,42px);z-index:1;pointer-events:none;animation:viewfinder 2.15s linear both;}
-.camera-frame i{position:absolute;width:22px;height:22px;border:2px solid #fff8;display:block}
-.camera-frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
-.camera-frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
-.camera-frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
-.camera-frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
-.camera-frame span{position:absolute;right:12px;bottom:12px;color:#ffced1;font-size:12px;letter-spacing:.1em;font-weight:700}
-.camera-frame span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#f77785;margin-right:6px}
-.story-stage.opening .story-dialogue{animation:greeting-in 2.15s ease both;}
-.story-photobomb{display:none}
-@keyframes camera-adjust{0%{opacity:1;transform:scale(1.04) rotate(-1.1deg)} 20%{transform:scale(1.025) rotate(.5deg)} 42%{transform:scale(1) rotate(0deg);opacity:1} 69%,100%{opacity:0;transform:scale(1)}}
-@keyframes viewfinder{0%,48%{opacity:1} 75%,100%{opacity:0}}
-@keyframes greeting-in{0%,61%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
-
-@media(max-width:700px){.story-stage.opening .story-picture,.camera-closeup,.story-photobomb{height:min(54vh,420px);background-position:72% center}.camera-frame{height: min(43vh,340px);top:65px}.story-stage.opening .story-panel{z-index:2}}
-@media(prefers-reduced-motion:reduce){.camera-closeup,.camera-frame{display:none}.story-stage.opening .story-dialogue,.story-photobomb{animation:none}}
-.nomotion .camera-closeup,.nomotion .camera-frame{display:none}
-.nomotion .story-stage.opening .story-dialogue,.nomotion .story-photobomb{animation:none}
-/* Stay in one room throughout the conversation; the next beats reuse the established wide camera. */
-.story-stage .story-picture{background-image:url(assets/intro-room.png);background-position:center;}
-.story-picture::after{content:"";position:absolute;inset:0;background:url(assets/intro-wave.png) center / cover no-repeat;pointer-events:none;filter:drop-shadow(0 4px 3px #24152e55)}
-.story-stage.opening .story-picture::after{animation:wide-reveal 2.15s ease both}
-@keyframes wide-reveal{0%,40%{opacity:0}70%,100%{opacity:1}}
-@media(max-width:700px){.story-stage .story-picture,.story-picture::after{background-position:72% center}}
-@media(prefers-reduced-motion:reduce){.story-stage.opening .story-picture::after{animation:none}}
-.nomotion .story-stage.opening .story-picture::after{animation:none}

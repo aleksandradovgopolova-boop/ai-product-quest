@@ -12,7 +12,7 @@ const beats=Object.freeze({
   zoe:pair('Зеро, ты опять в моих наушниках?','Zero, are those my headphones again?'),
   zero:pair('Я не украл их. Я провожу A/B-тест своего образа. Как тебе вариант B?','I didn’t steal them. I’m A/B testing my look. How’s variant B?'),
   motion:'laugh',zoeMotion:'laugh',zeroMotion:'wave',
-  art:'assets/duet-headphones.png',
+  art:'assets/duet-headphones.webp',
   artAlt:pair('Зои смеётся, а Зеро примеряет её наушники.','Zoe laughs as Zero tries on her headphones.')
  }),
  highfive:Object.freeze({
@@ -20,7 +20,7 @@ const beats=Object.freeze({
   zoe:pair('Есть идея, есть план. Ну что, дай пять!','We’ve got an idea and a plan. High five?'),
   zero:pair('Патч «командная работа» успешно установлен!','Teamwork patch successfully installed!'),
   motion:'highfive',zoeMotion:'highfive',zeroMotion:'highfive',
-  art:'assets/duet-highfive.png',
+  art:'assets/duet-highfive.webp',
   artAlt:pair('Зои и Зеро весело дают друг другу пять.','Zoe and Zero happily share a high five.')
  }),
  support:Object.freeze({
@@ -28,7 +28,7 @@ const beats=Object.freeze({
   zoe:pair('Застрять — нормально. Давай разложим задачу и начнём с самого маленького шага.','Getting stuck is normal. Let’s break it down and start with the smallest step.'),
   zero:pair('А я пока не буду жать «Запуск». Это тоже прогресс.','And I won’t press Launch just yet. That’s progress too.'),
   motion:'idle',zoeMotion:'wave',zeroMotion:'idle',
-  art:'assets/duet-support.png',
+  art:'assets/duet-support.webp',
   artAlt:pair('Зои и Зеро сидят на кремовом ковре и поддерживают друг друга.','Zoe and Zero sit on a cream rug and comfort each other.')
  })
 });

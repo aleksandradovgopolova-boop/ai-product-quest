@@ -9,7 +9,7 @@
 .duet-stage{
   position:relative;isolation:isolate;overflow:hidden;min-width:0;
   width:100%;aspect-ratio:16/9;min-height:270px;max-height:500px;
-  background:#3c2c43 url("assets/duet-stage.png") center 70%/cover no-repeat;
+  background:#3c2c43 url("assets/duet-stage.webp") center 70%/cover no-repeat;
   border:1px solid #ffffff20;border-radius:20px;
   box-shadow:0 12px 35px #100d2299;
 }
@@ -29,11 +29,11 @@
 }
 .duet-actor.zoe-actor{
   width:clamp(132px,29%,260px);aspect-ratio:3/4;
-  bottom:5%;left:23%;background-image:url("assets/zoe-walk.png");
+  bottom:5%;left:23%;background-image:url("assets/zoe-walk.webp");
 }
 .duet-actor.zero-actor{
   width:clamp(94px,16.5%,150px);aspect-ratio:3/4;
-  bottom:5%;right:24%;background-image:url("assets/zero-walk.png");
+  bottom:5%;right:24%;background-image:url("assets/zero-walk.webp");
 }
 .duet-actor[data-motion="walk"]{
   animation:duet-walk-frames 1.2s steps(1,end) both;

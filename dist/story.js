@@ -6,6 +6,8 @@ export const story=[
  {speaker:'zero',line:pair('Я всё проверил! Ну… почти. Люди кладут букеты в корзину, а потом исчезают. Посмотри.','I checked everything! Well… almost. People add bouquets to their cart, then disappear. Take a look.'),inspect:true},
  {speaker:'zoe',line:pair('Хм. Цена меняется в самом конце. Но это пока только улика. Поможешь выяснить, что пошло не так?','Hmm. The price changes at the very end. But that’s just a clue. Help us figure out what went wrong?')},
 ];
+export const beginStory=s=>s.view==='cover'?{...s,view:'prologue',storyStep:0}:s;
+export function previousStory(s){return s.view==='prologue'&&s.storyStep>0?{...s,storyStep:s.storyStep-1}:s}
 export const endStory=s=>({...s,storySeen:true,storyStep:0,view:'world'});
 export const replayStory=s=>({...s,storyStep:0,view:'prologue'});
 export function nextStory(s){return s.view==='prologue'&&s.storyStep<story.length-1?{...s,storyStep:s.storyStep+1}:s}
