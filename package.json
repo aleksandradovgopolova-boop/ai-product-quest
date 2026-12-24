@@ -8,6 +8,11 @@
     "assets:check": "node tools/asset-check.mjs && node tools/motion-build.mjs --check",
     "motion:build": "node tools/motion-build.mjs",
     "qa:prepare": "node tools/qa-stage.mjs",
-    "qa:clean": "node tools/qa-stage.mjs --clean"
+    "qa:clean": "node tools/qa-stage.mjs --clean",
+    "release:check": "node tools/release-check.mjs",
+    "verify": "npm run release:check && npm test && npm run assets:check"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

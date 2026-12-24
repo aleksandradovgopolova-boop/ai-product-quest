@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initialProject,loadProject,setNote,setProjectName,removeNote,noteCount,availableNotes,exportProject,canEdit,prompts,PROJECT_KEY,MAX_NOTE} from '../dist/project.js';
+import {initialProject,loadProject,validateProjectRecord,exportAgentBrief,setNote,setProjectName,removeNote,noteCount,availableNotes,exportProject,canEdit,prompts,PROJECT_KEY,MAX_NOTE} from '../dist/project.js';
 import {missions,initial,load,KEY} from '../dist/model.js';
 import {chapters,chapterFor} from '../dist/chapters.js';
 import {renderProject,renderProjectEditor} from '../dist/project-ui.js';
@@ -17,7 +17,7 @@ test('edit, persist, sanitize, keep notes after learning reset',()=>{
  const p=setNote(initialProject(),[id],id,'Русский текст');assert.deepEqual(loadProject(JSON.stringify(p)),p);
  const next=setNote(p,[],id,'Edited');assert.equal(noteCount(next),1);assert.equal(next.notes[id],'Edited');assert.ok(canEdit(next,[],id));assert.equal(availableNotes(next,[],missions).length,1);
  assert.equal(noteCount(removeNote(next,id)),0);assert.equal(noteCount(next),1);assert.equal(loadProject('broken').v,1);
- const corrupt=loadProject(JSON.stringify({v:1,notes:{[id]:'a'.repeat(MAX_NOTE+99),unknown:'x'},name:' A\nB '}));assert.equal(corrupt.notes[id].length,MAX_NOTE);assert.equal(corrupt.name,'A B');assert.equal(noteCount(corrupt),1)
+ const corrupt=loadProject(JSON.stringify({v:1,notes:{[id]:'a'.repeat(MAX_NOTE+99),unknown:'x'},name:' A\nB '}));assert.equal(corrupt.notes[id].length,MAX_NOTE);assert.equal(corrupt.name,'A B');assert.equal(noteCount(corrupt),2);assert.equal(corrupt.notes.unknown,'x')
 });
 test('Markdown exports only authored notes, protects fence and does not leak campaign context',()=>{
  const p=setProjectName(setNote(initialProject(),[id],id,'<script>alert(1)</script>\n````'), 'My secret-free project');
@@ -40,4 +40,22 @@ test('optional ordering puzzle permits mistakes, retry, no duplicates',()=>{
 });
 test('legacy sound mute remains muted and separate channels restore safely',()=>{
  assert.deepEqual(parseSoundPrefs('off',null),{enabled:false,music:true,effects:true});assert.deepEqual(parseSoundPrefs('on','{"music":false,"effects":true}'),{enabled:true,music:false,effects:true});assert.deepEqual(parseSoundPrefs(null,'broken'),{enabled:true,music:true,effects:true})
+});
+
+test('historical and prototype-named notes remain data, read-only and exportable',()=>{
+ const historical=JSON.parse('{"v":1,"name":"","notes":{"retired.mission":" Old draft ","__proto__":"Archived prototype key"}}');
+ assert.equal(validateProjectRecord(historical),true);
+ const p=loadProject(JSON.stringify(historical));
+ assert.deepEqual(p,historical);assert.equal(Object.getPrototypeOf(p.notes),Object.prototype);assert.equal(Object.hasOwn(p.notes,'__proto__'),true);
+ assert.equal(canEdit(p,['retired.mission'],'retired.mission'),false);assert.equal(removeNote(p,'retired.mission'),p);
+ const next=setNote(p,[id],id,'New draft');assert.equal(next.notes['retired.mission'],' Old draft ');
+ for(const md of [exportProject(next,missions,'en'),exportAgentBrief(next,missions,'ru')]){assert.match(md,/retired\.mission/);assert.match(md,/ Old draft /);assert.match(md,/Archived prototype key/)}
+});
+test('strict validation rejects formats the legacy loader would otherwise lose',()=>{
+ assert.equal(validateProjectRecord(initialProject()),true);
+ assert.equal(validateProjectRecord({v:1,name:'ok',notes:{[id]:'a'.repeat(MAX_NOTE+1)}}),false);
+ assert.equal(validateProjectRecord({v:1,name:' A ',notes:{}}),false);
+ assert.equal(validateProjectRecord({v:1,name:'ok',notes:{unknown:{draft:'body'}}}),false);
+ assert.equal(validateProjectRecord({v:1,name:'ok',notes:{},extra:'metadata'}),false);
+ assert.equal(validateProjectRecord({v:1,name:'ok',notes:[]}),false);
 });
