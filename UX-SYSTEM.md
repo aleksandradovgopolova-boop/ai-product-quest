@@ -35,3 +35,6 @@ The optional “My project” surface separates player-authored work from traini
 
 ### Game shell (0.10.0)
 HUD: one gear, scene context and XP; no global locale or sound controls. Dock lives below the active scene, with four explicit bilingual labels and selected state. Keep title and prologue free of dock. A dialog makes all background content inert, including the dock. Preserve map marker geometry and footer below map; reserve dock space in the scrollable document. Settings use explicit pressed states and never reset the current quest or project. Amber = active/XP; pink = action; mint = completion.
+
+### Scene mode (0.11.0)
+Game canvas comes first. No full-width navigation bar, sidebar card stack, or framing border on the map. The desktop map uses the actual available height above its lower ribbon to keep waypoints reachable; the route is collapsible. On narrow screens the ribbon flows below the map and the dock keeps reserved space. Use surfaces and type rather than nested borders; retain focus and explicit answer feedback. Existing character assets are staged over the approved room art.

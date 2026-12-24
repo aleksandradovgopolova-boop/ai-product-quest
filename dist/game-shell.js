@@ -8,7 +8,7 @@ const tabs=[
 ];
 export function gameHud({locale,view,title,xp,context}){
  const t=(ru,en)=>tr(locale,ru,en),story=storyViews.includes(view);
- return `<header class="header game-hud ${story?'story-header':''}"><div class="hud-identity"><div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>${esc(title)}</span></div>${story?'':`<span class="hud-context">${esc(context)}</span>`}</div><div class="right hud-right">${story?'':`<div class="xp" title="${t('Опыт','Experience')}"><span class="xp-star" aria-hidden="true">✦</span><b>${xp}</b><span>XP</span></div>`}<button class="iconbtn hud-gear" data-action="settings" aria-label="${t('Настройки','Settings')}" title="${t('Настройки','Settings')}">⚙</button></div></header>`;
+ return `<header class="header game-hud ${story?'story-header':''}"><div class="hud-identity">${story?`<div class="brand"><span class="brandmark" aria-hidden="true">✦</span><span>${esc(title)}</span></div>`:view==='world'?'':`<span class="hud-context">${esc(context)}</span>`}</div><div class="right hud-right">${story?'':`<div class="xp" title="${t('Опыт','Experience')}"><span class="xp-star" aria-hidden="true">✦</span><b>${xp}</b><span>XP</span></div>`}<button class="iconbtn hud-gear" data-action="settings" aria-label="${t('Настройки','Settings')}" title="${t('Настройки','Settings')}">⚙</button></div></header>`;
 }
 export function gameDock({locale,view}){
  if(storyViews.includes(view))return '';

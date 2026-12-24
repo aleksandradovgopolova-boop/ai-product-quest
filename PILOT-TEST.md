@@ -95,3 +95,6 @@ Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 7
 
 ### 0.10.0 game shell
 57 unit tests pass. Managed browser preview: 368 assertions, zero failures across RU/EN and 360×800, 390×844, 768×1024, 1440×900. Includes title/prologue settings access, locale changes without resetting the introduction, modal background inertness including dock, restored gear focus, persisted channel preferences, navigation, mission retry, quality gate and project artifacts. Desktop map and settings visually inspected. Not a substitute for actual player testing.
+
+### 0.11.0 scene mode
+57 unit tests pass. Final managed browser preview: 392 assertions, zero failures across RU/EN and 360×800, 390×844, 768×1024, 1440×900. New checks verify no intersections between waypoint targets or with the default ribbon/dock, route disclosure and accessible list alternative. Desktop map and mission scene visually inspected after changes. No real-player testing yet.

@@ -33,3 +33,9 @@ Sound: separate music/effects preferences under the master mute, lower music/eff
 - HUD replaces the website-style navigation: scene context, XP and one settings entry; game dock for Map, Codex, Practice and My project.
 - Settings available from title screen and prologue: RU/EN, master sound, independent music/effects and reduced motion. Existing progress and audio keys retained.
 - World art, map positions and character assets unchanged; quest panel, waypoint states and consistent matte frames emphasize the game loop.
+
+## 0.11.0 — Immersive scene mode
+- World is an illustrated game canvas with floating objective and XP; mission, route and dialogue occupy the lower scene ribbon rather than separate sidebar cards.
+- Mission and receipt use the room backdrop and transparent character staging, with one task surface.
+- Matte surfaces replace most outlines. The focus ring, selected waypoint and feedback states remain distinct.
+- Original artwork, coordinates, progress and settings keys are preserved. Narrow screens use vertically flowing scenes.
