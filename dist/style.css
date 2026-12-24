@@ -102,3 +102,41 @@ body{background:var(--bg)}
 .lab-note{font-size:13px;color:#bcb4cc}
 @media(min-width:721px){.exercise:has(.lab-panel){padding:22px 25px;gap:10px}.exercise:has(.lab-panel) .scenario{padding:9px 12px;font-size:14px}.exercise:has(.lab-panel) .option{padding:10px 13px;min-height:48px}.exercise:has(.lab-panel) .options{gap:7px}}
 @media(max-width:480px){.repo-grid{grid-template-columns:1fr}.repo-tree{grid-template-columns:repeat(2,minmax(0,1fr))}.check-row{flex-direction:column;gap:2px}.check-row small{text-align:left}}
+
+/* Story-first opening: keep art and dialogue visually continuous. */
+.story-mode{background:#171725}
+.story-mode .layout{max-width:none;padding:0}
+.story-header{position:absolute;top:0;left:0;right:0;background:linear-gradient(#171725b5,transparent);border:0;z-index:3}
+.story-stage{min-height:100svh;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:105px clamp(24px,7vw,112px) 48px;background:#171725}
+.story-picture{position:absolute;inset:0;background:url(assets/story-hero.png) center right / cover no-repeat;z-index:-3}
+.story-stage:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#151521f2 0%,#191725de 27%,#191725ad 43%,#19172512 72%),linear-gradient(0deg,#14142150,transparent 25%);}
+.story-panel{width:min(100%,495px);display:flex;flex-direction:column;gap:20px;position:relative}
+.story-progress{display:flex;gap:6px}.story-progress span{height:3px;width:28px;border-radius:4px;background:#ffffff3b}.story-progress .lit{background:#f5a8d7}
+.story-speaker{font-size:15px;font-weight:800;color:#ff9bcd;margin-bottom:10px}.story-speaker.zero{color:#ffcb78}
+.story-dialogue h1{font-size:clamp(24px,3vw,43px);line-height:1.15;letter-spacing:-.035em;font-weight:720;outline:0}
+.story-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.story-actions .primary{background:#ff9fd0;color:#291528;min-width:150px;width:auto}.story-actions .textbtn{color:#e4dbe6;width:auto}
+.story-cart{background:#23212ff2;border:1px solid #ffffff23;border-radius:15px;padding:16px;display:grid;gap:12px;max-width:395px}.story-cart>div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}.story-cart .primary{background:#ffd49a;color:#36231e}.story-cart .cart-total{border-top:1px solid #ffffff22;padding-top:10px}
+.portrait.duo{position:relative}.portrait.duo .zero-sprite{position:absolute;width:36%;height:52%;object-fit:contain;bottom:0;right:3%;filter:drop-shadow(0 5px 7px #0b0b1b88)}
+.speaker-tag{color:#ffacd8;margin-right:4px}.zero-aside{font-size:12px;line-height:1.45;color:#dacfe0;padding:9px 4px 2px}.zero-aside b{color:#ffcd85;margin-right:5px}
+@media(max-width:700px){.story-header{height:65px}.story-stage{padding: min(50vh,340px) 20px 25px;align-items:flex-end;min-height:100svh;overflow:visible}.story-picture{height: min(54vh,420px);background-position:70% center;background-size:cover}.story-stage:before{background:linear-gradient(0deg,#171725 0%,#171725 42%,#17172500 85%);inset:0}.story-panel{gap:13px;width:100%}.story-dialogue h1{font-size:25px}.story-cart{padding:12px;gap:8px}.story-actions .primary{min-width:120px}.story-stage.inspection{padding-top:min(38vh,280px)}}
+
+/* Zero: the approved face A, with B/C as animated key poses.
+   Screen is a separate CSS layer; the character art remains unchanged. */
+.zero-pet{position:absolute;bottom:0;right:0;width:43%;aspect-ratio:1;background:transparent;display:block;padding:0;isolation:isolate;transform-origin:50% 90%;z-index:2;transition:transform .18s}
+.portrait.duo .zero-pet .zero-body{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 7px #0b0b1b88);animation:none}
+.zero-pet:not(:disabled):active{transform:rotate(-4deg) scale(.96)}
+.zero-display{position:absolute;left:25%;top:35%;width:50%;height:30%;pointer-events:none;display:block;color:#ffb52a;filter:drop-shadow(0 0 2px #ffb52a55)}
+.zero-eye,.zero-mouth{position:absolute;display:block;background:currentColor;transition:height .18s,width .18s,transform .18s,border-radius .18s,clip-path .18s,top .18s;transform-origin:50% 50%}
+.zero-eye{top:20%;height:23%;width:27%;border-radius:0 0 100% 100%;transform:rotate(-13deg)}
+.zero-eye.left{left:11%;width:23%}.zero-eye.right{right:10%;transform:rotate(-18deg)}
+.zero-mouth{left:40%;top:61%;width:25%;height:14%;background:transparent;border-bottom:2px solid currentColor;border-radius:0 0 65% 70%;transform:rotate(-14deg)}
+.zero-pet[data-face=smirk] .zero-eye{height:17%;border-radius:2px 2px 3px 3px;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}.zero-pet[data-face=smirk] .zero-mouth{width:30%}
+.zero-pet[data-face=laugh] .zero-eye{height:8%;border-radius:99px;transform:rotate(-10deg)}.zero-pet[data-face=laugh] .zero-mouth{height:21%;background:currentColor;border:0;border-radius:0 0 90% 90%;transform:rotate(-9deg)}
+.zero-pet[data-face=focus] .zero-eye{height:26%;width:15%;border-radius:2px;transform:none}.zero-pet[data-face=focus] .zero-mouth{height:4%;width:18%;background:currentColor;transform:none;border:0;border-radius:99px}
+.zero-pet[data-face=calm] .zero-eye{height:20%;width:24%;border-radius:4px;transform:none}.zero-pet[data-face=calm] .zero-mouth{height:11%;width:18%;transform:none}
+.story-stage:not(.opening) .story-dialogue h1{font-size:clamp(24px,2.45vw,34px);line-height:1.2}
+@media(prefers-reduced-motion:reduce){.zero-eye,.zero-mouth,.zero-pet{transition:none!important}}
+.nomotion .zero-eye,.nomotion .zero-mouth,.nomotion .zero-pet{transition:none!important}
+@media(max-width:700px){.story-stage:not(.opening) .story-dialogue h1{font-size:23px}.zero-pet{width:52%;right:-2%}}
+.zero-pet{aspect-ratio:1312/1199}
+.zero-display{top:27%;height:31%}

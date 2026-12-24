@@ -1,8 +1,9 @@
+import {story} from './story.js';
 import {missions} from './missions.js';
 export {missions};
 export const KEY='buildworld.first-playable.v1';
-const views=['world','mission','receipt','codex','practice','briefing'];
-export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'world',mapList:false,nomotion:false,lastCompleted:null});
+const views=['world','mission','receipt','codex','practice','briefing','prologue'];
+export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'prologue',storySeen:false,storyStep:0,mapList:false,nomotion:false,lastCompleted:null});
 export const nextIndex=s=>missions.findIndex(m=>!s.completedIds.includes(m.id));
 export const activeMission=s=>missions[nextIndex(s)]??null;
 export const finished=s=>nextIndex(s)===-1;
@@ -19,10 +20,10 @@ export function load(raw){
  s.lastCompleted=s.completedIds.includes(o.lastCompleted)?o.lastCompleted:(s.completedIds.at(-1)??null);
  const m=activeMission(s);
  if(m&&!migratedCompletion){s.step=Number.isInteger(o.step)&&o.step>=0&&o.step<m.questions.length?o.step:0;s.started=!!o.started;s.selected=Number.isInteger(o.selected)&&o.selected>=0&&o.selected<m.questions[s.step].ru.options.length?o.selected:null;s.feedback=s.selected!==null&&['correct','wrong'].includes(o.feedback)?(s.selected===m.questions[s.step].correct?'correct':'wrong'):null}
- s.view=views.includes(o.view)?o.view:'world';if(migratedCompletion&&['mission','receipt'].includes(s.view))s.view='world';if(s.view==='mission'&&!m)s.view='world';if(s.view==='receipt'&&!s.lastCompleted)s.view='world';return s;
+ s.storySeen=typeof o.storySeen==='boolean'?o.storySeen:true;s.storyStep=Number.isInteger(o.storyStep)&&o.storyStep>=0&&o.storyStep<story.length?o.storyStep:0;s.view=views.includes(o.view)?o.view:'world';if(migratedCompletion&&['mission','receipt'].includes(s.view))s.view='world';if(s.view==='mission'&&!m)s.view='world';if(s.view==='receipt'&&!s.lastCompleted)s.view='world';return s;
  }catch{return initial()}
 }
-export function start(s){return finished(s)?{...s,view:'codex'}:{...s,started:true,view:'mission'}}
+export function start(s){return finished(s)?{...s,view:'codex'}:{...s,storySeen:true,storyStep:0,started:true,view:'mission'}}
 export function select(s,i){const m=activeMission(s);if(!m||s.feedback||!Number.isInteger(i)||i<0||i>=m.questions[s.step].ru.options.length)return s;return {...s,selected:i}}
 export function submit(s,i=s.selected){const m=activeMission(s);if(!m||s.view!=='mission'||s.feedback||!Number.isInteger(i)||i<0||i>=m.questions[s.step].ru.options.length)return s;return {...s,selected:i,attempts:s.attempts+1,started:true,feedback:i===m.questions[s.step].correct?'correct':'wrong'}}
 export function retry(s){return s.feedback==='wrong'?{...s,selected:null,feedback:null}:s}
