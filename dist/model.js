@@ -1,7 +1,7 @@
 import {missions} from './missions.js';
 export {missions};
 export const KEY='buildworld.first-playable.v1';
-const views=['world','mission','receipt','codex','practice'];
+const views=['world','mission','receipt','codex','practice','briefing'];
 export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'world',mapList:false,nomotion:false,lastCompleted:null});
 export const nextIndex=s=>missions.findIndex(m=>!s.completedIds.includes(m.id));
 export const activeMission=s=>missions[nextIndex(s)]??null;

@@ -8,3 +8,6 @@ Status: working direction, awaiting final visual approval.
 - UI: solid dark plum surfaces, concise labels, one primary action, contrast-aware progress and feedback, minimal motion; accessible text conveys state regardless of images.
 - Code-first design: use shared CSS tokens, inspect actual browser screenshots desktop/mobile rather than rely on mockup; no Figma. Production art still requires an approved character turnaround and consistent assets, not independently regenerated frames.
 - Current art is generated concept art. Do not represent it as hand-illustrated.
+
+## v0.3 world
+Map revised toward graphic editorial 2.5D: simplified foliage and buildings, deliberate sunset colors, broad shadow planes, less photo texture. Preserve the seven landmarks and existing interaction coordinates. Map remains generated concept art, not hand-painted production art. Reduce marker visual noise: muted locked states, amber available, mint complete, labels and non-color status available in list view.

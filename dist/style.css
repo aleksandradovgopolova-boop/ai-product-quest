@@ -40,3 +40,44 @@ body{background:var(--bg)}
 .node-icon,.node-label{border-radius:9px}
 .progress>i{background:var(--mint)}
 .bubble{background:#43364f}.bubble:before{background:#43364f}
+
+/* Chapter 2: a compact adventure HUD, with quieter map labels and matte surfaces. */
+.map{height:auto;aspect-ratio:3/2;min-height:0}
+.worldgrid{align-items:start}
+.worldgrid .companion{gap:8px}.worldgrid .portrait img{height:170px}
+.worldgrid .bubble{min-height:0;padding:11px 12px}
+.worldgrid .missioncard{gap:8px}.worldgrid .missioncard .sub{margin-top:2px;line-height:1.4}
+.route-item{padding:7px 8px}.node-label{font-weight:700;background:#1b1a2ce8;border:1px solid #ffffff24}
+.node-icon{width:40px;height:40px;border-radius:50%;box-shadow:0 3px 0 #171527;background:#332d43}
+.node.open .node-icon{color:#28243b;background:#f5d388;border-color:#fff0c9;box-shadow:0 0 0 4px #f5d38842,0 3px 0 #493e3b}
+.node.open .node-label{background:#f5d388;color:#30293d;border-color:#f5d388}
+.node.done .node-icon{background:#b4dbcb;border-color:#d4f4e7;color:#28443b}
+.node.done .node-label{border-color:#b4dbcb80}
+.lock-shape{display:block;width:13px;height:11px;border:1.6px solid #b7b0c8;border-radius:2px;position:relative;margin-top:5px}
+.lock-shape:before{content:"";position:absolute;left:2px;right:2px;top:-8px;height:7px;border:1.6px solid #b7b0c8;border-bottom:0;border-radius:8px 8px 0 0}
+.prototype{background:#171524;border:1px solid #51485e;border-radius:16px;padding:14px;display:grid;gap:12px}
+.prototype-head{display:flex;align-items:center;justify-content:space-between}
+.variant-tabs{display:flex;gap:6px}
+.variant-tabs button{padding:8px 16px;border-radius:8px;background:#302a44}
+.variant-tabs .active{background:#e8c78f;color:#2c2539;font-weight:800}
+.cart-preview{background:#f5ebdc;color:#30273b;border-radius:12px;padding:15px;display:grid;gap:9px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:12px}
+.cart-total{border-top:1px solid #d2c4b6;padding-top:9px;font-weight:750}
+.cart-preview-cta{background:#46384f;color:#fff5eb;text-align:center;border-radius:8px;padding:9px;font-size:13px}
+.team-note{margin-top:18px}
+@media(max-width:1000px){.map{height:auto;min-height:410px;aspect-ratio:3/2}}
+@media(max-width:720px){.map{height:410px;aspect-ratio:auto;min-height:0}.worldgrid .portrait img{height:110px}.worldgrid .companion{gap:6px 12px}.worldgrid .bubble{padding:10px}}
+.dot.available{background:#f5d388}.dot.done{background:#b4dbcb}
+.route-item.current .route-symbol{background:#f5d388;color:#342c38}
+.route-symbol.done{background:#b4dbcb;color:#28443b}
+.cart-preview-cta:hover{background:#6e5577}
+@media(min-width:721px){
+.missioncolumns{align-items:start}
+.missioncolumns .companion{position:sticky;top:20px;min-height:360px}
+.exercise:has(.prototype){padding:24px 28px;gap:12px}
+.exercise:has(.prototype) .scenario{padding:9px 12px;font-size:14px}
+.exercise:has(.prototype) .prototype{padding:10px;gap:8px}
+.exercise:has(.prototype) .cart-preview{padding:10px;gap:6px}
+.exercise:has(.prototype) .option{padding:10px 13px;min-height:48px}
+.exercise:has(.prototype) .options{gap:7px}
+}
