@@ -125,3 +125,8 @@ Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a nor
 - Opened internal Asset Studio and inspected actual stage screenshot at high-five start and settled pose; toggle showed static reduced-motion pose. Bodies and face displayed, no screenshot proof of frame-accurate palm contact. Legacy fractional Zero atlas and inconsistent separate room stills remain tracked visual debt.
 - New scope illustration is a separate studio scene, not a new room angle. Raw generation source preserved outside dist. Two unused old alpha plates moved outside dist byte-for-byte, so not fetched or packaged as runtime assets; no references in shipping code.
 - Asset integrity check and generated motion CSS freshness check pass. No measured real-device load time or actual user playtest; no new audio or full skeletal rig.
+
+### v0.18 articulated Zero pilot — 24 Dec 2026
+- Automated tests: 96/96 PASS. Asset gate 30 assets, 2,764,762 bytes; opening asset list unchanged at 768,602 bytes. Existing fractional zero-walk atlas tolerance warning remains.
+- Browser isolated smoke: 1,344 PASS, 0 FAIL, DONE at six viewport sizes 360×800, 390×844, 768×1024, 1280×720, 1440×810, 1920×1080, RU and EN. Checks added for playground width, loaded atlas, consecutive actions preserving XP, exit focus.
+- Actual browser screenshots: ready idle, wave with changing shoulder/elbow and face, corrected leg joint overlap, laugh. Existing room is not modified. No claim of measured device FPS or finished Zoe rig; subjective art quality and normal-motion timing on real low-end devices remain to validate.

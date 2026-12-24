@@ -320,6 +320,30 @@
       "alpha": true,
       "maxBytes": 120000,
       "sha256": "9db6a140f19f5733fc31a868922a685a604df718de040e7f4c42c0669267431b"
+    },
+    {
+      "path": "zero-rig.webp",
+      "kind": "atlas",
+      "maxBytes": 70000,
+      "sha256": "06dcdfc19d0c384e78c4609bcdb2c3cddd81f7f85628d9f63bb8e2b1cf07e421",
+      "width": 720,
+      "height": 720,
+      "alpha": true,
+      "grid": {
+        "columns": 3,
+        "rows": 3,
+        "frames": [
+          "shell",
+          "antenna",
+          "upper-arm",
+          "forearm",
+          "fist",
+          "right-boot",
+          "left-boot",
+          "palm",
+          "joint"
+        ]
+      }
     }
   ]
 }

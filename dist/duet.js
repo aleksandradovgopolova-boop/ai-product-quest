@@ -79,6 +79,7 @@ export function renderDuet({locale,sceneState}={}){
   </div>
   <div class="duet-controls duet-actions" role="group" aria-label="${L('Проведи время с Зои и Зеро','Spend time with Zoe and Zero')}">
     ${actionMarkup}
+    <button type="button" class="duet-action" data-action="rigOpen">${L('Поиграть с Зеро','Play with Zero')}</button>
     <button type="button" class="primary" data-action="briefing">${L('Познакомиться с ролями','Meet the team roles')}</button>
   </div>
  </section>`;

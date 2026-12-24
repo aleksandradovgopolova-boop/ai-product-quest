@@ -50,3 +50,11 @@ Asset review is a separate production gate: "PASS" means registry integrity and 
 
 ## Local visual review
 Run `npm run qa:prepare` to stage the internal asset studio and pilot test in the static preview, then use the normal Sites preview. Open `/__asset-studio.html` for the actual actors, floor guides, locale and reduced motion; run `/__qa.html` for functional regression. These files are not product pages. Run `npm run qa:clean` before packaging. The staging helper refuses modified/colliding files.
+
+### Articulated cutout pilot (v0.18)
+For Zero, preserve the transparent source atlas and its explicit crop/pivot data in `dist/zero-rig.js`. The deployed derivative can be regenerated without network access:
+```sh
+ffmpeg -hide_banner -loglevel error -y -i art/source/zero-rig-master.png -vf scale=720:720 -c:v libwebp -quality 85 dist/assets/zero-rig.webp
+node tools/asset-check.mjs --inspect dist/assets/zero-rig.webp
+```
+Register changed bytes only after visual review. Never convert the Zoe candidate into a published atlas until the torso is arms-free, skin/clothing seams and head proportions pass visual review, and a matched-scale pose comparison is accepted. Follow `RIG-PILOT.md` for contact constraints and motion QA. New clips should be data-first and add tests for joint limits, planted limbs, playback cancellation, and reduced motion.

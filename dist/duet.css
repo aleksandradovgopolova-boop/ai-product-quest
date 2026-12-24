@@ -225,3 +225,21 @@ body.nomotion .duet-stage .duet-actor{translate:var(--duet-rest-x) 0!important;s
     left:50%;right:auto;
   }
 }
+
+/* Independent close-up: no changes to the canonical room or scene positions. */
+.rig-playground{max-width:780px;margin:auto;padding:16px 20px 25px;color:var(--text,#fff1e7)}
+.rig-stage{position:relative;height:clamp(230px,48dvh,440px);display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 46%,#5f4148 0,#302332 54%,#1d1928 100%)}
+.rig-stage:before{content:"";position:absolute;z-index:-1;left:25%;right:25%;bottom:15%;height:9%;border-radius:50%;background:#100f16aa;filter:blur(9px)}
+.rig-stage canvas,.rig-fallback{position:absolute;height:100%;width:auto;max-width:100%;object-fit:contain;inset:0;margin:auto}
+.rig-stage canvas{visibility:hidden}
+.rig-playground[data-rig-ready=true] canvas{visibility:visible}
+.rig-playground[data-rig-ready=true] .rig-fallback{visibility:hidden}
+.rig-dialogue{margin:14px 4px 8px}.rig-dialogue b{color:#ffce79;font-size:.88rem}.rig-dialogue p{margin:5px 0 10px;font-size:1.12rem}
+.rig-actions{display:flex;gap:10px;flex-wrap:wrap}.rig-actions button{flex:1 1 110px;min-height:44px}.rig-actions button:disabled{opacity:.5}.rig-actions button[aria-pressed=true]{background:#6a4a38;color:#ffe5b9}
+@media(max-height:640px){.rig-stage{height:clamp(180px,38dvh,300px)}}
+.rig-actions .duet-action{border:0;border-radius:12px;background:#392c40;color:#f6e5eb;font:inherit;font-weight:650;padding:10px 16px;box-shadow:0 3px 0 #201a2b;transition:background .15s,transform .15s;cursor:pointer}
+.rig-actions .duet-action:hover{background:#50374b}
+.rig-actions .duet-action[aria-pressed=true]{background:#715342;color:#ffe4ac;box-shadow:0 3px 0 #352820}
+.rig-actions .duet-action:active{transform:translateY(2px)}
+@media(prefers-reduced-motion:reduce){.rig-actions .duet-action{transition:none}}
+.nomotion .rig-actions .duet-action{transition:none}
