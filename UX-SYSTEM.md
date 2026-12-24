@@ -32,3 +32,6 @@
 
 ## 0.9.0 — personal workspace
 The optional “My project” surface separates player-authored work from training notes. A short contextual prompt opens from each completed mission receipt or Codex card, and the editor can also be reached by the top-level navigation. Saved drafts are labeled as drafts, not validated evidence. Keep the action secondary to continuing the mission. One draft per stable mission ID, no XP or mandatory completion. Explicit save and separate deletion; local only; Markdown export fences user content. Name and notes survive campaign reset. Closing an unsaved editor keeps the input for this session only. Do not send notes to agents automatically. A future game must use its own game ID and note schema.
+
+### Game shell (0.10.0)
+HUD: one gear, scene context and XP; no global locale or sound controls. Dock lives below the active scene, with four explicit bilingual labels and selected state. Keep title and prologue free of dock. A dialog makes all background content inert, including the dock. Preserve map marker geometry and footer below map; reserve dock space in the scrollable document. Settings use explicit pressed states and never reset the current quest or project. Amber = active/XP; pink = action; mint = completion.

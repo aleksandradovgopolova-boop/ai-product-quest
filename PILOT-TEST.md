@@ -92,3 +92,6 @@
 
 ## 0.9.0 — personal project & emotional loop, 24 December
 Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 768 and 1440 px, RU and EN. Verified project editor, input escaping, explicit save, reload, locale-independent user text, edit/delete without XP changes, export button gating, optional plan reset and correct/incorrect sequence, chapter album, high-five layout, separate audio settings; also the prior campaign regression and race simulator. Markdown generation is covered by unit tests; actual external file use and real-device listening remain pilot tasks. No real participant results.
+
+### 0.10.0 game shell
+57 unit tests pass. Managed browser preview: 368 assertions, zero failures across RU/EN and 360×800, 390×844, 768×1024, 1440×900. Includes title/prologue settings access, locale changes without resetting the introduction, modal background inertness including dock, restored gear focus, persisted channel preferences, navigation, mission retry, quality gate and project artifacts. Desktop map and settings visually inspected. Not a substitute for actual player testing.

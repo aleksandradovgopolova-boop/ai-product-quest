@@ -28,3 +28,8 @@ Four chapter-specific duo dialogues unlock from actual campaign progress and rem
 My project is an independent local notebook with one optional authored draft per completed mission, a saved product name, editing and explicit deletion, Markdown download and a count of saved artifacts. No fabricated research or automated AI generation. Notes survive the learning reset and a locale change; unsaved text is held only for the current session, while explicitly saved notes survive refresh. No backend or cross-device synchronization. Browser clearing removes local notes; export important work. Separate namespaced key leaves the existing game progress intact and prepares future games to keep distinct drafts.
 
 Sound: separate music/effects preferences under the master mute, lower music/effects mix, reward cue priority, lazy audio cache, pause when hidden, new generated note-save cue (1.2s WAV source, encoded 1.224s MP3). No added libraries. Technical audio decoding/level check completed; subjective headphone listening remains unverified.
+
+## 0.10.0 — Game shell
+- HUD replaces the website-style navigation: scene context, XP and one settings entry; game dock for Map, Codex, Practice and My project.
+- Settings available from title screen and prologue: RU/EN, master sound, independent music/effects and reduced motion. Existing progress and audio keys retained.
+- World art, map positions and character assets unchanged; quest panel, waypoint states and consistent matte frames emphasize the game loop.
