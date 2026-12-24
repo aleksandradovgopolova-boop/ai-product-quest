@@ -3,28 +3,32 @@
 const part=(sx,sy,sw,sh,dx,dy,dw,dh,flipX=false)=>({sx,sy,sw,sh,dx,dy,dw,dh,flipX});
 const upper=part(438,7,121,185,-40,-14,79,121);
 const lower=part(641,7,112,185,-34,-15,70,116);
-const thigh=part(435,202,125,194,-51,-8,101,157);
-const shin=part(639,201,119,196,-47,-9,95,157);
+// Keep the existing full, two-pocket garment silhouette across both hips.
+// The narrow thighs are an underlay, not a second pair of visible pockets;
+// the longer shin cuts overlap under the garment instead of butting at knees.
+const thigh=part(435,202,125,194,-44,-8,88,157);
+const shin=part(639,201,119,196,-44,-31,88,179);
 const mirrored=p=>({...p,flipX:!p.flipX});
 export const ZOE_RIG={width:430,height:720,joints:[
  {id:'root',parent:null,x:215,y:681},
- {id:'leftHip',parent:'root',x:-43,y:-320,z:3,part:mirrored(thigh)},
+ {id:'leftHip',parent:'root',x:-43,y:-320,z:1,part:mirrored(thigh)},
  {id:'leftKnee',parent:'leftHip',x:0,y:147,z:2,part:mirrored(shin)},
- {id:'leftFoot',parent:'leftKnee',x:-6,y:147,z:1,part:part(18,434,160,143,-45,-44,77,69)},
- {id:'rightHip',parent:'root',x:43,y:-320,z:3,part:thigh},
+ {id:'leftFoot',parent:'leftKnee',x:-6,y:147,z:3,part:part(18,434,160,143,-45,-44,77,69)},
+ {id:'rightHip',parent:'root',x:43,y:-320,z:1,part:thigh},
  {id:'rightKnee',parent:'rightHip',x:0,y:147,z:2,part:shin},
- {id:'rightFoot',parent:'rightKnee',x:6,y:147,z:1,part:part(219,434,165,143,-35,-44,79,69)},
- // Raise the waistband art 8px into the torso: the original alpha masks only
- // touched at their cut edges. Keep the planted leg hierarchy unchanged.
- {id:'pelvis',parent:'root',x:0,y:-331,z:4,part:part(405,415,189,75,-78,-10,156,62)},
- {id:'torso',parent:'pelvis',x:0,y:0,z:6,part:part(229,4,142,192,-68,-177,136,184)},
+ {id:'rightFoot',parent:'rightKnee',x:6,y:147,z:3,part:part(219,434,165,143,-35,-44,79,69)},
+ // The whole pelvis uses the actual painted two-pocket panel, with an
+ // elongated knee underlap. Offset the torso over the left stance leg;
+ // feet retain their original anchors and the torso turns back toward Zero.
+ {id:'pelvis',parent:'root',x:-6,y:-331,z:4,part:part(405,415,189,173,-85,-10,170,156)},
+ {id:'torso',parent:'pelvis',x:0,y:0,angle:1.5,z:6,part:part(229,4,142,192,-68,-177,136,184)},
  // Neutral/joy neck core must overlap the collar at every sampled angle.
- {id:'neck',parent:'torso',x:0,y:-160,min:-12,max:12,z:9},
- {id:'leftShoulder',parent:'torso',x:-54,y:-147,angle:8,min:-38,max:65,z:5,part:mirrored(upper)},
- {id:'leftElbow',parent:'leftShoulder',x:8,y:94,angle:-8,min:-58,max:50,z:7,part:mirrored(lower)},
+ {id:'neck',parent:'torso',x:0,y:-160,angle:-2,min:-12,max:12,z:9},
+ {id:'leftShoulder',parent:'torso',x:-54,y:-147,angle:12,min:-38,max:65,z:5,part:mirrored(upper)},
+ {id:'leftElbow',parent:'leftShoulder',x:8,y:94,angle:-15,min:-58,max:50,z:7,part:mirrored(lower)},
  {id:'leftHand',parent:'leftElbow',x:0,y:91,z:8},
- {id:'rightShoulder',parent:'torso',x:54,y:-147,angle:-8,min:-85,max:35,z:5,part:upper},
- {id:'rightElbow',parent:'rightShoulder',x:-8,y:94,angle:8,min:-110,max:45,z:7,part:lower},
+ {id:'rightShoulder',parent:'torso',x:54,y:-147,angle:-4,min:-85,max:35,z:5,part:upper},
+ {id:'rightElbow',parent:'rightShoulder',x:-8,y:94,angle:15,min:-110,max:45,z:7,part:lower},
  {id:'rightHand',parent:'rightElbow',x:0,y:91,z:8}
 ]};
 const f=(at,angles)=>({at,joints:Object.fromEntries(Object.entries(angles).map(([id,angle])=>[id,{angle}]))});

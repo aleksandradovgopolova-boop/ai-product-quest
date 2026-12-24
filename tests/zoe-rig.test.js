@@ -49,7 +49,8 @@ test('bracketed face/hand swaps preserve independent head joint, never duplicate
 // cannot silently inherit stale measurements.
 const core={torsoTop:[50,4,35,17],torsoBottom:[20,175,95,11],pelvisTop:[35,12,115,20],neutralNeck:[95,177,35,13],joyNeck:[96,176,35,13]};
 function opaqueRect(p,[x,y,w,h]){
- return {dx:p.dx+x*p.dw/p.sw,dy:p.dy+y*p.dh/p.sh,dw:w*p.dw/p.sw,dh:h*p.dh/p.sh};
+ const dx=p.dx+x*p.dw/p.sw,dw=w*p.dw/p.sw;
+ return {dx:p.flipX?-(dx+dw):dx,dy:p.dy+y*p.dh/p.sh,dw,dh:h*p.dh/p.sh};
 }
 function contains(world,rect,x,y){
  const r=world.angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r),dx=x-world.x,dy=y-world.y;
@@ -84,5 +85,29 @@ test('waistband and both neck variants keep real opaque cores overlapping',()=>{
   const neck=opaqueRect(head,head.sy>=400?core.joyNeck:core.neutralNeck);
   assert.ok(coreOverlap(world.torso,bottom,world.pelvis,waist)>=1,'detached waistband at '+progress);
   assert.ok(coreOverlap(world.torso,top,world.neck,neck)>=1,'detached neck at '+progress);
+ }
+});
+
+// Source alpha minima are 253 (pelvis) and 252 (shin) on these cores.
+// Pin the same atlas fingerprint through the seam test above. Geometry and
+// draw order are necessary, but not sufficient, for an approved garment.
+test('full garment covers the thigh underlays and overlaps both shin cores',()=>{
+ const byId=Object.fromEntries(ZOE_RIG.joints.map(j=>[j.id,j]));
+ const pelvis=byId.pelvis;
+ assert.ok(pelvis.part.sh>=170,'do not crop the continuous pocket panel back to a waistband');
+ const lower=opaqueRect(pelvis.part,[20,147,149,15]);
+ const rest=worldJoints(ZOE_RIG);
+ assert.ok(rest.pelvis.x<rest.root.x,'weight shift over stance leg');
+ assert.notEqual(rest.leftElbow.angle,-rest.rightElbow.angle,'avoid a symmetric puppet stance');
+ for(const side of ['left','right']){
+  const hip=byId[side+'Hip'],knee=byId[side+'Knee'],foot=byId[side+'Foot'];
+  assert.ok(hip.z<knee.z&&knee.z<pelvis.z,'thighs underneath, never duplicate pocket details on top');
+  assert.ok(foot.z>knee.z,'shoe silhouette reads in front of cuff');
+  const shin=opaqueRect(knee.part,[20,8,88,22]);
+  for(let i=0;i<=120;i++){
+   const pose=samplePose(ZOE_RIG,ZOE_IDEA_CLIP,ZOE_IDEA_CLIP.durationMs*i/120),world=worldJoints(ZOE_RIG,pose);
+   assert.ok(coreOverlap(world.pelvis,lower,world[knee.id],shin)>=1,'direct opaque garment/shin overlap at '+side+' '+i);
+   assert.deepEqual(world[foot.id],rest[foot.id]);
+  }
  }
 });
