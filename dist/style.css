@@ -81,3 +81,24 @@ body{background:var(--bg)}
 .exercise:has(.prototype) .option{padding:10px 13px;min-height:48px}
 .exercise:has(.prototype) .options{gap:7px}
 }
+
+/* All full localized location names fit inside their map markers. */
+.node-label{max-width:136px;white-space:normal;text-align:center;line-height:1.18}
+@media(max-width:700px){.node-label{max-width:90px;font-size:11px}.node{min-width:62px}}
+.lab-panel{display:grid;gap:10px;background:#171524;border:1px solid #51485e;border-radius:15px;padding:12px;min-width:0}
+.lab-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.repo-grid{display:grid;grid-template-columns:minmax(130px,0.8fr) minmax(0,1.35fr);gap:12px}
+.repo-tree{display:grid;align-content:start;gap:5px}
+.repo-tree button{background:#302a44;border:1px solid transparent;color:#dcd6e9;border-radius:7px;padding:8px;text-align:left;font:600 12px ui-monospace,monospace;overflow-wrap:anywhere}
+.repo-tree button.active{background:#e8c78f;color:#30273b;border-color:#fff0c9}
+.repo-content{min-width:0;display:grid;gap:7px;align-content:start}
+.repo-content p{font-size:14px;line-height:1.4}
+.lab-panel pre{background:#242135;margin:0;padding:11px;border-radius:9px;overflow:auto;font:12px/1.48 ui-monospace,monospace;color:#cfddd6;white-space:pre-wrap;overflow-wrap:anywhere}
+.lab-actions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.lab-actions .secondary{min-height:38px;padding:7px 11px}
+.check-list{display:grid;gap:5px}
+.check-row{background:#28263a;border-radius:7px;padding:6px 9px;display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.check-row small{font-size:12px;text-align:right}.check-row.pass span{color:#b4dbcb}.check-row.fail span{color:#ffb1a8}
+.lab-note{font-size:13px;color:#bcb4cc}
+@media(min-width:721px){.exercise:has(.lab-panel){padding:22px 25px;gap:10px}.exercise:has(.lab-panel) .scenario{padding:9px 12px;font-size:14px}.exercise:has(.lab-panel) .option{padding:10px 13px;min-height:48px}.exercise:has(.lab-panel) .options{gap:7px}}
+@media(max-width:480px){.repo-grid{grid-template-columns:1fr}.repo-tree{grid-template-columns:repeat(2,minmax(0,1fr))}.check-row{flex-direction:column;gap:2px}.check-row small{text-align:left}}

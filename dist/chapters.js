@@ -1,13 +1,16 @@
+import {locationName} from './locations.js';
+const chapter=(id,prefix,ru,en)=>({id,prefix,ru:{title:locationName(id,'ru'),...ru},en:{title:locationName(id,'en'),...en}});
 export const chapters=[
- {id:'garden',prefix:'discovery.',ru:{title:'Discovery Garden',complete:'Сад восстановлен',description:'От проблемы до проверяемой гипотезы.'},en:{title:'Discovery Garden',complete:'Garden restored',description:'From problem to a testable hypothesis.'}},
- {id:'design',prefix:'design.',ru:{title:'Дизайн-студия',complete:'Студия открыта',description:'От пользовательского маршрута до спецификации.'},en:{title:'Design Studio',complete:'Studio opened',description:'From user journey to an actionable specification.'}}
+ chapter('garden','discovery.',{complete:'Сад восстановлен',description:'От проблемы до проверяемой гипотезы.'},{complete:'Garden restored',description:'From problem to a testable hypothesis.'}),
+ chapter('design','design.',{complete:'Студия открыта',description:'От пользовательского маршрута до спецификации.'},{complete:'Studio opened',description:'From user journey to an actionable specification.'}),
+ chapter('engineering','engineering.',{complete:'Лаборатория заработала',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Lab online',description:'From architecture to a verified code change.'})
 ];
 export const chapterFor=m=>chapters.find(c=>m?.id.startsWith(c.prefix));
 export const chapterMissions=(missions,c)=>missions.filter(m=>m.id.startsWith(c.prefix));
 export const chapterStatus=(missions,s,id)=>{
  const c=chapters.find(c=>c.id===id);if(!c)return id==='hub'?'done':'locked';
  const group=chapterMissions(missions,c);
- if(group.every(m=>s.completedIds.includes(m.id)))return 'done';
+ if(group.length&&group.every(m=>s.completedIds.includes(m.id)))return 'done';
  return chapters.slice(0,chapters.indexOf(c)).every(prev=>chapterMissions(missions,prev).every(m=>s.completedIds.includes(m.id)))?'open':'locked';
 };
 export const activeChapter=(missions,s)=>chapters.find(c=>chapterStatus(missions,s,c.id)==='open')??chapters.at(-1);
