@@ -113,3 +113,9 @@ Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a nor
 
 ### v0.15.0 integrated design pass
 61 Node checks and 1104 browser checks passed, six viewports 360×800, 390×844, 768×1024, 1280×720, 1440×810, 1920×1080 × RU/EN. New assertions cover modal bounds/overflow, action hierarchy, accessible progress and Zero response. Manually inspected desktop full-bleed map, equipment inventory, practical mission with both race variants, and receipt with earned XP/artefact. Real user playtest and motion/illustration production are not yet performed.
+
+### v0.16.0 — reactions and chapter handoffs
+- 67/67 Node tests; 1,176/1,176 isolated browser assertions across 6 viewports × RU/EN (reduced motion, audio muted for regression).
+- Chapter handoff opens only on an explicit action after a chapter receipt; Escape returns to the map, with no XP change. No new progress gate.
+- Ring/glasses contextual poses (generated original art; only consistent cells used) and companion dialogue. Headphones retains approved art. Three generated SFX edits, selected on deliberate gadget actions. No new music.
+- Full character rigs, human playtesting and subjective audio mix review are not represented by these tests.

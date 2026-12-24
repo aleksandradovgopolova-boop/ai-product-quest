@@ -1,6 +1,6 @@
 // Original assets; no fetch or playback until deliberate interaction.
 const KEY='buildworld.audio.v1', CHANNEL_KEY='buildworld.audio.channels.v1';
-const cues=new Set(['select','camera','zero','correct','retry','success','artifact']);
+const cues=new Set(['select','camera','zero','correct','retry','success','artifact','ring','glasses','headphones']);
 const rewardCues=new Set(['success','artifact']);
 export function parseSoundPrefs(master,raw){
  let music=true,effects=true;
