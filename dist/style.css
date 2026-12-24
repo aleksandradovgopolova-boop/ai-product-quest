@@ -10,3 +10,33 @@ body{background:radial-gradient(ellipse at 35% -10%,#343044,transparent 50%),var
 @media(max-width:720px){.worldgrid .map{min-height:280px}.portrait img,.missioncolumns .portrait img,.successgrid .portrait img{height:132px;object-position:50% 2%}.node-label{max-width:105px;overflow:hidden;text-overflow:ellipsis}}
 /* Portrait framing makes emotional reactions readable rather than tiny full-body art. */
 @media(min-width:721px){.portrait img{width:145%;max-width:none;height:250px;object-position:50% 0;justify-self:center}.missioncolumns .portrait img{height:275px}.successgrid .portrait img{height:280px}}
+/* Discovery chapter route */
+.route-list{display:flex;flex-direction:column;gap:5px;margin:2px 0 5px}
+.route-item{display:flex;align-items:center;gap:9px;background:#ffffff08;border:1px solid transparent;border-radius:10px;padding:8px 9px;min-width:0}
+.route-item.current{border-color:#b5dbc955;background:#b5dbc911}
+.route-item>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.route-item b{font-size:13px;font-weight:700;line-height:1.3}
+.route-item small,.route-time{font-size:11px;color:var(--muted)}
+.route-time{white-space:nowrap}
+.route-symbol{width:24px;height:24px;display:grid;place-items:center;border-radius:8px;background:#ffffff0e;color:#a9a5b2;flex-shrink:0}
+.route-item.current .route-symbol{background:#b5dbc9;color:#34453b}.route-symbol.done{background:#e7bd8a;color:#3c312a}
+.artifact{background:#ffffff08;border-left:2px solid var(--mint);padding:10px 12px;border-radius:8px;line-height:1.5;font-size:13px;color:var(--ink)}
+.artifact small{color:var(--mint);font-weight:750}.artifact p{margin:5px 0 0}
+.tile .artifact{margin-top:3px}.tile .tag{margin-top:auto}.cardgrid{align-items:stretch}
+@media(min-width:721px){.worldgrid .portrait img{height:200px}.worldgrid .companion{padding:13px}.worldgrid .missioncard{gap:10px;padding:15px}}
+
+/* Art direction: graphic editorial framing instead of generic glass/CG glow. */
+body{background:var(--bg)}
+.brandmark{background:#a99aff;border-radius:9px}
+.nav,.lang{background:#211e34;border-color:#39334f}
+.primary,.primary:hover:not(:disabled){background:#b5a6ff;color:#171529;box-shadow:0 4px 0 #675ab1}
+.companion{background:#302740;border-color:#56445e}
+.companion:before{display:none}
+.portrait img{filter:none;animation:none}
+.exercise{background:#262239;box-shadow:none;border-color:#48405d}
+.receipt{background:#29243d;box-shadow:none}
+.star{background:#f3d2ab;box-shadow:none;border-radius:19px}
+.node.open .node-icon{box-shadow:0 0 0 4px #8ef5d14a,0 4px 8px #16142b75}
+.node-icon,.node-label{border-radius:9px}
+.progress>i{background:var(--mint)}
+.bubble{background:#43364f}.bubble:before{background:#43364f}

@@ -1,13 +1,30 @@
+import {missions} from './missions.js';
+export {missions};
 export const KEY='buildworld.first-playable.v1';
-export const initial=()=>({v:1,locale:'ru',step:0,completed:false,xp:0,attempts:0,started:false,selected:null,feedback:null,mastery:'unseen',view:'world',mapList:false,nomotion:false,recallPassed:false});
-export const questions=[
-{correct:1,ru:{scene:'В Discovery Garden возникла проблема с онлайн-заказами. Пользователи уходят на шаге доставки.',question:'Что из этого — наблюдаемая проблема?',options:['Добавить доставку за час','Покупатели бросают оформление на шаге доставки','Улучшить интерфейс доставки'],hint:'Ищи наблюдаемое поведение, а не предлагаемую функцию.',good:'Точно! Это факт о поведении пользователей. Причину ещё предстоит выяснить.',bad:'Это идея изменения продукта. Сначала зафиксируй наблюдаемое затруднение.'},en:{scene:'Discovery Garden is having trouble with online orders. Shoppers leave at the delivery step.',question:'Which is the observed problem?',options:['Add one-hour delivery','Shoppers abandon checkout at the delivery step','Improve the delivery interface'],hint:'Look for observed behavior, not a proposed feature.',good:'Exactly! This is observed behavior. The cause still needs investigation.',bad:'That proposes a change. First identify the observed friction.'}},
-{correct:2,ru:{scene:'Команда предполагает, что покупателей отпугивает стоимость доставки.',question:'Как сформулировать гипотезу?',options:['Доставка точно слишком дорогая','Нужно срочно сделать доставку бесплатной','Покупатели уходят, потому что стоимость доставки неожиданно появляется в конце'],hint:'Гипотезу можно проверить; это не доказанный факт и не готовое решение.',good:'Да! Это возможная причина, которую можно проверить на данных.',bad:'Не выдавай предположение за факт и не спеши выбирать решение.'},en:{scene:'The team suspects delivery cost is driving shoppers away.',question:'Which statement is a hypothesis?',options:['Delivery is definitely too expensive','We must make delivery free immediately','Shoppers leave because the delivery cost appears unexpectedly at the end'],hint:'A hypothesis is testable, not a confirmed fact or a solution.',good:'Yes! It is a potential cause that can be investigated with evidence.',bad:'Do not treat an assumption as fact or rush into a solution.'}},
-{correct:0,ru:{scene:'Зои предлагает разобраться, прежде чем поручить агенту писать код.',question:'Какой следующий шаг поможет проверить гипотезу?',options:['Изучить воронку и поговорить с покупателями, которые не завершили заказ','Попросить AI сразу реализовать бесплатную доставку','Увеличить рекламный бюджет'],hint:'Сначала собери доказательства, которые подтвердят или опровергнут причину.',good:'Бинго! Ты выбрала проверку причины до разработки. Теперь у команды есть план исследования.',bad:'Это действие не проверяет нашу гипотезу. Найди способ собрать доказательства.'},en:{scene:'Zoe suggests investigating before asking an agent to write code.',question:'What is the best next step to test the hypothesis?',options:['Inspect the funnel and interview shoppers who abandoned checkout','Ask AI to implement free delivery immediately','Increase the advertising budget'],hint:'Gather evidence that could confirm or disprove the suspected cause.',good:'Bingo! You chose to investigate before building. The team now has a research plan.',bad:'That action does not test the hypothesis. Look for a way to gather evidence.'}}
-];
-export function load(raw){try{let s=JSON.parse(raw);if(!s||s.v!==1||!['ru','en'].includes(s.locale)||!Number.isInteger(s.step)||s.step<0||s.step>2)return initial();return {...initial(),...s,xp:s.completed?10:0};}catch{return initial()}}
-export function submit(s,i){if(s.feedback||s.completed||!Number.isInteger(i)||i<0||i>2)return s;return {...s,selected:i,attempts:s.attempts+1,started:true,feedback:i===questions[s.step].correct?'correct':'wrong'}}
-export function advance(s){if(s.feedback!=='correct'||s.completed)return s;if(s.step===questions.length-1)return {...s,completed:true,xp:10,mastery:'practiced',selected:null,feedback:null,view:'receipt'};return {...s,step:s.step+1,selected:null,feedback:null,view:'mission'}}
+const views=['world','mission','receipt','codex','practice'];
+export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'world',mapList:false,nomotion:false,lastCompleted:null});
+export const nextIndex=s=>missions.findIndex(m=>!s.completedIds.includes(m.id));
+export const activeMission=s=>missions[nextIndex(s)]??null;
+export const finished=s=>nextIndex(s)===-1;
+export const rewardTotal=ids=>missions.filter(m=>ids.includes(m.id)).reduce((n,m)=>n+m.xp,0);
+const idsFrom=x=>Array.isArray(x)?missions.filter(m=>x.includes(m.id)).map(m=>m.id):[];
+export function load(raw){
+ try{const o=JSON.parse(raw);if(!o||![1,2].includes(o.v))return initial();
+ let s={...initial(),locale:o.locale==='en'?'en':'ru',mapList:!!o.mapList,nomotion:!!o.nomotion,attempts:Number.isInteger(o.attempts)&&o.attempts>=0?o.attempts:0};
+ let ids=o.v===1?(o.completed?[missions[0].id]:[]):idsFrom(o.completedIds);
+ // Sequential campaign: only contiguous completed prefix is valid.
+ let count=missions.findIndex(m=>!ids.includes(m.id));if(count===-1)count=missions.length;
+ s.completedIds=missions.slice(0,count).map(m=>m.id);s.masteredIds=(o.v===1?(o.recallPassed?[missions[0].id]:[]):idsFrom(o.masteredIds)).filter(id=>s.completedIds.includes(id));s.xp=rewardTotal(s.completedIds);
+ const migratedCompletion=o.v===1&&o.completed;
+ s.lastCompleted=s.completedIds.includes(o.lastCompleted)?o.lastCompleted:(s.completedIds.at(-1)??null);
+ const m=activeMission(s);
+ if(m&&!migratedCompletion){s.step=Number.isInteger(o.step)&&o.step>=0&&o.step<m.questions.length?o.step:0;s.started=!!o.started;s.selected=Number.isInteger(o.selected)&&o.selected>=0&&o.selected<m.questions[s.step].ru.options.length?o.selected:null;s.feedback=s.selected!==null&&['correct','wrong'].includes(o.feedback)?(s.selected===m.questions[s.step].correct?'correct':'wrong'):null}
+ s.view=views.includes(o.view)?o.view:'world';if(migratedCompletion&&['mission','receipt'].includes(s.view))s.view='world';if(s.view==='mission'&&!m)s.view='world';if(s.view==='receipt'&&!s.lastCompleted)s.view='world';return s;
+ }catch{return initial()}
+}
+export function start(s){return finished(s)?{...s,view:'codex'}:{...s,started:true,view:'mission'}}
+export function select(s,i){const m=activeMission(s);if(!m||s.feedback||!Number.isInteger(i)||i<0||i>=m.questions[s.step].ru.options.length)return s;return {...s,selected:i}}
+export function submit(s,i=s.selected){const m=activeMission(s);if(!m||s.view!=='mission'||s.feedback||!Number.isInteger(i)||i<0||i>=m.questions[s.step].ru.options.length)return s;return {...s,selected:i,attempts:s.attempts+1,started:true,feedback:i===m.questions[s.step].correct?'correct':'wrong'}}
 export function retry(s){return s.feedback==='wrong'?{...s,selected:null,feedback:null}:s}
-export function start(s){return {...s,started:true,view:s.completed?'receipt':'mission'}}
-export function recall(s,correct){return correct&&s.completed?{...s,recallPassed:true,mastery:'demonstrated'}:s}
+export function advance(s){const m=activeMission(s);if(!m||s.view!=='mission'||s.feedback!=='correct')return s;if(s.step<m.questions.length-1)return {...s,step:s.step+1,selected:null,feedback:null};const ids=[...s.completedIds,m.id];return {...s,completedIds:ids,xp:rewardTotal(ids),lastCompleted:m.id,step:0,selected:null,feedback:null,started:false,view:'receipt'}}
+export function recall(s,id,correct){return correct&&s.completedIds.includes(id)&&!s.masteredIds.includes(id)?{...s,masteredIds:[...s.masteredIds,id]}:s}
