@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {initial,start,submit,advance,retry,load,recall,questions} from '../dist/model.js';
+test('first play, incorrect and retry, no loss of XP, completion exactly once',()=>{let s=start(initial());s=submit(s,0);assert.equal(s.feedback,'wrong');assert.equal(s.xp,0);s=retry(s);for(const q of questions){s=submit(s,q.correct);assert.equal(s.feedback,'correct');s=advance(s)}assert.equal(s.completed,true);assert.equal(s.xp,10);assert.equal(s.view,'receipt');assert.deepEqual(advance(s),s);assert.deepEqual(submit(s,0),s);});
+test('restore an in-progress session, locale and selected choice',()=>{let s=start(initial());s={...s,locale:'en',selected:1};assert.deepEqual(load(JSON.stringify(s)),s);assert.equal(load('broken').v,1);});
+test('recall separate from XP',()=>{let s={...initial(),completed:true,xp:10};s=recall(s,true);assert.equal(s.mastery,'demonstrated');assert.equal(s.xp,10)});
+test('question bilingual and valid',()=>{for(const q of questions){assert.equal(q.ru.options.length,q.en.options.length);assert.ok(q.ru.options[q.correct]);assert.ok(q.en.options[q.correct])}});
