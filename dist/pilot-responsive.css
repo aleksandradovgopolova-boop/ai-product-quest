@@ -1,0 +1,330 @@
+/* Buildworld — pilot presentation layer. Load after style/duet/intro/dialogue.
+   Shared matte controls, stable content layouts; never changes actor geometry. */
+:root {
+  --bg: #1b1723;
+  --panel: #2a2433;
+  --panel2: #352c40;
+  --ink: #faf3eb;
+  --muted: #c8bdce;
+  --violet: #f0b8d5;
+  --mint: #b8ddce;
+  --gold: #f0cc92;
+  --line: #e7c5e225;
+  --pilot-accent: #f3afd3;
+  --pilot-accent-hover: #f8c1df;
+  --pilot-on-accent: #321d30;
+  --pilot-surface: #2a2434;
+  --pilot-raised: #383043;
+}
+body { background: var(--bg); }
+.layout { max-width: 1320px; }
+.story-mode .layout { max-width: none; }
+.header {
+  background: #211b2b;
+  border-color: var(--line);
+}
+.story-header { background: linear-gradient(#171320b8, transparent); border: 0; }
+.brand { letter-spacing: -.04em; }
+.brandmark { background: var(--gold); color: #302535; }
+.nav, .lang {
+  background: #2d2637;
+  border-color: #f3c9ea20;
+}
+.nav button.active, .lang button.active { background: #493b50; color: var(--ink); }
+.nav button:hover, .lang button:hover { color: var(--ink); }
+.primary,
+.primary:hover:not(:disabled),
+.cover-copy .primary,
+.story-actions .primary {
+  color: var(--pilot-on-accent);
+  background: var(--pilot-accent);
+  border: 1px solid #ffffff16;
+  border-radius: 11px;
+  box-shadow: 0 3px 0 #9d6689;
+}
+.primary:hover:not(:disabled) { background: var(--pilot-accent-hover); }
+.primary:disabled { box-shadow: none; opacity: .55; }
+.secondary, .iconbtn, .duet-actions .duet-action:not(.active) {
+  color: var(--ink);
+  background: #3b3246;
+  border: 1px solid #f3c9ea24;
+}
+.secondary:hover:not(:disabled), .iconbtn:hover:not(:disabled) { background: #4c4058; }
+.textbtn { color: var(--violet); }
+.textbtn:hover:not(:disabled) { color: #fff3fc; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.iconbtn, .textbtn { min-height: 44px; }
+.iconbtn { width:44px; flex:none; }
+.sound-button { color: var(--gold); font-size: 18px; }
+.sound-button[aria-pressed=false] { color: #c6bacb; }
+.nav button, .lang button { min-height: 36px; }
+.topline { gap: 18px; }
+.topline h1, .duet-heading h1 { letter-spacing: -.038em; }
+.sub, .tile p { color: var(--muted); line-height: 1.5; }
+.tile, .companion, .missioncard, .exercise, .receipt, .modal,
+.duet-dialogue {
+  background: var(--pilot-surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.exercise, .missioncard, .tile, .receipt { border-radius: 18px; }
+.bubble, .bubble:before, .zero-aside { background: var(--pilot-raised); }
+.zero-aside { border-radius: 12px; padding: 9px 10px; line-height: 1.45; }
+.bubble { line-height: 1.55; }
+.cardgrid { gap:14px; }
+.route-item { border-color: #f3c9ea14; }
+.route-item.current { border-color:#f0cc9260; background:#f0cc9214; }
+.option {
+  color: var(--ink);
+  background: #352d40;
+  border-color:#e7c5e22b;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.option:hover:not(:disabled) { background:#42384e; }
+.option.selected {
+  border-color:var(--violet);
+  background:#f0b8d51b;
+}
+.option.correct { border-color:var(--mint); background:#b8ddce18; }
+.option.incorrect { border-color:#ffb8b8; background:#ffb8b81a; }
+.option:disabled { opacity:1; }
+.option:disabled:not(.selected) { color:var(--muted); }
+.option .key { flex-shrink:0; }
+.feedback { overflow-wrap:anywhere; }
+.prototype-head, .lab-heading, .lab-actions, .exercisefooter {
+  flex-wrap: wrap;
+  min-width:0;
+}
+.prototype, .lab-panel, .repo-grid, .repo-tree, .cart-preview,
+.exercise, .missioncard, .receipt, .tile, .successgrid, .missioncolumns {
+  min-width: 0;
+}
+.cart-row { overflow-wrap:anywhere; }
+.repo-tree button, .variant-tabs button, .lab-actions .secondary,
+.cart-preview-cta { min-height:44px; }
+.lab-panel pre { max-width:100%; }
+.modalback { padding:16px; }
+.modal {
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+/* Map keeps its existing region and anchors. Move controls/legend into a
+   dedicated footer beneath it; this prevents overlaying the actual markers.
+   Margin reserves the footer in layout even though it is positioned. */
+.worldgrid .map { overflow:visible; margin-bottom:90px; }
+.worldgrid .map .art,
+.worldgrid .map::after,
+.worldgrid .map .listmap { border-radius:inherit; }
+.worldgrid .maptools {
+  top:calc(100% + 8px);
+  bottom:auto;
+  left:0;
+  right:0;
+  display:flex;
+  gap:6px;
+  z-index:2;
+}
+.worldgrid .maptools .pill {
+  min-height:44px;
+  justify-content:center;
+  text-align:center;
+  background:#342b41;
+  border-color:var(--line);
+  border-radius:10px;
+  white-space:normal;
+  backdrop-filter:none;
+}
+.worldgrid .maptools .pill:hover { background:#473950; }
+.worldgrid .maplegend {
+  top:calc(100% + 59px);
+  bottom:auto;
+  left:0;
+  right:0;
+  gap:5px;
+}
+.worldgrid .maplegend span {
+  background:#383043;
+  color:#eae0ed;
+}
+.worldgrid .listmap { padding:12px; }
+.worldgrid .listmap button { min-height:44px; }
+.worldgrid .node-label { overflow-wrap:anywhere; }
+.worldgrid .node:focus-visible { outline-offset:2px; outline-color:var(--gold); border-radius:10px; }
+/* Reserve the geometry of the full dialogue line during typewriter playback.
+   Opacity preserves its existing screen-reader access; the visible line
+   remains aria-hidden as rendered by app.js. */
+.game-dialogue .story-dialogue h1 { display:grid; }
+.game-dialogue .story-dialogue h1 > .sr-only {
+  position:static!important;
+  grid-area:1/1;
+  width:auto;
+  height:auto;
+  overflow:visible;
+  clip-path:none;
+  white-space:normal;
+  opacity:0;
+  pointer-events:none;
+}
+.game-dialogue .story-dialogue h1 > [data-dialogue-visible] { grid-area:1/1; }
+.game-dialogue .story-actions { flex-wrap:wrap; }
+.game-dialogue .story-actions .primary { min-height:44px; }
+.game-dialogue .story-actions .textbtn { min-height:44px; }
+.story-nav-left, .story-nav-right { min-width:0; }
+.story-nav-right { justify-content:flex-end; }
+.game-dialogue { background:#261e31f8; border-color:#e7c3db54; }
+/* Portrait sizes and intro/duet rig sizing are deliberately not overridden. */
+
+@media (min-width:721px) and (max-width:900px) {
+  .worldgrid { grid-template-columns:minmax(0,1fr); }
+  .worldgrid .side { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .header { gap:10px; }
+  .header .right { gap:6px; }
+  .header .nav { gap:2px; }
+  .nav button { padding-inline:8px; }
+}
+@media (max-width:720px) {
+  .header:not(.story-header) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    min-height:0;
+    padding:9px 12px;
+    gap:8px;
+  }
+  .header:not(.story-header) .nav { grid-column:1/-1; order:initial; width:auto; }
+  .header:not(.story-header) .right { gap:4px; }
+  .header .brand { min-width:0; gap:6px; font-size:17px; }
+  .header .brandmark { width:26px; height:26px; font-size:17px; flex:none; }
+  .header .xp { font-size:12px; }
+  .header .iconbtn { width:36px; height:44px; min-height:44px; border-radius:9px; font-size:17px; }
+  .header .lang { padding:2px; }
+  .header .lang button { min-width:29px; min-height:40px; padding:5px; font-size:12px; }
+  .header .nav button { min-height:44px; }
+  .story-header { flex-wrap:nowrap; gap:8px; height:65px; align-items:center; padding:8px 14px; }
+  .story-header .right { flex:none; }
+  .cover-copy h1 { overflow-wrap:anywhere; }
+  .game-dialogue { padding:12px; }
+  .game-dialogue .story-actions { gap:4px 8px; }
+  .game-dialogue .story-actions .primary { min-width:0; padding:10px 12px; }
+  .game-dialogue .story-actions .textbtn { padding:8px 5px; }
+  .story-stage .story-nav-right { flex:1 1 auto; margin-left:auto; }
+  .game-dialogue .story-dialogue h1 { overflow-wrap:anywhere; }
+  .game-dialogue .story-cart { gap:6px; }
+  .game-dialogue .story-cart > div { min-width:0; gap:8px; }
+  .game-dialogue .story-cart b { white-space:normal; text-align:right; }
+  .worldgrid .map { min-height:300px; margin-bottom:92px; }
+  .worldgrid .maptools .pill { flex:1 1 auto; min-width:0; padding:8px 7px; }
+  .worldgrid .node-label { max-width:90px; font-size:11px; overflow:visible; text-overflow:clip; }
+  .worldgrid .node-icon { width:40px; height:40px; }
+  .worldgrid .node { gap:3px; }
+  .worldgrid .maplegend span { padding:6px 7px; }
+  .zero-aside { grid-column:2; min-width:0; }
+  .question { font-size:clamp(20px,5.5vw,24px); }
+  .exercisefooter { gap:8px; }
+  .exercisefooter .primary { flex:0 1 auto; max-width:100%; }
+  .receipt { padding:20px; }
+  .reward { min-width:0; padding:12px; }
+  .reward b { font-size:22px; overflow-wrap:anywhere; }
+  .modal .secondary { min-height:44px; }
+}
+@media (max-width:359px) {
+  .header:not(.story-header) { grid-template-columns:minmax(0,1fr); }
+  .header:not(.story-header) .right { justify-content:space-between; }
+  .game-dialogue .story-actions .primary { width:100%; }
+  .game-dialogue .story-nav-right { flex-basis:100%; }
+  .worldgrid .node-label { max-width:82px; }
+  .worldgrid .maptools .pill { font-size:11px; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .cover-stage { padding-block:84px 30px; }
+  .game-story { padding-block:76px 20px; }
+  .story-header { height:65px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  .game-dialogue, .game-dialogue * { animation:none!important; transition:none!important; }
+}
+.nomotion .game-dialogue, .nomotion .game-dialogue * {
+  animation:none!important;
+  transition:none!important;
+}
+
+/* Private-pilot feedback uses native, labeled controls and the same surfaces. */
+.pilot-modal { max-width:560px; }
+.pilot-modal-close { justify-content:flex-end; }
+.pilot-feedback { display:grid; gap:12px; min-width:0; }
+.pilot-feedback > p { margin:0; }
+.pilot-fields { display:grid; gap:8px; min-width:0; }
+.pilot-fields > label:not(.pilot-check) {
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink);
+  margin-top:3px;
+}
+.pilot-fields select, .pilot-fields textarea {
+  font:inherit;
+  color:var(--ink);
+  background:#1c1826;
+  border:1px solid #e7c5e239;
+  border-radius:10px;
+  padding:10px 12px;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+}
+.pilot-fields textarea { resize:vertical; min-height:100px; }
+.pilot-fields select:focus-visible,
+.pilot-fields textarea:focus-visible,
+.pilot-fields input:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+.pilot-check {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  min-height:44px;
+  padding:9px 0;
+  font-size:14px;
+  line-height:1.45;
+  cursor:pointer;
+}
+.pilot-check input { width:18px; height:18px; flex:none; accent-color:var(--pilot-accent); margin:2px 0 0; }
+.pilot-context-preview {
+  margin:0;
+  padding:10px 12px 10px 28px;
+  border:1px solid var(--line);
+  background:#211b2b;
+  border-radius:10px;
+  font-size:13px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+.pilot-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.pilot-actions button { min-height:44px; }
+#pilot-status:empty { display:none; }
+@media(max-width:480px){
+  .pilot-modal { padding:16px; }
+  .pilot-actions .primary, .pilot-actions .secondary { flex:1 1 100%; }
+}
+
+/* Keep the next playable step above companion banter. */
+.worldgrid .missioncard { order:-1; }
+.worldgrid .side .missioncard .primary { margin-top:2px; }
+.worldgrid .side .companion { order:1; }
+.option.correct .key { background:var(--mint); color:#253a32; }
+.option.incorrect .key { background:#ffb8b8; color:#4c2930; }
+@media (min-width:901px) {
+  .missioncolumns { grid-template-columns:minmax(0,1fr) 294px; }
+  .missioncolumns .zero-pet { width:58%; right:-1%; }
+}
+@media (max-width:720px) {
+  .worldgrid .side .companion { order:1; }
+  .missioncolumns .companion { order:1; }
+  .missioncolumns .exercise { order:-1; }
+}

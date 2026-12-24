@@ -1,9 +1,9 @@
 /* Intro visual system. The room is one immutable plate; only the rig moves. */
 .intro-visual { position:absolute; inset:0; z-index:-3; isolation:isolate; overflow:hidden; pointer-events:none; background:#28182d; }
 .intro-room-plate { position:absolute; inset:0; background:url("assets/intro-room.webp") center / cover no-repeat; }
-.intro-actor { position:absolute; bottom:var(--ground,9%); width:auto; height:var(--actor-height); aspect-ratio:var(--actor-ratio); left:var(--actor-x); transform:translateX(-50%); transform-origin:50% 91%; }
+.intro-actor { position:absolute; bottom:var(--ground,9%); width:auto; height:var(--actor-height); aspect-ratio:var(--actor-ratio); left:var(--actor-x); transform:translateX(-50%); transform-origin:50% 97%; }
 .intro-zoe { --actor-height:84%; --actor-ratio:3/4; --actor-x:65%; --ground:10%; z-index:2; }
-.intro-zero { --actor-height:38%; --actor-ratio:1/1; --actor-x:85%; --ground:11%; z-index:3; }
+.intro-zero { --actor-height:38%; --actor-ratio:1/1; --actor-x:85%; --ground:10.3%; z-index:3; }
 .intro-sprite { position:absolute; inset:0; background-size:400% 200%; background-position:0% 100%; background-repeat:no-repeat; filter:drop-shadow(0 3px 2px #251a2a44); transform-origin:50% 94%; }
 .intro-zoe .intro-sprite { background-image:url("assets/zoe-walk.webp"); }
 .intro-zero .intro-sprite { background-image:url("assets/zero-walk.webp"); }
@@ -34,38 +34,38 @@
 .intro-visual[data-intro-step="4"][data-intro-play="true"] .intro-zoe .intro-sprite {animation:intro-zoe-explain 950ms steps(1,end) both}
 .intro-visual[data-intro-step="3"] .intro-zero .intro-sprite {background-position:33.333333% 100%;}
 @keyframes intro-zoe-retreat {
-  0% {transform:translate(-12%,58%) scale(1.75) rotate(-1.4deg)}
-  8% {transform:translate(-14%,56%) scale(1.84) rotate(1.2deg)}
-  17% {transform:translate(-15%,53%) scale(1.72) rotate(0)}
-  24% {transform:translate(-26%,42%) scale(1.59)}
-  37% {transform:translate(-36%,26%) scale(1.38)}
-  50% {transform:translate(-43%,10%) scale(1.15)}
-  61% {transform:translate(-50%,0) scale(1)}
+  0% {transform:translate(-12%,66%) scale(1.67) rotate(-1.4deg)}
+  8% {transform:translate(-13%,69%) scale(1.72) rotate(1.2deg)}
+  19% {transform:translate(-15%,65%) scale(1.67) rotate(0)}
+  29% {transform:translate(-24%,48%) scale(1.49)}
+  39% {transform:translate(-34%,30%) scale(1.31)}
+  49% {transform:translate(-43%,13%) scale(1.13)}
+  59% {transform:translate(-50%,0) scale(1)}
   68%,100% {transform:translate(-50%,0) scale(1)}
 }
 @keyframes intro-zoe-opening-poses {
   0%,8% {background-position:33.333333% 100%;transform:translateY(0)}
   14% {background-position:0% 100%;transform:translateY(0)}
-  19% {background-position:100% 0%;transform:translateY(2.93%)}
-  24% {background-position:66.666667% 0%;transform:translateY(2.93%)}
-  29% {background-position:33.333333% 0%;transform:translateY(2.93%)}
+  19% {background-position:100% 0%;transform:translate(.5%,2.93%)}
+  24% {background-position:66.666667% 0%;transform:translate(1.8%,2.93%)}
+  29% {background-position:33.333333% 0%;transform:translate(.5%,2.93%)}
   34% {background-position:0% 0%;transform:translateY(2.93%)}
-  39% {background-position:100% 0%;transform:translateY(2.93%)}
-  44% {background-position:66.666667% 0%;transform:translateY(2.93%)}
-  49% {background-position:33.333333% 0%;transform:translateY(2.93%)}
+  39% {background-position:100% 0%;transform:translate(.5%,2.93%)}
+  44% {background-position:66.666667% 0%;transform:translate(1.8%,2.93%)}
+  49% {background-position:33.333333% 0%;transform:translate(.5%,2.93%)}
   54% {background-position:0% 0%;transform:translateY(2.93%)}
   59% {background-position:0% 100%;transform:translateY(0)}
   66% {background-position:33.333333% 100%;transform:translateY(0)}
-  73% {background-position:100% 100%;transform:translateY(0)}
+  73% {background-position:100% 100%;transform:translateX(4.6%)}
   79% {background-position:33.333333% 100%;transform:translateY(0)}
-  85% {background-position:100% 100%;transform:translateY(0)}
+  85% {background-position:100% 100%;transform:translateX(4.6%)}
   92% {background-position:33.333333% 100%;transform:translateY(0)}
   100% {background-position:0% 100%;transform:translateY(0)}
 }
 @keyframes intro-zero-opening-travel {
-  0%,22% {transform:translateX(-15%)}
-  34% {transform:translate(-31%,-2%)}
-  46%,61% {transform:translateX(-50%)}
+  0%,24% {transform:translateX(-15%)}
+  34% {transform:translate(-32.5%,0)}
+  44%,61% {transform:translateX(-50%)}
   69% {transform:translate(-50%,-3%) rotate(3deg)}
   77% {transform:translate(-50%,0) rotate(-3deg)}
   87%,100% {transform:translateX(-50%)}
@@ -87,8 +87,9 @@
   18%{transform:translate(-65%,-4%)}
   36%{transform:translate(-82%,0)}
   51%{transform:translate(-82%,-10%) rotate(-6deg)}
-  62%{transform:translate(-82%,0) rotate(4deg)}
-  82%,100%{transform:translate(-50%,0)}
+  62%{transform:translate(-82%,0) rotate(2deg)}
+  76%{transform:translate(-65%,0)}
+  91%,100%{transform:translate(-50%,0)}
 }
 @keyframes intro-zero-photobomb-poses {
   0%{background-position:0% 100%}
@@ -97,19 +98,29 @@
   27%{background-position:66.666667% 0%}
   36%{background-position:100% 0%}
   45%{background-position:100% 100%}
-  63%{background-position:33.333333% 100%}
-  77%,100%{background-position:66.666667% 100%}
+  62%{background-position:33.333333% 100%}
+  67%{background-position:100% 0%}
+  73%{background-position:66.666667% 0%}
+  79%{background-position:33.333333% 0%}
+  85%{background-position:0% 0%}
+  91%,100%{background-position:66.666667% 100%}
 }
-@keyframes intro-zoe-react {0%,33%{background-position:0% 100%}40%,100%{background-position:66.666667% 100%}}
-@keyframes intro-zoe-explain {0%{background-position:0% 100%}28%{background-position:100% 100%}58%,100%{background-position:33.333333% 100%}}
+@keyframes intro-zoe-react {0%,33%{background-position:0% 100%;transform:none}40%,100%{background-position:66.666667% 100%;transform:translateX(4.2%)}}
+@keyframes intro-zoe-explain {0%{background-position:0% 100%;transform:none}28%{background-position:100% 100%;transform:translateX(4.6%)}58%,100%{background-position:33.333333% 100%;transform:none}}
 /* No dialogue fade/lock; the user can continue immediately. */
 .story-stage.opening .story-dialogue{animation:none}
 @media(max-width:700px) {
   .intro-visual {height:min(54svh,420px);bottom:auto;}
   .intro-room-plate {background-position:65% center}
   .intro-zoe {--actor-height:79%;--actor-x:41%;--ground:9%}
-  .intro-zero {--actor-height:36%;--actor-x:76%;--ground:9%}
+  .intro-zero {--actor-height:36%;--actor-x:76%;--ground:9.3%}
   .intro-lens{inset:70px 12px 12px}
+  /* Dialogue stays below the character art on phones. */
+  .story-stage:has(.intro-visual){padding-top:min(54svh,420px)}
+}
+@media(min-width:701px) and (max-width:1000px) and (max-aspect-ratio:4/3) {
+  .intro-zoe{--actor-height:min(84%,73vw);--actor-x:65%}
+  .intro-zero{--actor-height:min(38%,33vw);--actor-x:84%}
 }
 @media(prefers-reduced-motion:reduce) {
   .intro-visual *, .intro-visual::before { animation:none !important; }

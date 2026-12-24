@@ -20,3 +20,16 @@ test('cover and intro media meet release byte budgets',()=>{
  assert.ok(size('cover.webp')<350_000);
  assert.ok(['intro-room.webp','zoe-walk.webp','zero-walk.webp'].reduce((n,f)=>n+size(f),0)<800_000);
 });
+test('intro normalizes unsafe and fractional beats without rendering undefined visual states',()=>{
+ for(const [step,expected] of [[1.7,1],[-3,0],[7,4],[Infinity,0],[NaN,0],['3',0],[{},0],[null,0]]) {
+  assert.match(renderIntroVisual({step}),new RegExp('data-intro-step="'+expected+'"'));
+ }
+});
+test('motion uses multiple discrete atlas poses and preserves reduced-motion modes',()=>{
+ const intro=readFileSync(new URL('../dist/intro.css',import.meta.url),'utf8');
+ const duet=readFileSync(new URL('../dist/duet.css',import.meta.url),'utf8');
+ assert.match(intro,/intro-zoe-opening-poses[\s\S]*?33\.333333% 100%[\s\S]*?100% 100%/);
+ assert.match(duet,/@keyframes duet-wave-frames[\s\S]*?33\.333333% 100%[\s\S]*?100% 100%/);
+ assert.match(intro,/prefers-reduced-motion:reduce/);
+ assert.match(duet,/prefers-reduced-motion:reduce/);
+});

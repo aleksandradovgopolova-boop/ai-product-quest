@@ -4,7 +4,7 @@
  * No timer or animation event controls progression.
  */
 export function renderIntroVisual({step=0, locale='ru', reducedMotion=false,playOpening=true}={}) {
-  const beat = Math.min(4,Math.max(0,Number(step)||0));
+  const beat = typeof step === "number" && Number.isFinite(step) ? Math.min(4,Math.max(0,Math.trunc(step))) : 0;
   const animated = !reducedMotion && (beat !== 0 || playOpening);
   return `<div class="intro-visual" data-intro-visual data-intro-step="${beat}" data-intro-play="${animated?'true':'false'}" aria-hidden="true">
     <div class="intro-room-plate"></div>

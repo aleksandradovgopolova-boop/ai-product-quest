@@ -149,3 +149,79 @@ body.nomotion .duet-actor[data-motion="walk"]{background-position:0% 100%}
 body.nomotion .zoe-actor[data-motion="walk"]{animation:none!important}
 /* Zero jumps to Zoe's hand instead of trying a high-five at ground level. */
 @keyframes duet-five-zero{0%{translate:0 0;rotate:0deg}23%{translate:-15% 5%;rotate:4deg}55%{translate:-78% -98%;rotate:-5deg}80%{translate:-30% -20%;rotate:-2deg}100%{translate:-5% 0;rotate:0deg}}
+
+/* Shared ground and palm alignment: positions depend on frame width, not
+   viewport percentages, so the same choreography works in wide and split cards. */
+.duet-stage .duet-actor.zoe-actor{
+  left:50%;right:auto;--duet-rest-x:-90%;
+  translate:var(--duet-rest-x) 0;transform-origin:50% 97%;
+}
+.duet-stage .duet-actor.zero-actor{
+  left:50%;right:auto;--duet-rest-x:-5%;
+  translate:var(--duet-rest-x) 0;transform-origin:50% 94%;
+  bottom:5.2%;
+}
+@keyframes duet-zoe-enter{
+  from{translate:calc(var(--duet-rest-x) - 85%) 0}
+  92%,to{translate:var(--duet-rest-x) 0}
+}
+@keyframes duet-zero-enter{
+  from{translate:calc(var(--duet-rest-x) + 125%) 0}
+  92%,to{translate:var(--duet-rest-x) 0}
+}
+/* Distinct art poses, not a single frozen pose being rotated. */
+.duet-actor[data-motion="wave"]{
+  animation:duet-wave-frames .9s steps(1,end) both,duet-wave .9s ease-in-out both;
+}
+@keyframes duet-wave-frames{
+  0%{background-position:0% 100%}
+  18%,46%,79%,100%{background-position:33.333333% 100%}
+  33%,63%{background-position:100% 100%}
+}
+@keyframes duet-wave{
+  0%,100%{transform:rotate(0)}
+  25%,63%{transform:rotate(-1deg)}
+  46%,79%{transform:rotate(1deg)}
+}
+.duet-actor[data-motion="laugh"]{
+  animation:duet-laugh-frames .85s steps(1,end) both,duet-laugh .85s ease-in-out both;
+}
+@keyframes duet-laugh-frames{
+  0%{background-position:0% 100%}
+  18%,100%{background-position:66.666667% 100%}
+}
+.zoe-actor[data-motion="highfive"]{
+  animation:duet-five-frames 1.04s steps(1,end) both,duet-five-zoe 1.04s ease-in-out both;
+}
+.zero-actor[data-motion="highfive"]{
+  animation:duet-five-frames 1.04s steps(1,end) both,duet-five-zero 1.04s ease-in-out both;
+}
+@keyframes duet-five-frames{
+  0%{background-position:0% 100%}
+  19%{background-position:33.333333% 100%}
+  35%,62%{background-position:100% 100%}
+  80%{background-position:66.666667% 100%}
+  100%{background-position:100% 100%}
+}
+@keyframes duet-five-zoe{
+  0%,100%{translate:var(--duet-rest-x) 0;rotate:0deg}
+  22%{translate:calc(var(--duet-rest-x) + 3%) 0;rotate:-1deg}
+  48%,55%{translate:calc(var(--duet-rest-x) + 11%) 0;rotate:5deg}
+  79%{translate:var(--duet-rest-x) 0;rotate:0deg}
+}
+@keyframes duet-five-zero{
+  0%,100%{translate:var(--duet-rest-x) 0;rotate:0deg;scale:1}
+  19%{translate:var(--duet-rest-x) 2%;rotate:2deg;scale:1.03 .95}
+  47%,54%{translate:calc(var(--duet-rest-x) - 30%) -120%;rotate:-4deg;scale:1}
+  77%{translate:var(--duet-rest-x) 0;rotate:0deg;scale:1.05 .96}
+}
+@media(prefers-reduced-motion:reduce){
+  .duet-stage .duet-actor{translate:var(--duet-rest-x) 0!important;scale:1!important}
+}
+body.nomotion .duet-stage .duet-actor{translate:var(--duet-rest-x) 0!important;scale:1!important}
+@media(min-width:900px){
+  .duet-visuals:has(.duet-interlude) .duet-stage .duet-actor.zoe-actor,
+  .duet-visuals:has(.duet-interlude) .duet-stage .duet-actor.zero-actor{
+    left:50%;right:auto;
+  }
+}

@@ -30,3 +30,11 @@
 - PASS: 33 Node tests, asset budgets, cover→Play→Space→RU/EN→checkout→first mission→wrong answer→reload→correct answer in isolated local browser. Mute toggle persists.
 - Actual file bytes: cover ~106 KiB, three intro WebPs ~647 KiB, full dist ~2.9 MiB. PNG originals retained in Git history. Audio ~204 KiB total, fetched only on user action.
 - Browser capture timed out; visual frame-by-frame checks, mobile Safari/Android, throttled LCP, and human audio review remain **open release gates**. Do not claim numerical speed or a final animation rig from asset sizes alone. Verify access configuration and consent to selected pilot audience before external distribution.
+
+## 0.7.1 candidate — interface polish
+- PASS: 41 automated Node tests (intro, narrative/state, content, bilingual, optional feedback privacy and export).
+- PASS: local Chromium iframe browser smoke on 360×800, 390×844, 768×1024, 1440×900, RU and EN. 104 explicit checks: cover, prologue, map, mission, both answer paths, Base, empty Codex/Practice, settings, pilot feedback plus map controls below canvas and consent. No horizontal document overflow in these fixtures. This is not native-device testing or a full state/keyboard matrix.
+- Visual desktop screenshots reviewed: map, correct-answer exercise, intro fallback and settled room. Moved mission card above optional companion conversation. Keyboard Space advances prologue. Browser console extension errors observed; no app error in retrieved recent logs.
+- Local navigation DOMContentLoaded measured 264–906 ms across fixture loads; warm/ordinary local environment, not a cold throttled-network LCP or production performance claim.
+- Feedback UI manually accepts optional responses and explicit opt-in; copying/downloading is user-triggered, no backend. Browser smoke verified export enabled, not actual download or clipboard content. A pilot moderator script is included.
+- Open: real mobile devices, accessibility AT and final visual motion/audio QA, slow-network/cold-cache LCP, full content and access authorization. Pilot remains private and 9 missions / 3 chapters.

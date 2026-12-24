@@ -1,0 +1,31 @@
+# Buildworld interface contract — pilot 0.7.1
+
+## Principles
+- The environment tells the story. UI is a quiet game HUD, not a decorated dashboard.
+- Every screen has one dominant next action. Never require players to manage XP, a pet or a streak before learning.
+- Use the existing cover and character identity, fixed room layout and approved palette. No generated UI imagery, generic neon, excess gradients, floating pills or unnecessary badges. No Figma dependency.
+- RU/EN both first-class. Natural informal Russian "ты", fully localized location names, English equivalents. Stable IDs never translated.
+- Color supports meaning, not the only signal: selected answer, retry and correct answer remain readable; focus outline explicit.
+- Map is exploration; mission is focus; Base is optional play; Codex is useful knowledge; Practice is low-stakes recall.
+- Use CSS/native JS first; only add a library when it replaces meaningful complexity with measurable quality. No visual dependency for a single interaction, no framework migration before pilot.
+
+## Screen hierarchy / states
+| Screen | Primary action | Secondary / escape | State requirements |
+|---|---|---|---|
+| Cover | Play / continue | language, sound | quick static art, fallback, resume |
+| Prologue | Continue | back, map | type/reveal, keyboard, reduced motion, stable line height, no wait |
+| World | Start / resume next mission | explore locations, list, Base, replay | open, selected, complete, locked, future, progress |
+| Mission | Check / continue / retry | ask Zero, return | unanswered, selected, correct, wrong, hint, simulated checkout/repo/tests |
+| Receipt | Next mission / location | codex, map | rewards once; clear learned principle and reusable artifact |
+| Codex | Repeat a learned card | world | not-yet-earned, unlocked, checked |
+| Practice | Test skill / check | skills list | empty, selected, correct, retry, mastered |
+| Base | Meet team roles | character actions, map | independent poses, no XP or progress for interaction |
+| Settings | choose action | close | local progress, sound, motion, reset confirmation, pilot feedback |
+| Feedback | copy report | download, back | no required rating; explicit local export consent; optional allowlisted diagnostics; no auto-send |
+
+## Design agent acceptance
+- Do not change approved artwork or model proportions without a direct request. CSS layout may frame but not distort images.
+- At 360, 390, 768 and 1440 widths both locales: no horizontal page overflow, dominant action visible without unnecessary barriers, no overlap between map markers and controls. Semantic and tab focus sequence follows visual reading order where practical. Test actual 320px and landscape on additional devices.
+- Ensure readable disabled/correct/error states, 44px actions where practical, visible keyboard focus, dialogs with focus return/trap, supported system/app reduced motion.
+- Compare screenshots and gameplay before adding more styling. Validate key state transitions, reload, return, local-only progress. Keep private pilot scope clear; no external feedback sharing without user action.
+- Keep original audio cues optional, no load-blocking or reward pressure. Do not introduce dependencies solely for aesthetic novelty.
