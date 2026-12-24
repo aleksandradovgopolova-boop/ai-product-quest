@@ -32,3 +32,4 @@ test('replay and skip preserve completed, mastery, attempts and XP including leg
 
 import {faceFor,reactionFor,expressions} from '../dist/zero.js';
 test('Zero contextual face and playful interactions do not change learning state',()=>{assert.equal(faceFor('idle'),'idle');assert.equal(faceFor('celebrate'),'laugh');assert.equal(faceFor('think'),'calm');assert.equal(faceFor('idle',true),'focus');for(let i=0;i<12;i++){const r=reactionFor(i);assert.ok(expressions.includes(r.face));assert.ok(r.line.ru&&r.line.en);assert.equal(reactionFor(i,true).face,'calm')}});
+test('camera prologue introduces Zoe first and keeps the interaction on the cart',()=>{assert.equal(story[0].line.ru,'Привет, меня зовут Зои!');assert.equal(story[0].line.en,'Hi, I’m Zoe!');assert.equal(story[1].speaker,'zero');assert.equal(story.filter(beat=>beat.inspect).length,1);assert.equal(story[3].inspect,true);assert.equal(story.length,5)});

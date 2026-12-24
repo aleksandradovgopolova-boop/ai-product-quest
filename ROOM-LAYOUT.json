@@ -1,0 +1,10 @@
+{
+  "scene":"zoe-room-opening",
+  "coordinateSpace":{"width":1672,"height":941,"unit":"percent"},
+  "background":"dist/assets/intro-room.png",
+  "actorLayers":["dist/assets/intro-camera.png","dist/assets/intro-wave.png"],
+  "anchors":{"window":[7,0,56,38],"guitar":[2.5,10,14.5,65],"deskFront":[56,31,100,38],"laptop":[69.7,28.5,85.5,32],"lamp":[78.5,0,94.7,33],"stool":[85.6,42,97,70],"plant":[60,0,71,20],"pouf":[5.7,56,28,88]},
+  "tolerance":{"landmarkPositionPercent":0.5,"bboxSizePercent":1},
+  "zeroStandingHeightRelativeToZoe":{"target":0.46,"minimum":0.44,"maximum":0.48},
+  "notes":"Opening uses identical background asset and identical crop for character plates. Prop state: empty pouf, closed blush laptop and lamp on desk. Aggregate anchor estimates from art-director visual review; not pixel-traced masks. Legacy stand-alone art needs normalization before seamless animation."
+}

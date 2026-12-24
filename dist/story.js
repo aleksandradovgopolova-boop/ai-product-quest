@@ -1,10 +1,10 @@
 const pair=(ru,en)=>({ru,en});
 export const story=[
- {speaker:'zoe',line:pair('Хей, я Зои! И мне нужна твоя помощь.','Hey, I’m Zoe! And I could use your help.')},
- {speaker:'zero',line:pair('А я Зеро. Уже сделал семнадцать логотипов. Продукт почти готов, да?','I’m Zero. Seventeen logos done. Basically ready to ship, right?')},
- {speaker:'zoe',line:pair('Зеро, отойди от кнопки «Запуск». Через 21 день открытие квартала. Я обещала Лине новый сайт предзаказа букетов. В этот раз хочу довести дело до конца.','Zero, step away from the launch button. Our neighborhood opens in 21 days. I promised Lina a new bouquet preorder site. This time, I want to finish what I started.')},
- {speaker:'zero',line:pair('В старой корзине есть что-то подозрительное. Я проверил её. Ну… почти. Твой ход.','Something smells funny in the old cart. I checked it. Well… mostly. Your move.'),inspect:true},
- {speaker:'zoe',line:pair('Вот и первая улика: цена меняется в конце. Почему покупатели уходят — пока не знаем. Давай разберёмся вместе.','Our first clue: the price changes at the end. We don’t know why shoppers leave yet. Let’s figure it out together.')},
+ {speaker:'zoe',line:pair('Привет, меня зовут Зои!','Hi, I’m Zoe!')},
+ {speaker:'zero',line:pair('А я Зеро. Вообще-то я тут главная звезда.','And I’m Zero. Technically, the star of this show.')},
+ {speaker:'zoe',line:pair('Да-да, суперзвезда. Мы обещали Лине новый сайт для её цветочной лавки. А до открытия осталось всего 21 день.','Sure, superstar. We promised Lina a new site for her flower shop. And opening day is just 21 days away.')},
+ {speaker:'zero',line:pair('Я всё проверил! Ну… почти. Люди кладут букеты в корзину, а потом исчезают. Посмотри.','I checked everything! Well… almost. People add bouquets to their cart, then disappear. Take a look.'),inspect:true},
+ {speaker:'zoe',line:pair('Хм. Цена меняется в самом конце. Но это пока только улика. Поможешь выяснить, что пошло не так?','Hmm. The price changes at the very end. But that’s just a clue. Help us figure out what went wrong?')},
 ];
 export const endStory=s=>({...s,storySeen:true,storyStep:0,view:'world'});
 export const replayStory=s=>({...s,storyStep:0,view:'prologue'});

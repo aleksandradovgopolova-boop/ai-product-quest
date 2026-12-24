@@ -1,0 +1,151 @@
+/* The Base — two independent actors, one four-frame walk cycle each.
+   A frame is one exact cell of a 4-column × 2-row sprite atlas. */
+.duet-scene{
+  max-width:1080px;margin:0 auto;display:grid;gap:14px;
+  color:var(--ink,#fbf9ff);
+}
+.duet-scene h1{letter-spacing:-.04em}
+.duet-visuals{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch;min-width:0}
+.duet-stage{
+  position:relative;isolation:isolate;overflow:hidden;min-width:0;
+  width:100%;aspect-ratio:16/9;min-height:270px;max-height:500px;
+  background:#3c2c43 url("assets/duet-stage.png") center 70%/cover no-repeat;
+  border:1px solid #ffffff20;border-radius:20px;
+  box-shadow:0 12px 35px #100d2299;
+}
+.duet-stage::after{
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:2;
+  background:linear-gradient(180deg,#1d152d19 0%,transparent 38%,transparent 84%,#1b142658 100%);
+}
+.duet-actor{
+  position:absolute;z-index:1;
+  background-repeat:no-repeat;
+  background-size:400% 200%;
+  background-position:0% 100%; /* row 2, idle */
+  translate:0 0;
+  transform-origin:bottom center;
+  filter:drop-shadow(0 5px 3px #251c29a0);
+  pointer-events:none;
+}
+.duet-actor.zoe-actor{
+  width:clamp(132px,29%,260px);aspect-ratio:3/4;
+  bottom:5%;left:23%;background-image:url("assets/zoe-walk.png");
+}
+.duet-actor.zero-actor{
+  width:clamp(94px,16.5%,150px);aspect-ratio:3/4;
+  bottom:5%;right:24%;background-image:url("assets/zero-walk.png");
+}
+.duet-actor[data-motion="walk"]{
+  animation:duet-walk-frames 1.2s steps(1,end) both;
+}
+.zoe-actor[data-motion="walk"]{
+  animation:duet-walk-frames 1.2s steps(1,end) both,duet-zoe-enter 1.2s linear both;
+}
+.zero-actor[data-motion="walk"]{
+  animation:duet-walk-frames 1.2s steps(1,end) both,duet-zero-enter 1.2s linear both;
+}
+.duet-actor[data-motion="idle"]{background-position:0% 100%}
+.duet-actor[data-motion="wave"]{
+  background-position:33.333333% 100%;
+  animation:duet-wave .75s cubic-bezier(.2,.8,.3,1) both;
+}
+.duet-actor[data-motion="laugh"]{
+  background-position:66.666667% 100%;
+  animation:duet-laugh .85s ease-in-out both;
+}
+.duet-actor[data-motion="highfive"]{background-position:100% 100%}
+.zoe-actor[data-motion="highfive"]{animation:duet-five-zoe .85s cubic-bezier(.2,.7,.3,1) both}
+.zero-actor[data-motion="highfive"]{animation:duet-five-zero .85s cubic-bezier(.2,.7,.3,1) both}
+
+/* Three alternating contact/passing pairs, finishing on the first idle frame. */
+@keyframes duet-walk-frames{
+  0%,33.3333%,66.6667%{background-position:0% 0%}
+  8.3333%,41.6667%,75%{background-position:33.333333% 0%}
+  16.6667%,50%,83.3333%{background-position:66.666667% 0%}
+  25%,58.3333%,91.6667%{background-position:100% 0%}
+  100%{background-position:0% 100%}
+}
+@keyframes duet-zoe-enter{from{translate:-85% 0}to{translate:0 0}}
+@keyframes duet-zero-enter{from{translate:125% 0}to{translate:0 0}}
+@keyframes duet-wave{0%{transform:rotate(0)}25%{transform:rotate(-3deg)}65%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes duet-laugh{0%,100%{transform:translateY(0) rotate(0)}30%,72%{transform:translateY(-3%) rotate(-2deg)}52%{transform:translateY(0) rotate(2deg)}}
+@keyframes duet-five-zoe{0%{translate:0 0;rotate:0deg}55%{translate:10% 0;rotate:2deg}100%{translate:5% 0;rotate:0deg}}
+@keyframes duet-five-zero{0%{translate:0 0;rotate:0deg}55%{translate:-10% -26%;rotate:-4deg}100%{translate:-5% 0;rotate:0deg}}
+
+.duet-interlude{
+  min-width:0;margin:0;position:relative;border-radius:20px;overflow:hidden;
+  background:#35273c;border:1px solid #ffffff20;box-shadow:0 9px 28px #100d225c;
+}
+.duet-interlude img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;aspect-ratio:16/9}
+.duet-interlude figcaption{padding:10px 14px;color:var(--muted);font-size:13px}
+.duet-dialogue{
+  min-width:0;display:grid;gap:10px;padding:16px 20px;border-radius:18px;
+  border:1px solid #ffffff16;background:#302740;box-shadow:0 8px 22px #14112535;
+}
+.duet-dialogue p{margin:0;line-height:1.55;font-size:clamp(15px,1.7vw,17px);overflow-wrap:anywhere}
+.duet-dialogue strong,.duet-dialogue b{color:#f5d388}
+.duet-dialogue [data-speaker="zoe"] strong,.duet-dialogue .duet-line.zoe strong{color:#f2a8d5}
+.duet-actions,.duet-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.duet-actions button,.duet-controls button{min-height:44px;min-width:0;white-space:normal}
+.duet-controls button:not(.primary):not(.secondary):not(.pill),.duet-actions button:not(.primary):not(.secondary):not(.pill){
+  padding:10px 14px;border-radius:12px;background:#423953;border:1px solid #ffffff18;color:var(--ink);font-weight:650;
+}
+.duet-controls button:hover,.duet-actions button:hover{filter:brightness(1.1)}
+.duet-actions button:focus-visible,.duet-controls button:focus-visible{outline:3px solid #f5d388;outline-offset:3px}
+@media(min-width:900px){
+  .duet-visuals:has(.duet-interlude){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .duet-visuals:has(.duet-interlude) .duet-stage{height:auto;min-height:0;aspect-ratio:16/10}
+  .duet-visuals:has(.duet-interlude) .duet-interlude{aspect-ratio:16/10}
+  .duet-visuals:has(.duet-interlude) .duet-interlude img{aspect-ratio:auto;height:100%}
+  .duet-visuals:has(.duet-interlude) .duet-actor.zoe-actor{width:32%;left:17%}
+  .duet-visuals:has(.duet-interlude) .duet-actor.zero-actor{width:18%;right:20%}
+}
+@media(max-width:600px){
+  .duet-scene{gap:12px}
+  .duet-stage{min-height:220px;max-height:360px;border-radius:16px}
+  .duet-actor.zoe-actor{width:35%;left:13%}
+  .duet-actor.zero-actor{width:22%;right:15%}
+  .duet-dialogue{padding:14px;gap:8px}
+  .duet-actions,.duet-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duet-actions button,.duet-controls button{font-size:14px}
+  .duet-interlude{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .duet-actor{animation:none!important;translate:0 0!important;transform:none!important;rotate:0deg!important}
+  .duet-actor[data-motion="walk"]{background-position:0% 100%}
+  .duet-actions button,.duet-controls button{transition:none!important}
+}
+body.nomotion .duet-actor{
+  animation:none!important;translate:0 0!important;transform:none!important;rotate:0deg!important;
+}
+body.nomotion .duet-actor[data-motion="walk"]{background-position:0% 100%}
+/* Both stand on the same stage line. Zero should read as a knee-to-mid-thigh
+   sized companion, not as a figurine; target frame-height ratio is ~46%. */
+.duet-stage .duet-actor.zoe-actor{height:78%;width:auto;max-width:none}
+.duet-stage .duet-actor.zero-actor{height:36%;width:auto;max-width:none}
+@media(min-width:900px){
+  .duet-visuals:has(.duet-interlude) .duet-stage .duet-actor{width:auto}
+}
+.duet-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.duet-heading>div{min-width:0}
+.duet-heading .secondary{flex-shrink:0}
+.duet-dialogue .zoe-line b{color:#f2a8d5}
+.duet-dialogue .zero-line b{color:#f5d388}
+.duet-actions .duet-action.active,.duet-controls .duet-action[aria-pressed="true"]{
+  color:#251c2e;background:#edc88b;border-color:#f8deb6;
+}
+@media(max-width:420px){
+  .duet-heading .secondary{max-width:45%;white-space:normal}
+}
+/* Zero's final cleaned atlas measures 1774 × 887: square animation cells. */
+.duet-stage .duet-actor.zero-actor{aspect-ratio:1}
+/* Atlas inspection: Zoe walk feet end at 94% of cell, gesture feet at 97%.
+   Offset the walking frames by 3% so the contact point persists on the floor. */
+.zoe-actor[data-motion="walk"]{
+  animation:duet-walk-frames 1.2s steps(1,end) both,duet-zoe-enter 1.2s linear both,duet-zoe-floor 1.2s steps(1,end) both;
+}
+@keyframes duet-zoe-floor{0%,99%{transform:translateY(3%)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.zoe-actor[data-motion="walk"]{animation:none!important}}
+body.nomotion .zoe-actor[data-motion="walk"]{animation:none!important}
+/* Zero jumps to Zoe's hand instead of trying a high-five at ground level. */
+@keyframes duet-five-zero{0%{translate:0 0;rotate:0deg}23%{translate:-15% 5%;rotate:4deg}55%{translate:-78% -98%;rotate:-5deg}80%{translate:-30% -20%;rotate:-2deg}100%{translate:-5% 0;rotate:0deg}}
