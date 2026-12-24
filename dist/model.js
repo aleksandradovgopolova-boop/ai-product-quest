@@ -4,6 +4,7 @@ import {missions} from './missions.js';
 import {LEGACY_V1_MISSION_ID,LEGACY_V2_CAMPAIGN} from './campaign-content.js';
 import {runCandidate} from './code-lab.js';
 import {runRaceSuite} from './quality-lab.js';
+import {isSimulation,simulationReady} from './simulation-evidence.js';
 export {missions};
 export const KEY=game.progressKey;
 export const SAVE_VERSION=3;
@@ -117,6 +118,7 @@ export function exerciseReady(demo,evidence={}){
  // These deterministic reports demonstrate local exercise execution, not
  // tamper-proof scoring. Server-backed assessment requires a separate trust boundary.
  if(demo==='code')return ['A','B'].every(id=>sameReport(evidence?.code?.[id],runCandidate(id)));
+ if(isSimulation(demo))return simulationReady(demo,evidence?.[demo]);
  if(demo==='qualityRace')return ['old','fixed'].every(id=>sameReport(evidence?.qualityRace?.[id],runRaceSuite(id)));
  return true;
 }

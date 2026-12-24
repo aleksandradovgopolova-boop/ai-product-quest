@@ -41,3 +41,6 @@ Google/GitHub OAuth PKCE, durable pending drafts, explicit conflict recovery and
 - Supabase Auth URL configuration: allow the exact approved game page (origin + path), no broad wildcard. After custom domain launch, add that new exact redirect.
 - Verify provider consent, denied/cancelled callback, sign-out, remember and non-remember modes, owner isolation and pending save recovery on real devices.
 - New allowlist migration is forward-only; original historical migration untouched. Unsupported existing game rows remain read-only. Apply and execute rollback-only SQL suite before release.
+
+### Interactive lab contract (v0.24 candidate)
+Production and launch have two comparative local simulations, gated by canonical reproducible reports. They run no external code, infrastructure, network or telemetry; course IDs, XP and saved schema are unchanged. Simulation evidence is transient, regenerate after navigation/reload before submitting an unanswered decision. Historical accepted answers remain valid. Local learner scores are not server attestations.

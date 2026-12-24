@@ -1,5 +1,5 @@
 // Original scripted launch exercises: no real orders, payments, or market evidence.
-const q=(id,correct,ru,en)=>({id,optionIds:['opt-a','opt-b','opt-c'],correct,ru,en});
+const q=(id,correct,ru,en)=>({id,optionIds:['opt-a','opt-b','opt-c'],correct,ru,en,...(id==='funnel-denominator'?{demo:'launch'}:{})});
 export const launchMissions=[
  {
   id:'launch.pilot',minutes:4,xp:10,
