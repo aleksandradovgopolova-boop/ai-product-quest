@@ -1,5 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {ZOE_RIG,ZOE_IDEA_CLIP,drawZoeFace} from '../art/rigs/zoe-rig.js';
 import {validateRig,validateClip,samplePose,worldJoints,endpoint} from '../dist/rig-engine.js';
 
@@ -39,4 +41,48 @@ test('bracketed face/hand swaps preserve independent head joint, never duplicate
  drawZoeFace(ctx,world,{},.68,{});assert.equal(parts.length,3);const joy=parts.splice(0);
  assert.deepEqual(idle[0],joy[0]);assert.notDeepEqual(idle[1],joy[1]);assert.notDeepEqual(idle[2],joy[2]);
  assert.equal(ZOE_RIG.joints.some(j=>['neck','leftHand','rightHand'].includes(j.id)&&j.part),false);
+});
+
+// Opaque calibration rectangles measured directly from the current decoded
+// 800×600 WebP (all alpha >=179). This is a geometry regression fixture, not
+// a decoder or visual QA. Asset identity is checked so a replacement atlas
+// cannot silently inherit stale measurements.
+const core={torsoTop:[50,4,35,17],torsoBottom:[20,175,95,11],pelvisTop:[35,12,115,20],neutralNeck:[95,177,35,13],joyNeck:[96,176,35,13]};
+function opaqueRect(p,[x,y,w,h]){
+ return {dx:p.dx+x*p.dw/p.sw,dy:p.dy+y*p.dh/p.sh,dw:w*p.dw/p.sw,dh:h*p.dh/p.sh};
+}
+function contains(world,rect,x,y){
+ const r=world.angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r),dx=x-world.x,dy=y-world.y;
+ const u=dx*c+dy*s,v=-dx*s+dy*c;
+ return u>=rect.dx&&u<=rect.dx+rect.dw&&v>=rect.dy&&v<=rect.dy+rect.dh;
+}
+function bounds(world,p){
+ const points=[[p.dx,p.dy],[p.dx+p.dw,p.dy],[p.dx,p.dy+p.dh],[p.dx+p.dw,p.dy+p.dh]].map(([x,y])=>endpoint(world,x,y));
+ return [Math.min(...points.map(p=>p.x)),Math.min(...points.map(p=>p.y)),Math.max(...points.map(p=>p.x)),Math.max(...points.map(p=>p.y))];
+}
+function coreOverlap(a,ar,b,br){
+ const [ax,ay,aX,aY]=bounds(a,ar),[bx,by,bX,bY]=bounds(b,br);
+ let hits=0;
+ for(let y=Math.ceil(Math.max(ay,by)*2)/2;y<=Math.min(aY,bY);y+=.5){
+  for(let x=Math.ceil(Math.max(ax,bx)*2)/2;x<=Math.min(aX,bX);x+=.5){
+   if(contains(a,ar,x,y)&&contains(b,br,x,y))hits++;
+  }
+ }
+ return hits/4;
+}
+test('waistband and both neck variants keep real opaque cores overlapping',()=>{
+ const hash=createHash('sha256').update(readFileSync(new URL('../art/rigs/zoe-rig.webp',import.meta.url))).digest('hex');
+ assert.equal(hash,'a41ff32e6beb9bcbcd80807e3e1858d493e7a6060aa920d5e3b723d152258e67','atlas changed: repeat alpha calibration');
+ const byId=Object.fromEntries(ZOE_RIG.joints.map(j=>[j.id,j]));
+ const top=opaqueRect(byId.torso.part,core.torsoTop),bottom=opaqueRect(byId.torso.part,core.torsoBottom),waist=opaqueRect(byId.pelvis.part,core.pelvisTop);
+ for(let i=0;i<=120;i++){
+  const progress=i/120,pose=samplePose(ZOE_RIG,ZOE_IDEA_CLIP,ZOE_IDEA_CLIP.durationMs*progress),world=worldJoints(ZOE_RIG,pose);
+  let head=null;
+  const ctx={save(){},restore(){},translate(){},rotate(){},scale(){},drawImage(_atlas,sx,sy,sw,sh,dx,dy,dw,dh){head={sx,sy,sw,sh,dx,dy,dw,dh}}};
+  drawZoeFace(ctx,world,pose,progress,{});
+  assert.ok(head);
+  const neck=opaqueRect(head,head.sy>=400?core.joyNeck:core.neutralNeck);
+  assert.ok(coreOverlap(world.torso,bottom,world.pelvis,waist)>=1,'detached waistband at '+progress);
+  assert.ok(coreOverlap(world.torso,top,world.neck,neck)>=1,'detached neck at '+progress);
+ }
 });

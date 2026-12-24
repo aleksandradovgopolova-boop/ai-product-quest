@@ -57,3 +57,6 @@ The high-five is a choreographed two-actor beat. Test that limbs meet; the frame
 
 ## Current v0.19 implementation update
 Existing scenes remain atlas-based. Optional idea beat on Base is a hybrid: one shared finite timeline animates Zero's actual cutout joints and continuous digital facial track; Zoe's existing semantic sprite poses follow normalized progress. Candidate human cutout is maintained only in `art/rigs/` and can be inspected in QA studio, not deployed. Walking, hair/cloth mesh deformation and contact choreography are still separate acceptance tasks. See RIG-PILOT.md for evidence.
+
+## v0.20 motion reuse
+The approved Zero rig now supports a two-step warm-up in place, plus shared interpolated digital expression tracks in its playground and idea scene. New motion uses existing atlas and cues. Zoe's seam repair and calibrated rig scale remain internal; a rigid segmented silhouette is not visually equivalent to her approved illustration. For future human animation invest in a clean overlapping lower-body cut/deformation model rather than generating unrelated frames. Keep QA candidates out of deployment.

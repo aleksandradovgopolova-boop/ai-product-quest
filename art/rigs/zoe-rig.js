@@ -14,9 +14,12 @@ export const ZOE_RIG={width:430,height:720,joints:[
  {id:'rightHip',parent:'root',x:43,y:-320,z:3,part:thigh},
  {id:'rightKnee',parent:'rightHip',x:0,y:147,z:2,part:shin},
  {id:'rightFoot',parent:'rightKnee',x:6,y:147,z:1,part:part(219,434,165,143,-35,-44,79,69)},
- {id:'pelvis',parent:'root',x:0,y:-331,z:4,part:part(405,415,189,75,-78,-2,156,62)},
+ // Raise the waistband art 8px into the torso: the original alpha masks only
+ // touched at their cut edges. Keep the planted leg hierarchy unchanged.
+ {id:'pelvis',parent:'root',x:0,y:-331,z:4,part:part(405,415,189,75,-78,-10,156,62)},
  {id:'torso',parent:'pelvis',x:0,y:0,z:6,part:part(229,4,142,192,-68,-177,136,184)},
- {id:'neck',parent:'torso',x:0,y:-172,min:-12,max:12,z:9},
+ // Neutral/joy neck core must overlap the collar at every sampled angle.
+ {id:'neck',parent:'torso',x:0,y:-160,min:-12,max:12,z:9},
  {id:'leftShoulder',parent:'torso',x:-54,y:-147,angle:8,min:-38,max:65,z:5,part:mirrored(upper)},
  {id:'leftElbow',parent:'leftShoulder',x:8,y:94,angle:-8,min:-58,max:50,z:7,part:mirrored(lower)},
  {id:'leftHand',parent:'leftElbow',x:0,y:91,z:8},

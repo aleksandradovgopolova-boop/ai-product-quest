@@ -1,4 +1,6 @@
 import {playRig,validateRig,validateClip} from './rig-engine.js';
+import {drawZeroFace} from './zero-face.js';
+import {ZERO_WALK_CLIP} from './zero-walk-rig.js';
 const part=(sx,sy,sw,sh,dx,dy,dw,dh,flipX=false)=>({sx,sy,sw,sh,dx,dy,dw,dh,flipX});
 const arm=part(511,94,176,68,-10,-10,53,20);
 const fore=part(46,326,160,73,-10,-11,47,22);
@@ -23,6 +25,7 @@ export const ZERO_RIG={width:360,height:350,joints:[
 const f=(at,joints)=>({at,joints});
 const p=(angle)=>({angle});
 export const ZERO_CLIPS={
+ walk:ZERO_WALK_CLIP,
  idle:{durationMs:1,reducedAt:1,frames:[f(0,{}),f(1,{})]},
  wave:{durationMs:1250,reducedAt:.38,frames:[f(0,{}),f(.15,{body:p(-5),rightShoulder:p(-67),rightElbow:p(-82),antenna:p(7)}),f(.38,{rightShoulder:p(-72),rightElbow:p(-72),rightHand:p(-30)}),f(.52,{rightHand:p(35),rightElbow:p(-56)}),f(.66,{rightHand:p(-30),rightElbow:p(-72)}),f(.8,{rightHand:p(23)}),f(1,{body:p(0),rightShoulder:p(0),rightElbow:p(0),rightHand:p(0),antenna:p(0)})]},
  curious:{durationMs:950,reducedAt:.55,frames:[f(0,{}),f(.3,{body:p(9),antenna:p(-14),leftShoulder:p(24),leftElbow:p(-23)}),f(.68,{body:p(9),antenna:p(-9)}),f(1,{body:p(0),antenna:p(0),leftShoulder:p(0),leftElbow:p(0)})]},
@@ -34,20 +37,11 @@ const messages={
  idle:['Ну что, чем займёмся?','So, what are we up to?'],
  wave:['Хей! Ты меня видишь?','Hey! Can you see me?'],
  curious:['Хм. А если попробовать иначе?','Hmm. What if we try it differently?'],
- laugh:['Ха! Это было хорошо.','Ha! That was a good one.']
+ laugh:['Ха! Это было хорошо.','Ha! That was a good one.'],
+ walk:['Разомнём шестерёнки. И снова в бой!','Time to stretch my gears. Back at it!']
 };
-const labels={wave:['Помаши!','Wave!'],curious:['Есть идея','Got an idea'],laugh:['Рассмешить','Make him laugh']};
-export function drawFace(ctx,world,action,progress){
- const b=world.body;const mood=progress>0.08&&progress<.94?action:'idle';
- ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.angle*Math.PI/180);ctx.fillStyle='#ffbf43';ctx.strokeStyle='#ffbf43';ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';
- const eye=(x,y,w,h)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,Math.min(5,h/2));ctx.fill()};
- const curve=(x,y,w,h)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+w/2,y-h,x+w,y);ctx.stroke()};
- if(mood==='laugh'){curve(-53,-25,34,22);curve(19,-25,34,22);ctx.beginPath();ctx.roundRect(-20,-9,40,19,8);ctx.fill()}
- else if(mood==='curious'){eye(-49,-42,25,31);eye(23,-32,25,21);ctx.beginPath();ctx.arc(0,4,7,0,2*Math.PI);ctx.stroke()}
- else if(mood==='wave'){eye(-51,-40,27,28);curve(22,-23,28,18);ctx.beginPath();ctx.moveTo(-19,-4);ctx.quadraticCurveTo(1,17,20,-4);ctx.stroke()}
- else {ctx.beginPath();ctx.moveTo(-54,-33);ctx.lineTo(-17,-38);ctx.quadraticCurveTo(-19,-12,-39,-15);ctx.quadraticCurveTo(-51,-18,-54,-33);ctx.fill();ctx.beginPath();ctx.moveTo(16,-38);ctx.lineTo(53,-33);ctx.quadraticCurveTo(50,-12,30,-15);ctx.quadraticCurveTo(19,-18,16,-38);ctx.fill();ctx.beginPath();ctx.moveTo(-18,0);ctx.quadraticCurveTo(3,14,22,-3);ctx.stroke()}
- ctx.restore();
-}
+const labels={wave:['Помаши!','Wave!'],curious:['Есть идея','Got an idea'],laugh:['Рассмешить','Make him laugh'],walk:['Разомнись!','Stretch your legs!']};
+export const drawFace=drawZeroFace;
 export function renderRigPlayground({locale='ru'}={}){
  const L=(ru,en)=>locale==='ru'?ru:en;
  return `<section class="rig-playground" data-rig-playground aria-label="${L('Поиграть с Зеро','Play with Zero')}"><div class="duet-heading"><h1>${L('Зеро, покажи класс!','Zero, show us what you’ve got!')}</h1><button type="button" class="secondary" data-action="rigClose">${L('На Базу','Back to the Base')}</button></div><div class="rig-stage"><img class="rig-fallback" src="assets/zero-body.webp" alt="" decoding="async"><canvas width="720" height="700" role="img" aria-label="${L('Зеро с жёлтым цифровым лицом','Zero with a yellow digital face')}"></canvas></div><div class="rig-dialogue"><b>${L('Зеро','Zero')}</b><p data-rig-status role="status">${messages.idle[locale==='ru'?0:1]}</p></div><div class="rig-actions" role="group" aria-label="${L('Взаимодействия','Interactions')}">${Object.entries(labels).map(([id,ls])=>`<button class="duet-action" type="button" data-rig-action="${id}" aria-pressed="false" disabled>${ls[locale==='ru'?0:1]}</button>`).join('')}</div></section>`;
