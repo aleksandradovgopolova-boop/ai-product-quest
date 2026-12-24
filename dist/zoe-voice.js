@@ -1,0 +1,52 @@
+// Zoe is a teammate, not a teacher. Each line has a natural, independently written RU/EN version.
+const line=(ru,en)=>({ru,en});
+export const voice={
+ 'discovery.problem-vs-solution':{
+ prompts:[line('Хей! Я Зои. У нас тут маленький бардак с заказами. Раскопаем?','Hey! I’m Zoe. Our orders are a bit of a mess. Wanna dig in?'),line('Так, версия есть. Только не влюбляйся в неё раньше времени.','Okay, we have a theory. Don’t fall in love with it just yet.'),line('Руки чешутся что-нибудь починить, да? Сначала найдём причину.','Itching to fix something? Let’s find the cause first.')],
+ win:line('Вот это детективный ход.','Nice detective work.'),retry:line('Не-а, тут есть подвох. Давай отделим факты от догадок.','Not quite. There’s a catch. Let’s separate facts from guesses.'),done:line('Первое дело закрыто. Закинем находку в Кодекс.','First case cracked. Let’s stash that clue in your Codex.')},
+ 'discovery.user-interview':{
+ prompts:[line('Знакомься, Лина. У неё явно есть история. Дадим ей рассказать.','Meet Lina. She’s got a story. Let’s hear it.'),line('Ага, зацепка! Копнём чуть глубже.','Aha, a clue! Let’s dig a little deeper.'),line('Окей, что мы реально узнали? Спойлер: не всё про всех.','Okay, what did we actually learn? Spoiler: not everything about everyone.')],
+ win:line('Слушать — тоже суперспособность.','Listening is a superpower, too.'),retry:line('Погоди, не будем отвечать за Лину.','Hang on, let’s not put words in Lina’s mouth.'),done:line('Одна честная история ценнее десяти красивых догадок.','One honest story beats ten pretty guesses.')},
+ 'discovery.hypothesis-test':{
+ prompts:[line('Есть идея? Класс. Прежде чем строить империю, быстро её проверим.','Got an idea? Love it. Let’s test it before building an empire.'),line('Выберем число, которое реально что-то значит.','Let’s pick a number that actually means something.'),line('О, цифры! Только не давай им себя загипнотизировать.','Ooh, numbers! Let’s not get hypnotized by them.')],
+ win:line('Да! Меньше гадания, больше фактов.','Yes! Less guessing, more evidence.'),retry:line('Секунду. Данных пока не хватает для такого прыжка.','Hold up. We don’t have enough evidence for that leap.'),done:line('Оранжерея снова в деле. Пошли в Студию!','The Greenhouse is back in business. Studio next!')},
+ 'design.user-flow':{
+ prompts:[line('Добро пожаловать в Студию. Сначала маршрут, потом красота.','Welcome to the Studio. Route first, pretty pixels later.'),line('А если что-то пойдёт не по плану? У нас должен быть выход.','What if things go sideways? We need an escape route.'),line('Дадим агенту карту, а не задание «сделай красиво».','Let’s give the agent a map, not “make it pretty.”')],
+ win:line('Да! Теперь никто не застрянет без плана.','Yes! No one gets stuck without a way out.'),retry:line('Хм. Представь, что ты на месте покупателя.','Hmm. Put yourself in the shopper’s shoes.'),done:line('Маршрут на месте. Теперь можно проверить, как он ощущается.','Route mapped. Now let’s see how it feels.')},
+ 'design.prototype':{
+ prompts:[line('Не надо строить весь магазин ради одной догадки. Сделаем черновик.','No need to build a whole shop for one theory. Let’s mock it up.'),line('Пощёлкай A и B. Где тебе не придётся играть в угадайку с ценой?','Play with A and B. Which one doesn’t make you guess the price?'),line('Попросим человека сделать дело, а не похвалить макет.','Give someone a real task, not a reason to compliment our mockup.')],
+ win:line('Вот! Это уже не спор о вкусах.','There it is. No more arguing about taste.'),retry:line('Смотри на то, что человек сможет сделать, а не на обёртку.','Look at what someone can actually do, not the wrapping.'),done:line('Проверяем понятность, а не собираем лайки. Красиво.','Testing clarity, not collecting likes. Love that.')},
+ 'design.acceptance':{
+ prompts:[line('Агент хочет переделать всё. Давай придержим этого энтузиаста.','The agent wants to redo everything. Let’s rein that enthusiasm in.'),line('Договоримся, что именно значит «готово». Без магии.','Let’s agree what “done” means. No magic tricks.'),line('Он говорит, что готово. А теперь нам нужны пруфы.','It says it’s done. Now show us the receipts.')],
+ win:line('Чётко. Меньше сюрпризов на выходе.','Solid. Fewer surprises later.'),retry:line('Не покупаемся на красивое обещание. Что можно проверить?','Let’s not buy a pretty promise. What can we verify?'),done:line('Бриф собран. Мастерская, встречай нас!','Brief locked in. Workshop, here we come!')},
+ 'engineering.architecture':{
+ prompts:[line('Вот и Мастерская. Давай не строить космолёт, если нужен велосипед.','Welcome to the Workshop. No need to build a spaceship when a bike will do.'),line('Открывай файлы. Найдём, где живёт нужная логика.','Open those files. Let’s find where the logic lives.'),line('Агент шустрый. Тем важнее показать, куда ему не надо лезть.','The agent moves fast. All the more reason to define where it shouldn’t go.')],
+ win:line('Отлично. Всё по своим местам, без лишнего хаоса.','Nice. Everything in its place, no extra chaos.'),retry:line('Стоп-кадр. Что именно нам нужно менять?','Freeze-frame. What exactly needs changing?'),done:line('Репозиторий больше не тёмный лес. Погнали дальше.','The repo isn’t a mysterious forest anymore. On we go.')},
+ 'engineering.decomposition':{
+ prompts:[line('Большая задача пугает? Разберём её по деталям.','Big task looking scary? Let’s take it apart.'),line('Два агента — круто. Два агента в одном файле — уже вечеринка с сюрпризами.','Two agents? Great. Two agents editing one file? That’s a party with surprises.'),line('Новый платный сервис? Так, это уже не мелкий сюрприз.','A new paid service? Okay, that’s no minor surprise.')],
+ win:line('Вот так и работаем: быстро, но не вслепую.','That’s how we work: fast, not blind.'),retry:line('Давай без хаоса. Кто за что отвечает и что проверяем?','Let’s skip the chaos. Who owns what, and what do we check?'),done:line('Задачи разложены. Теперь посмотрим, что агент наваял.','Tasks sorted. Now let’s see what the agent cooked up.')},
+ 'engineering.review':{
+ prompts:[line('Сначала отдельная ветка. Не будем чинить велосипед на ходу.','Separate branch first. Let’s not fix the bike while riding it.'),line('Агент сделал два варианта. Запусти оба — код сам всё расскажет.','The agent made two versions. Run both and let the code speak.'),line('Проверки зелёные? Кайф. Но это ещё не весь путь до релиза.','Green checks? Sweet. But we’re not at the finish line yet.')],
+ win:line('Вот теперь есть доказательства, а не просто «всё ок».','Now we have evidence, not just “all good.”'),retry:line('Не-а. Доверяем проверкам, а не уверенности агента.','Nope. Trust the checks, not the agent’s confidence.'),done:line('Мы не просто поговорили о коде — мы его проверили. Обсерватория ждёт!','We didn’t just talk about code — we checked it. Observatory next!')}
+};
+export const generalVoice={
+ welcome:line('Хей, я Зои! У нашей оранжереи косяк с заказами. Есть пять минут? Погнали разбираться.','Hey, I’m Zoe! The Greenhouse has an order problem. Got five minutes? Let’s investigate.'),
+ resume:line('О, привет! Всё на месте. Продолжим?','Hey, you’re back! Everything’s right where you left it. Ready?'),
+ complete:line('Вот это путь! Оранжерея, Студия, Мастерская — всё в деле. Дальше Обсерватория.','Look how far we’ve come! Greenhouse, Studio, Workshop — all set. Observatory is next.'),
+ locked:line('Сюда ещё заглянем. Пока у нас есть другое дело на карте.','We’ll come here later. There’s another adventure waiting right now.'),
+ recall:line('Мини-челлендж! Новый сюжет, тот же принцип.','Mini challenge! New story, same principle.'),
+ recallWin:line('Сработало и в другой истории. Вот это навык!','It worked in a new story, too. That’s a skill!'),
+ recallRetry:line('Ничего, давай ещё раз. Здесь можно пробовать сколько угодно.','No worries. Try again — as many times as you need.'),
+};
+const wins={
+ 'discovery.problem-vs-solution':[line('Вот это детективный ход.','Nice detective work.'),line('Есть версия! Теперь у неё будет проверка.','A theory! Now it gets a test.'),line('Дело движется. Код пока подождёт.','Case moving along. Code can wait.')],
+ 'discovery.user-interview':[line('Слушать — тоже суперспособность.','Listening is a superpower, too.'),line('О, вот и деталь, которую мы искали.','Oh, there’s the detail we were looking for.'),line('Записали без фантазий. Класс.','Captured it without making stuff up. Nice.')],
+ 'discovery.hypothesis-test':[line('Быстрая проверка — наш стиль.','Quick tests are our thing.'),line('Вот теперь цифры говорят по делу.','Now those numbers mean something.'),line('Кайф. Не повелись на красивые цифры.','Sweet. We didn’t fall for flashy numbers.')],
+ 'design.user-flow':[line('Маршрут есть. Уже не блуждаем.','We have a route. No more wandering.'),line('Покупатель не застрял. Мы молодцы.','The shopper isn’t stuck. Nice work.'),line('Теперь агенту есть за что зацепиться.','Now the agent has something concrete to work with.')],
+ 'design.prototype':[line('Черновик вместо огромной стройки. Люблю.','A mockup instead of a huge build. Love it.'),line('Ага, цена больше не сюрприз.','Aha, no surprise price anymore.'),line('Вот! Это уже не спор о вкусах.','There it is. No more arguing about taste.')],
+ 'design.acceptance':[line('Лишнее оставим на потом.','We’ll save the extras for later.'),line('Теперь «готово» можно проверить.','Now “done” can actually be checked.'),line('Пруфы в руках. Погнали.','Receipts in hand. Let’s go.')],
+ 'engineering.architecture':[line('Просто, но не в одной куче.','Simple, but not one big pile.'),line('Нашли нужный файл. Без экспедиции во весь репозиторий.','Found the right file. No expedition through the whole repo.'),line('У агента свобода внутри понятных границ.','The agent has freedom inside clear boundaries.')],
+ 'engineering.decomposition':[line('Сначала договорились — потом строим.','Agree first, then build.'),line('Два агента, ноль лишней суеты.','Two agents, zero unnecessary chaos.'),line('Вот это контроль без микроменеджмента.','That’s oversight without micromanagement.')],
+ 'engineering.review':[line('Основная ветка цела. Красота.','Main stays safe. Lovely.'),line('Код сам выдал доказательства!','The code gave us the evidence!'),line('Не спешим с релизом. Это хороший инстинкт.','No rushing the release. Good instinct.')]
+};
+export function missionVoice(id,index,feedback){const v=voice[id];return !v?generalVoice.welcome:feedback==='correct'?(wins[id]?.[index]??v.win):feedback==='wrong'?v.retry:v.prompts[index]??v.prompts[0]}

@@ -1,9 +1,9 @@
 import {locationName} from './locations.js';
 const chapter=(id,prefix,ru,en)=>({id,prefix,ru:{title:locationName(id,'ru'),...ru},en:{title:locationName(id,'en'),...en}});
 export const chapters=[
- chapter('garden','discovery.',{complete:'Сад восстановлен',description:'От проблемы до проверяемой гипотезы.'},{complete:'Garden restored',description:'From problem to a testable hypothesis.'}),
- chapter('design','design.',{complete:'Студия открыта',description:'От пользовательского маршрута до спецификации.'},{complete:'Studio opened',description:'From user journey to an actionable specification.'}),
- chapter('engineering','engineering.',{complete:'Лаборатория заработала',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Lab online',description:'From architecture to a verified code change.'})
+ chapter('garden','discovery.',{complete:'Оранжерея ожила',description:'От проблемы до проверяемой гипотезы.'},{complete:'The greenhouse is back',description:'From problem to a testable hypothesis.'}),
+ chapter('design','design.',{complete:'Студия в деле',description:'От пользовательского маршрута до спецификации.'},{complete:'Studio ready',description:'From user journey to an actionable specification.'}),
+ chapter('engineering','engineering.',{complete:'Мастерская в деле',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Workshop online',description:'From architecture to a verified code change.'})
 ];
 export const chapterFor=m=>chapters.find(c=>m?.id.startsWith(c.prefix));
 export const chapterMissions=(missions,c)=>missions.filter(m=>m.id.startsWith(c.prefix));
