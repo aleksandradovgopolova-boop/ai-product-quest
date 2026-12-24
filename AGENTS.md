@@ -19,3 +19,6 @@ Build the original game, not a web dashboard. The product is a 21-day product en
 - Reviewer: compares real frames and reference, checks language/keyboard/motion; documents unresolved defects.
 
 Separate candidate generation from deployment. Agents share the same repository, coordinate file ownership, and integrate only verified changes.
+
+## Service boundaries
+Read ARCHITECTURE.md before state/auth/backend work. Preserve stable authored IDs and versioned saved data; no browser-side admin secrets. Personal accounts only for MVP; do not add teams or billing without a product decision. Atomic owner-scoped cloud writes require an expected revision; never overwrite a conflict, corrupt or future-version save. Do not market browser XP as server-verified. Execute npm run verify before a pull request; execute rollback-only SQL tests when schema changes. Never mutate unrelated Supabase projects, publish a candidate or merge independently staged work without explicit release approval.

@@ -1,12 +1,21 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Buildworld local test</title><style>body{font:14px system-ui;background:#181820;color:#eee}iframe{border:1px solid #555}pre{white-space:pre-wrap}</style></head><body><h1>Buildworld local viewport smoke</h1><button id="run">Run isolated local checks</button><pre id="result"></pre><iframe title="Test viewport" id="frame"></iframe><script type="module">
-import {KEY,initial,missions} from './model.js';
-import {PROJECT_KEY} from './project.js';
 const frame=document.querySelector('#frame'),out=document.querySelector('#result');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const lines=[];const log=x=>{lines.push(x);out.textContent=lines.join('\n')};
 const check=(condition,label)=>{log((condition?'PASS ':'FAIL ')+label);return condition};
-document.querySelector('#run').onclick=async()=>{
- document.querySelector('#run').disabled=true;const saved=localStorage.getItem(KEY),audio=localStorage.getItem('buildworld.audio.v1'),savedProject=localStorage.getItem(PROJECT_KEY),savedChannels=localStorage.getItem('buildworld.audio.channels.v1');try{
+// This harness intentionally mutates the origin's saved progress before restoring it.
+// Refuse non-loopback previews: a leaked QA page must never touch production saves.
+const localQaOrigin=location.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&location.port!=='';
+const runButton=document.querySelector('#run');
+if(!localQaOrigin){runButton.disabled=true;log('FAIL QA must run on a dedicated loopback HTTP port. Production progress is untouched.')}
+runButton.onclick=async()=>{
+ if(!localQaOrigin)return;
+ runButton.disabled=true;
+ // Load app modules only after the guard, including future side effects.
+ let model,project;
+ try{[model,project]=await Promise.all([import('./model.js'),import('./project.js')])}catch(e){log('FAIL '+e.message);runButton.disabled=false;return}
+ const {KEY,initial,missions}=model,{PROJECT_KEY}=project;
+ const saved=localStorage.getItem(KEY),audio=localStorage.getItem('buildworld.audio.v1'),savedProject=localStorage.getItem(PROJECT_KEY),savedChannels=localStorage.getItem('buildworld.audio.channels.v1');try{
  localStorage.setItem('buildworld.audio.v1','off');
  for(const [w,h] of [[360,800],[390,844],[768,1024],[1280,720],[1440,810],[1920,1080]]){
   frame.width=w;frame.height=h;

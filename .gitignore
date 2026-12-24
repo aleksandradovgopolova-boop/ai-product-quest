@@ -1,0 +1,11 @@
+# Local preview/release staging, private deployment binding, and generated output.
+/.openai/
+/dist/__*
+/qa-dist/
+/node_modules/
+/playwright-report/
+/test-results/
+.env
+.env.*
+!.env.example
+*.log

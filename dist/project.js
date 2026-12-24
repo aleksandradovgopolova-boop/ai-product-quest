@@ -19,10 +19,22 @@ export const prompts={
 };
 export const initialProject=()=>({v:1,name:'',notes:{}});
 const clean=(x,max)=>typeof x==='string'?x.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,max).trim():'';
+// Accept only the lossless on-disk format at the persistence boundary. The
+// lenient loader below is retained for direct legacy callers; it must not be
+// used to silently repair or overwrite an invalid stored record.
+const isRecord=x=>!!x&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+export function validateProjectRecord(p){
+ if(!isRecord(p)||p.v!==1||Object.keys(p).some(k=>!['v','name','notes'].includes(k))||typeof p.name!=='string'||p.name!==clean(p.name,MAX_NAME).replace(/\n/g,' ')||!isRecord(p.notes))return false;
+ return Object.entries(p.notes).every(([id,text])=>id.length>0&&typeof text==='string'&&text.trim().length>0&&(!Object.hasOwn(prompts,id)||text===clean(text,MAX_NOTE)));
+}
 export function loadProject(raw){
  try{const p=JSON.parse(raw);if(!p||p.v!==1)return initialProject();
   const next={...initialProject(),name:clean(p.name,MAX_NAME).replace(/\n/g,' ')};
-  for(const id of Object.keys(prompts)){const text=clean(p.notes?.[id],MAX_NOTE);if(text)next.notes[id]=text}
+  // Never discard notes simply because a later campaign removes their mission.
+  next.notes=Object.fromEntries(Object.entries(isRecord(p.notes)?p.notes:{}).flatMap(([id,value])=>{
+   const text=Object.hasOwn(prompts,id)?clean(value,MAX_NOTE):typeof value==='string'?value:'';
+   return id&&text.trim()?[[id,text]]:[];
+  }));
   return next;
  }catch{return initialProject()}
 }
@@ -33,17 +45,29 @@ export function setNote(p,completed,id,text){
  const body=clean(text,MAX_NOTE);if(!body)return p;
  return {...p,notes:{...p.notes,[id]:body}}
 }
-export function removeNote(p,id){if(!Object.hasOwn(p.notes,id))return p;const notes={...p.notes};delete notes[id];return {...p,notes}}
+export function removeNote(p,id){if(!Object.hasOwn(prompts,id)||!Object.hasOwn(p.notes,id))return p;const notes={...p.notes};delete notes[id];return {...p,notes}}
 export const noteCount=p=>Object.keys(p.notes).length;
 export const availableNotes=(p,completed,missions)=>missions.filter(m=>canEdit(p,completed,m.id));
 // Human text is exported inside a fence longer than any backtick run; it never becomes executable Markdown.
-const fenceText=s=>{const count=Math.max(3,...(s.match(/`+/g)||[]).map(x=>x.length+1));const f='`'.repeat(count);return f+'text\n'+s+'\n'+f}
+const fenceText=s=>{const count=(s.match(/`+/g)||[]).reduce((max,x)=>Math.max(max,x.length+1),3);const f='`'.repeat(count);return f+'text\n'+s+'\n'+f}
+// Unmapped notes remain read-only and exportable, including from retired content.
+const archivedNotes=(p,missions)=>{
+ const active=new Set(missions.map(m=>m.id));
+ return Object.entries(p.notes).filter(([id])=>!active.has(id));
+};
+function appendArchived(out,p,missions,ru){
+ const archived=archivedNotes(p,missions);
+ if(!archived.length)return;
+ out.push(ru?'## Архив материалов прошлых версий':'## Archived artifacts from previous versions');
+ for(const [id,text] of archived)out.push(fenceText(id+'\n\n'+text));
+}
 export function exportProject(p,missions,locale){
  if(!noteCount(p))return '';
  const ru=locale==='ru',out=[ru?'# Мой проект — рабочий черновик':'# My project — working draft'];
  if(p.name)out.push(fenceText(p.name));
  out.push(ru?'Личные записи игрока; не проверенные факты и не готовая спецификация.':'Player notes; not verified facts or a finished specification.');
  for(const m of missions){if(Object.hasOwn(p.notes,m.id))out.push('## '+m[locale].card+'\n'+fenceText(p.notes[m.id]))}
+ appendArchived(out,p,missions,ru);
  return out.join('\n\n')+'\n'
 }
 
@@ -56,6 +80,7 @@ export function exportAgentBrief(p,missions,locale){
  if(p.name)out.push(L('## Название продукта','## Product name')+'\n'+fenceText(p.name));
  out.push(L('## Мои сохранённые материалы','## My saved artifacts'));
  for(const m of missions)if(Object.hasOwn(p.notes,m.id))out.push('### '+m[locale].card+'\n'+fenceText(p.notes[m.id]));
+ appendArchived(out,p,missions,ru);
  const missing=missions.filter(m=>!Object.hasOwn(p.notes,m.id));
  if(missing.length)out.push(L('## Ещё нет черновиков','## Drafts not written yet')+'\n'+missing.map(m=>'- '+m[locale].card).join('\n'));
  out.push(L('## Как работать','## Working agreement'),L(

@@ -82,3 +82,12 @@ body[data-view=world] .chapter{color:var(--game-amber)}
 }
 @media(prefers-reduced-motion:reduce){.game-dock .dock-item,.pref-switch::before{transition:none}}
 .nomotion .game-dock .dock-item,.nomotion .pref-switch::before{transition:none}
+
+.account-modal { display: grid; gap: 12px; }
+.account-modal label { font-size: .9rem; color: var(--muted, #c5bdcc); }
+.account-modal input:not([type=checkbox]) { width:100%; box-sizing:border-box; font:inherit; color:inherit; padding:12px; background:#272333; border:0; border-radius:10px; }
+.account-modal .account-remember { display:flex; align-items:center; gap:8px; }
+.account-modal .primary,.account-modal .secondary { width:100%; }
+.account-modal [data-cloud-status]:empty { display:none; }
+.cloud-indicator { padding:8px 14px; background:#392b39; color:#f5cee1; font-size:.85rem; }
+.cloud-indicator[hidden] { display:none; }
