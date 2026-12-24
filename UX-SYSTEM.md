@@ -41,3 +41,11 @@ Game canvas comes first. No full-width navigation bar, sidebar card stack, or fr
 
 ### Field kit (0.12.0)
 The center gear slot is an action, never aria-current page. It opens a scoped dialog; dismiss restores gear focus. Pulse only reveals the existing authored clue on an unanswered mission; opening it does not change XP, attempts, selection, lab results, or progress. Remix opens the earned artifact directly after a mission or the existing archive outside a mission, not an additional progression step. It cannot interrupt an ongoing exercise through the gear dialog. Two fictional tools only: unfolding antenna-projector and cassette-charm archive. Use the actual gadget art in the related HUD slots, no encircling outlines.
+
+## v0.13.0 — wearable inventory (supersedes the old two-device kit)
+Canonical visible labels: Кольцо / Ring, Очки / Glasses, Наушники / Headphones.
+- Ring: optional role selection (researcher, engineer, critic); chapter-specific authored agent briefing, copyable into user's own AI tool. Explicitly a training simulation, no network AI.
+- Glasses: chapter-specific observation, assumption, check; retains optional question hint. No answer is auto-selected.
+- Headphones: text-based Zoe/Zero debrief, actual available artifact and saved draft counts, chapter selection; open existing editor outside a live mission. Read-only in mission.
+- No currency, new persistent state, forced unlocks, or XP changes. Existing five-slot HUD, RU/EN and keyboard modal handling retained.
+- Illustrated sprite atlas six states, WebP. No external brands. No voice recording or live audio dialogue added in this iteration.

@@ -101,3 +101,6 @@ Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 7
 
 ### 0.12.0 field kit
 61 unit tests pass. Browser preview: 464 assertions across four viewports and both languages, zero failures. New checks cover gear dialog, enabled/disabled context, focus restoration, non-mutating clue, explicit hint toggle, and earned-artifact direct editor. Desktop map and gear dialog visually inspected. Two new sprite sheets total about 141 KB compressed; no new runtime dependency.
+
+### v0.13.0 wearable update
+61 Node tests passed. Browser harness: 512 checks passed, 0 failed across 360/390/768/1440 px and RU/EN; verifies role differences, layer differences, focus return, zero progress cost, read-only mid-mission and earned artifact edit. Visual inspection of gear inventory and headphones debrief completed on desktop after adding the atlas.

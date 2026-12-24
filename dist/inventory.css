@@ -14,11 +14,7 @@
 .game-dock.inventory-dock .dock-item.active .dock-object,.game-dock.inventory-dock .dock-item:hover .dock-object{transform:translateY(-3px);filter:drop-shadow(0 4px 5px #e4b16c69)}
 .game-dock.inventory-dock .dock-item.active::after{bottom:0;width:14px;height:2px;background:#f0ca87}
 .game-dock.inventory-dock .dock-gear .dock-label{color:#f0ca87}
-.gadget-art{display:block;flex:none;background-image:url("assets/duo-gadgets.webp");background-size:200% 200%;background-repeat:no-repeat;width:60px;height:60px;filter:drop-shadow(0 4px 5px #110c1965)}
-.gadget-pulse.folded{background-position:0 0}
-.gadget-pulse.deployed{background-position:100% 0}
-.gadget-remix.folded{background-position:0 100%}
-.gadget-remix.deployed{background-position:100% 100%}
+.gadget-art{display:block;flex:none;background-image:url("assets/wearables.webp");background-size:300% 200%;background-repeat:no-repeat;width:60px;height:60px;filter:drop-shadow(0 4px 5px #110c1965)}
 .gadget-trigger{display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:4px 12px 4px 4px;border:0;border-radius:12px;background:#372c40;color:var(--ink);text-align:left;box-shadow:none}
 .gadget-trigger .gadget-art{width:48px;height:48px}
 .gadget-trigger b{display:block;color:#f3cb87;font-size:14px;line-height:1.2}
@@ -68,7 +64,7 @@
 .nomotion .gadget-art.deployed{animation:none}
 @media(prefers-reduced-motion:reduce){.gadget-art.deployed{animation:none}}
 /* The actual character props also represent the two related HUD entries. */
-.game-dock.inventory-dock .dock-project .dock-object,.game-dock.inventory-dock .dock-gear .dock-object{background-image:url("assets/duo-gadgets.webp");background-size:200% 200%}
+.game-dock.inventory-dock .dock-project .dock-object,.game-dock.inventory-dock .dock-gear .dock-object{background-image:url("assets/wearables.webp");background-size:300% 200%}
 .game-dock.inventory-dock .dock-project .dock-object{background-position:0 100%}
 .game-dock.inventory-dock .dock-gear .dock-object{background-position:100% 0}
 .modal.gadget-bay:not(.project-editor):not(.pilot-modal){max-width:550px}
@@ -76,3 +72,31 @@
  .gadget-slot{grid-template-columns:152px minmax(0,1fr)}
  .gadget-showcase .gadget-art{width:152px;height:152px}
 }
+/* Three ordinary wearable objects; no invented gadget names or extra economy. */
+.gadget-art{background-image:url("assets/wearables.webp");background-size:300% 200%}
+.gadget-ring.folded{background-position:0 0}.gadget-ring.deployed{background-position:0 100%}
+.gadget-glasses.folded{background-position:50% 0}.gadget-glasses.deployed{background-position:50% 100%}
+.gadget-headphones.folded{background-position:100% 0}.gadget-headphones.deployed{background-position:100% 100%}
+.game-dock.inventory-dock .dock-gear .dock-object,.game-dock.inventory-dock .dock-project .dock-object{background-image:url("assets/wearables.webp");background-size:300% 200%}
+.game-dock.inventory-dock .dock-gear .dock-object{background-position:0 100%}
+.game-dock.inventory-dock .dock-project .dock-object{background-position:100% 0}
+.wearable-actions{display:flex;gap:6px;flex-wrap:wrap}
+.wearable-actions .gadget-trigger{min-height:46px;padding:2px 8px 2px 2px;gap:3px}
+.wearable-actions .gadget-art{width:36px;height:36px}
+.gadget-slot{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:6px 0}
+.gadget-showcase .gadget-art{width:90px;height:90px}
+.gadget-copy h3{font-size:20px}
+.gadget-bay .gadget-use{white-space:normal;min-height:44px}
+.wearable-detail{display:grid;gap:12px}
+.wearable-hero{display:flex;align-items:center;gap:12px}
+.wearable-hero .gadget-art{width:94px;height:94px}
+.wearable-hero p{font-size:14px;line-height:1.5;margin:0}
+.wearable-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wearable-choices.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wearable-choices .gadget-use{font-size:13px;padding:8px 5px}
+.wearable-choices .gadget-use[aria-pressed=true]{background:#725541;color:#ffe4b7}
+.wearable-response{background:#1f192a;border-radius:12px;padding:14px;color:#eee4e4;line-height:1.6;user-select:text}
+.wearable-artifacts{display:grid;gap:8px;max-height:180px;overflow:auto}
+.wearable-artifacts>div{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.wearable-artifacts small{display:block;font-size:11px;color:#c0aebf}
+@media(max-width:480px){.wearable-actions .gadget-trigger b{font-size:12px}.wearable-actions .gadget-art{width:30px;height:30px}.gadget-slot{grid-template-columns:75px minmax(0,1fr)}.gadget-showcase .gadget-art{width:75px;height:75px}.wearable-hero .gadget-art{width:75px;height:75px}.wearable-response{font-size:14px}}
