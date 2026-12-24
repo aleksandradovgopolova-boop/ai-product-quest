@@ -1,4 +1,4 @@
-# Buildworld — First Playable v0.7.1
+# Buildworld — First Playable v0.8.0
 Private, bilingual code-first browser prototype. Seven map locations with centralized Russian/English names. Three playable chapters: Greenhouse, Studio, Workshop. Nine missions (27 decisions), nine knowledge/artifact cards, independent recall, 90 XP. Includes interactive fictional cart prototypes, a readable training repository, and a local code lab that runs two fixed functions against four deterministic cases (no arbitrary code execution). Optional Hub briefing covers product team roles.
 Progress uses stable mission IDs in browser localStorage; v1, v0.2 and v0.3 completion, XP and mastery remain intact. No penalties for errors. RU/EN place names and learning phases share a single location registry. Zoe has authored step-specific dialogue; see UX-VOICE.md.
 No backend, account, team mode, real GitHub or AI-agent integration, payment, analytics, real experiments or production curriculum beyond these three chapters. Prototype decisions and quiz answers are client-side. Production target remains an AI-native modular monolith.
@@ -16,3 +16,8 @@ Scope remains a **small closed pilot**, not the full 21-day course: nine mission
 
 ## Pilot UX polish 0.7.1
 A shared matte visual system, with pink primary actions, gold focus, mint success and explicit readable feedback. The selected location and next mission lead the map panel; map controls sit outside the artwork. Mobile layouts keep answer choices and core actions ahead of optional conversation; all interactive content is bilingual. Dialogue has stable typography during reveal; keyboard focus is restored after rerender, dialogs are focus-trapped and background controls inert. The original room and cover remain unchanged; existing sprite choreography uses more consistent contact and distinct gesture frames. Optional feedback is deliberately local: Settings → Pilot feedback, copy or download by choice after explicit consent. Never sends anything automatically. See PILOT-TEST.md and UX-SYSTEM.md.
+
+
+## 0.8.0 — Observatory
+Fourth playable chapter: risk-based testing (unit, integration, E2E), reproducible bug and regression, release gate. Twelve missions, 36 decisions, 12 artifacts and 120 XP. The race simulator executes a fixed local sequence against two algorithms; it models stale responses for different addresses, not network timing or every possible race. Both variants must run before the learner can submit the lab decision. No arbitrary code, no backend. Older nine-mission saves unlock Observatory while retaining 90 XP and mastery; production and launch are still in development.
+Working title remains Buildworld. Stable game ID `product-engineering` lives separately in game-config.js; preserve the legacy progress key. Future DEX game should register its own content and progress key, not fork the platform or reuse this campaign state. No visible catalogue or DEX content yet.

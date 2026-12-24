@@ -35,3 +35,6 @@ Open on a camera being placed and adjusted by Zoe, frame briefly tilted, then se
 
 ## Pilot v0.7 title and interaction
 Approved desk scene from 0.5.1 is the static title art; it is deliberately not part of the contiguous room shots. Play leads to the fixed room background and separately timed character sprites. Foot poses alternate for backwards movement, then greeting gestures; Zero has his own walk and reaction. This is limited-frame sprite acting, not skeletal animation or lip-sync. Bottom dialogue box: full text accessible to assistive tech, progressive visual reveal, Enter/Space/Right reveal then advance, Left revisits prior beat; Skip is always available. Changing language or muting sound does not replay the opening. No sound or animation is required to proceed.
+
+## Observatory v0.8
+The gate opens after Workshop. Three missions: prioritize test risks; recreate a late delivery response (Zero changed addresses quickly); review evidence and stop before production. The local simulator compares old/fixed request handling, not a real network. Zoe checks risk and evidence; Zero owns the playful mistake, never blames the learner. Reward is a regression note and a release gate checklist. Production is next, not yet playable.

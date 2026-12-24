@@ -3,7 +3,8 @@ const chapter=(id,prefix,ru,en)=>({id,prefix,ru:{title:locationName(id,'ru'),...
 export const chapters=[
  chapter('garden','discovery.',{complete:'Оранжерея ожила',description:'От проблемы до проверяемой гипотезы.'},{complete:'The greenhouse is back',description:'From problem to a testable hypothesis.'}),
  chapter('design','design.',{complete:'Студия в деле',description:'От пользовательского маршрута до спецификации.'},{complete:'Studio ready',description:'From user journey to an actionable specification.'}),
- chapter('engineering','engineering.',{complete:'Мастерская в деле',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Workshop online',description:'From architecture to a verified code change.'})
+ chapter('engineering','engineering.',{complete:'Мастерская в деле',description:'От архитектуры до проверенного изменения в коде.'},{complete:'Workshop online',description:'From architecture to a verified code change.'}),
+ chapter('quality','quality.',{complete:'Обсерватория в деле',description:'От рисков до проверяемого решения о поставке.'},{complete:'Observatory online',description:'From risks to an evidence-based delivery decision.'})
 ];
 export const chapterFor=m=>chapters.find(c=>m?.id.startsWith(c.prefix));
 export const chapterMissions=(missions,c)=>missions.filter(m=>m.id.startsWith(c.prefix));

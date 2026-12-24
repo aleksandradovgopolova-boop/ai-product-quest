@@ -328,3 +328,6 @@ button:focus-visible, a:focus-visible {
   .missioncolumns .companion { order:1; }
   .missioncolumns .exercise { order:-1; }
 }
+
+/* Request traces stay readable rather than competing for one line. */
+.race-panel .check-row{display:grid;gap:5px;font-size:.875rem;overflow-wrap:anywhere}.race-panel .check-row small{text-align:left;font-size:.8125rem;line-height:1.45}.race-panel .lab-heading{flex-wrap:wrap}.race-panel .lab-actions{flex-wrap:wrap}

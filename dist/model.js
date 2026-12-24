@@ -1,7 +1,8 @@
+import {game} from './game-config.js';
 import {story} from './story.js';
 import {missions} from './missions.js';
 export {missions};
-export const KEY='buildworld.first-playable.v1';
+export const KEY=game.progressKey;
 const views=['world','mission','receipt','codex','practice','briefing','prologue','duet','cover'];
 export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'cover',storySeen:false,storyStep:0,mapList:false,nomotion:false,lastCompleted:null});
 export const nextIndex=s=>missions.findIndex(m=>!s.completedIds.includes(m.id));

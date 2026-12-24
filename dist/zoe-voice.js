@@ -28,11 +28,20 @@ export const voice={
  'engineering.review':{
  prompts:[line('Сначала отдельная ветка. Не будем чинить велосипед на ходу.','Separate branch first. Let’s not fix the bike while riding it.'),line('Агент сделал два варианта. Запусти оба — код сам всё расскажет.','The agent made two versions. Run both and let the code speak.'),line('Проверки зелёные? Кайф. Но это ещё не весь путь до релиза.','Green checks? Sweet. But we’re not at the finish line yet.')],
  win:line('Вот теперь есть доказательства, а не просто «всё ок».','Now we have evidence, not just “all good.”'),retry:line('Не-а. Доверяем проверкам, а не уверенности агента.','Nope. Trust the checks, not the agent’s confidence.'),done:line('Мы не просто поговорили о коде — мы его проверили. Обсерватория ждёт!','We didn’t just talk about code — we checked it. Observatory next!')}
+ ,'quality.risk':{
+ prompts:[line('Зеро, мелкие косяки оставим на потом. Что может реально навредить заказу?','Zero, we can fix tiny details later. What could actually hurt an order?'),line('Функция работает сама по себе. А что, если вместе с остальным?','The function works alone. What about with everything else?'),line('Давай пройдём весь маршрут за покупателя.','Let’s walk the whole journey as a shopper.')],
+ win:line('Проверяем там, где важнее всего.','Check what matters most.'),retry:line('Прикинь, что будет, если этот сценарий сломается.','Imagine what happens if that scenario fails.'),done:line('Матрица готова. Зеро, теперь можно искать настоящие баги.','Matrix ready. Zero, now we can hunt real bugs.')},
+ 'quality.reproduce':{
+ prompts:[line('Окей, Зеро, покажи по шагам, что ты натворил.','Okay, Zero, show us exactly what you did.'),line('Вот где начинается детектив. Запусти оба варианта.','Here comes the detective work. Run both versions.'),line('Поймали! Теперь сделаем так, чтобы он не вернулся.','Caught it! Now let’s keep it from coming back.')],
+ win:line('Есть доказательство.','Evidence found.'),retry:line('Не гадаем. Сравним порядок событий и итог.','No guessing. Compare event order and the result.'),done:line('Зеро: «Это была фича». Ага, конечно.','Zero: “It was a feature.” Sure it was.')},
+ 'quality.gate':{
+ prompts:[line('Красный тест на заказ? Стоп, не жмём кнопку.','Red order test? Hold that button.'),line('А теперь проверим, есть ли у нас дорога назад.','Now let’s make sure we have a way back.'),line('Мне нужен короткий отчёт, которому я могу доверять.','I need a short report I can actually trust.')],
+ win:line('По делу, без магии.','Evidence, not magic.'),retry:line('Представь, что это уже настоящие заказы.','Imagine these are real orders.'),done:line('Обсерватория наша! Следующая остановка — Энергоблок.','Observatory secured! Next stop: the Powerhouse.')}
 };
 export const generalVoice={
  welcome:line('Хей, я Зои! У нашей оранжереи косяк с заказами. Есть пять минут? Погнали разбираться.','Hey, I’m Zoe! The Greenhouse has an order problem. Got five minutes? Let’s investigate.'),
  resume:line('О, привет! Всё на месте. Продолжим?','Hey, you’re back! Everything’s right where you left it. Ready?'),
- complete:line('Вот это путь! Оранжерея, Студия, Мастерская — всё в деле. Дальше Обсерватория.','Look how far we’ve come! Greenhouse, Studio, Workshop — all set. Observatory is next.'),
+ complete:line('Вот это путь! Четыре главы пройдены. Дальше — безопасная поставка.','Look how far we’ve come! Four chapters complete. Safe delivery is next.'),
  locked:line('Сюда ещё заглянем. Пока у нас есть другое дело на карте.','We’ll come here later. There’s another adventure waiting right now.'),
  recall:line('Мини-челлендж! Новый сюжет, тот же принцип.','Mini challenge! New story, same principle.'),
  recallWin:line('Сработало и в другой истории. Вот это навык!','It worked in a new story, too. That’s a skill!'),
@@ -48,5 +57,8 @@ const wins={
  'engineering.architecture':[line('Просто, но не в одной куче.','Simple, but not one big pile.'),line('Нашли нужный файл. Без экспедиции во весь репозиторий.','Found the right file. No expedition through the whole repo.'),line('У агента свобода внутри понятных границ.','The agent has freedom inside clear boundaries.')],
  'engineering.decomposition':[line('Сначала договорились — потом строим.','Agree first, then build.'),line('Два агента, ноль лишней суеты.','Two agents, zero unnecessary chaos.'),line('Вот это контроль без микроменеджмента.','That’s oversight without micromanagement.')],
  'engineering.review':[line('Основная ветка цела. Красота.','Main stays safe. Lovely.'),line('Код сам выдал доказательства!','The code gave us the evidence!'),line('Не спешим с релизом. Это хороший инстинкт.','No rushing the release. Good instinct.')]
+ ,'quality.risk':[line('Да. Ошибка в оплате — не мелочь.','Right. A payment error is not a tiny detail.'),line('Вот где встречаются модули.','That is where modules meet.'),line('От корзины до заказа. Целый маршрут.','Cart to order. The whole journey.')],
+ 'quality.reproduce':[line('Теперь агент сможет повторить баг.','Now the agent can reproduce it.'),line('Ага! Старый ответ больше не портит новый.','Aha! The old response no longer ruins the new one.'),line('Регрессии — под присмотром.','Regressions are on our radar.')],
+ 'quality.gate':[line('Критичный путь важнее дедлайна.','The critical journey beats the deadline.'),line('План Б — хороший план.','Plan B is a good plan.'),line('Теперь решение опирается на факты.','Now the decision rests on facts.')]
 };
 export function missionVoice(id,index,feedback){const v=voice[id];return !v?generalVoice.welcome:feedback==='correct'?(wins[id]?.[index]??v.win):feedback==='wrong'?v.retry:v.prompts[index]??v.prompts[0]}
