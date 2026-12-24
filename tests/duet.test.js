@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {initialDuet,advanceDuet,renderDuet} from '../dist/duet.js';
 import {initial,load,start,select,submit,advance,activeMission} from '../dist/model.js';
-const beats=['arrival','headphones','highfive','support'];
+const beats=['arrival','headphones','highfive','support','idea'];
 const localized=(locale,sceneState)=>renderDuet({locale,sceneState});
 
 test('duet starts with arrival, isolated state for every visitor',()=>{
@@ -33,7 +33,7 @@ test('unknown or unsafe beat inputs leave current scene intact',()=>{
   }
 });
 
-test('all four beats render full bilingual UI with actors, working navigation and scene controls',()=>{
+test('all five beats render full bilingual UI with actors, working navigation and scene controls',()=>{
   for(const beat of beats){
     const sceneState=advanceDuet(initialDuet(),beat);
     for(const locale of ['ru','en']){
@@ -108,7 +108,7 @@ test('every beat has deterministic actor motion pair and exactly one pressed sce
     arrival:['walk','walk'],
     headphones:['laugh','wave'],
     highfive:['highfive','highfive'],
-    support:['wave','idle']
+    support:['wave','idle'],idea:['wave','idle']
   };
   for(const beat of beats){
     const html=localized('en',advanceDuet(initialDuet(),beat));

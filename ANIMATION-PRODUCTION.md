@@ -54,3 +54,6 @@ The high-five is a choreographed two-actor beat. Test that limbs meet; the frame
 - [ ] Asset load failure leaves styled stage and usable actions; first meaningful content independent of animation. Cold load and mobile-device timing recorded separately from asset bytes.
 - [ ] New assets only when the scene intention demands them. Current atlas transfer is ~512 KB combined, stage plate ~182 KB; lazy-load Base art only when needed. New atlas target ≤300 KB per actor where visual quality permits. No new animation runtime dependency without measured value.
 - [ ] Verify visual quality and sound mix with human eyes/ears. Automated catalog tests prove geometry, ordering and markup, **not** natural-looking acting, perfect alpha or cinematic polish.
+
+## Current v0.19 implementation update
+Existing scenes remain atlas-based. Optional idea beat on Base is a hybrid: one shared finite timeline animates Zero's actual cutout joints and continuous digital facial track; Zoe's existing semantic sprite poses follow normalized progress. Candidate human cutout is maintained only in `art/rigs/` and can be inspected in QA studio, not deployed. Walking, hair/cloth mesh deformation and contact choreography are still separate acceptance tasks. See RIG-PILOT.md for evidence.

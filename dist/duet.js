@@ -31,6 +31,12 @@ const beats=Object.freeze({
   motion:'idle',zoeMotion:'wave',zeroMotion:'idle',
   art:'assets/duet-support.webp',
   artAlt:pair('Зои и Зеро сидят на кремовом ковре и поддерживают друг друга.','Zoe and Zero sit on a cream rug and comfort each other.')
+ }),
+ idea:Object.freeze({
+  title:pair('Есть идея!','I have an idea!'),
+  zoe:pair('Зеро, а если сделать самую маленькую рабочую версию?','Zero, what if we build the smallest useful version?'),
+  zero:pair('О! Меньше пафоса, больше дела. Я в деле!','Oh! Less hype, more doing. Count me in!'),
+  motion:'idea',zoeMotion:'wave',zeroMotion:'idle'
  })
 });
 export const DUET_BEATS=Object.freeze(Object.keys(beats));
@@ -38,7 +44,8 @@ const actionLabels=Object.freeze({
  arrival:pair('Позвать Зои и Зеро','Call Zoe & Zero'),
  headphones:pair('Застукать Зеро','Catch Zero'),
  highfive:pair('Дать пять!','High five!'),
- support:pair('Нужна поддержка','I need a little support')
+ support:pair('Нужна поддержка','I need a little support'),
+ idea:pair('Подкинуть идею','Share an idea')
 });
 const hasBeat=beat=>typeof beat==='string'&&Object.hasOwn(beats,beat);
 export const initialDuet=()=>({beat:'arrival',revision:0});
@@ -69,6 +76,7 @@ export function renderDuet({locale,sceneState}={}){
     <div class="duet-stage duet-beat-${current.beat}" data-beat="${current.beat}" data-motion="${beat.motion}" data-revision="${current.revision}" aria-label="${esc(beat.title[lang])}">
       ${renderMotionActor({actor:'zoe',motion:beat.zoeMotion,locale:lang})}
       ${renderMotionActor({actor:'zero',motion:beat.zeroMotion,locale:lang})}
+      ${current.beat==='idea'?`<canvas class="idea-zero-rig" width="720" height="700" role="img" aria-label="${L('Зеро','Zero')}"></canvas>`:''}
     </div>
     ${beat.art?`<figure class="duet-interlude"><img src="${beat.art}" alt="${esc(beat.artAlt[lang])}" width="1600" height="900" loading="eager" decoding="async"></figure>`:''}
   </div>

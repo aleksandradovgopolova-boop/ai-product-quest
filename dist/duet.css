@@ -243,3 +243,30 @@ body.nomotion .duet-stage .duet-actor{translate:var(--duet-rest-x) 0!important;s
 .rig-actions .duet-action:active{transform:translateY(2px)}
 @media(prefers-reduced-motion:reduce){.rig-actions .duet-action{transition:none}}
 .nomotion .rig-actions .duet-action{transition:none}
+
+/* Idea beat: one fixed room, shared floor, two independent foreground actors.
+   Canvas margins are included in the height and ground calculations. */
+.duet-stage.duet-beat-idea .duet-actor.zoe-actor{
+  left:36%;width:auto;height:78%;bottom:5%;right:auto;--duet-rest-x:-50%;
+  background-position:33.333333% 100%;
+  animation:none;
+  transform:none;rotate:0deg;scale:1;
+}
+.duet-stage.duet-beat-idea .duet-actor.zero-actor{
+  left:66%;width:auto;height:36%;bottom:5.2%;right:auto;--duet-rest-x:-50%;
+  background-position:33.333333% 100%;
+}
+.idea-zero-rig{position:absolute;left:66%;bottom:-1.1%;height:46.6%;width:auto;aspect-ratio:360/350;translate:-50% 0;z-index:1;visibility:hidden;pointer-events:none;filter:drop-shadow(0 5px 3px #251c29a0)}
+.duet-beat-idea[data-zero-acting-ready=true] .idea-zero-rig{visibility:visible}
+.duet-beat-idea[data-zero-acting-ready=true] .zero-actor{visibility:hidden}
+/* Zero's sampled progress drives Zoe's fallback poses; no independent clock. */
+.duet-stage.duet-beat-idea[data-idea-pose=idle] .duet-actor.zoe-actor{background-position:0% 100%}
+.duet-stage.duet-beat-idea[data-idea-pose=gesture] .duet-actor.zoe-actor{background-position:33.333333% 100%}
+.duet-stage.duet-beat-idea[data-idea-pose=laugh] .duet-actor.zoe-actor{background-position:66.666667% 100%}
+@media(prefers-reduced-motion:reduce){.duet-stage.duet-beat-idea .duet-actor.zoe-actor{animation:none!important;background-position:66.666667% 100%!important}}
+body.nomotion .duet-stage.duet-beat-idea .duet-actor.zoe-actor{animation:none!important;background-position:66.666667% 100%!important}
+/* Zoe candidate is a separate calibrated foreground layer. The actual visible
+   model is ~623/720 of this canvas; 85.2% yields ~73.7% of the stage. */
+.idea-zoe-rig{position:absolute;left:36%;bottom:2.7%;height:85.2%;width:auto;aspect-ratio:430/720;translate:-50% 0;z-index:1;visibility:hidden;pointer-events:none;filter:drop-shadow(0 5px 3px #251c29a0)}
+.duet-beat-idea[data-zoe-acting-ready=true] .idea-zoe-rig{visibility:visible}
+.duet-beat-idea[data-zoe-acting-ready=true] .zoe-actor{visibility:hidden}
