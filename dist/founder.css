@@ -1,6 +1,6 @@
 .founder-board{display:grid;gap:16px;padding:clamp(16px,3vw,24px);background:#292330;border-radius:16px}
 .founder-board h2{font-size:20px;color:#f8e8d6}
-.founder-stages{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.founder-stages{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .founder-stage{display:grid;gap:10px;align-content:start;padding:12px;background:#332d3a;border-radius:12px;min-width:0}
 .founder-stage strong{font-size:14px;overflow-wrap:anywhere;line-height:1.35}
 .founder-stage[data-state=locked]{background:#25212c;color:#c1b4c0}

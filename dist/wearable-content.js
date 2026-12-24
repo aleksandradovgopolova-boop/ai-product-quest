@@ -99,5 +99,47 @@ export const wearableContent=Object.freeze({
   check:pair(
    'Проверки компонента, взаимодействия и полного пути дают разные доказательства. Если сценарий целого заказа красный, зелёные unit-проверки не объясняют, что в нём сломалось.',
    'Component, interaction, and end-to-end checks provide different evidence. If the entire checkout scenario fails, passing unit checks do not explain what broke.')
+ }),
+ production:chapter({
+  researcher:pair(
+   'Бриф: в учебном сценарии проследи путь заказа от первого действия до подтверждения. Укажи, где заметны сбои и по каким событиям их можно обнаружить без личных данных.',
+   'Brief: in the training scenario, trace a checkout from the first action to confirmation. Identify where failures are visible and which events could reveal them without personal data.'),
+  engineer:pair(
+   'Бриф: составь учебный план безопасной поставки: отдельное тестовое окружение и данные, минимальные права, признаки успешного запуска, ответственный за остановку и проверенный план восстановления. Не трогай реальные системы.',
+   'Brief: draft a training release plan with a separate test environment and data, least privilege, success signals, an owner for stopping the rollout, and a tested recovery plan. Do not touch real systems.'),
+  critic:pair(
+   'Бриф: по учебному журналу проверь, что новый релиз не нарушил ключевой сценарий, а откат не приведёт к потере заказов. Отметь, каких доказательств не хватает; не объявляй систему стабильной по одной метрике.',
+   'Brief: inspect the training log for evidence that the release preserves the critical journey and rollback would not lose orders. Identify missing evidence; do not infer reliability from one metric.')
+ },{
+  observation:pair(
+   'Учебный кейс: в тестовом окружении заказ проходит. После выпуска в отдельном потоке заказов появились ошибки. Первое — доказательство только для проверенного окружения, второе — повод разбираться.',
+   'Training case: checkout passes in the test environment. After release, errors appear in a separate order stream. The first is evidence only for the tested environment; the second warrants investigation.'),
+  assumption:pair(
+   'Ошибка могла возникнуть из-за новой версии, конфигурации, нагрузки или внешней зависимости. Сначала локализуй изменение, не угадывай причину по совпадению во времени.',
+   'The error could come from the new version, configuration, load, or an external dependency. Locate what changed; timing alone does not establish the cause.'),
+  check:pair(
+   'В учебной ситуации сравни показатели успешных заказов, ошибок и времени ответа до и после выпуска. Проверь сохранность данных при восстановлении и только потом оцени возможность повторной поставки.',
+   'In the training scenario, compare checkout success, errors, and response times before and after release. Verify data integrity during recovery before considering another rollout.')
+ }),
+ launch:chapter({
+  researcher:pair(
+   'Бриф: подготовь учебный сценарий пилота. Кого пригласить, какую задачу попросить выполнить и какой результат записать? Не заменяй фактическое поведение обещаниями участников.',
+   'Brief: prepare a training pilot plan. Who should be invited, what should they try, and which outcomes should be recorded? Do not substitute participant promises for observed behavior.'),
+  engineer:pair(
+   'Бриф: составь минимальный набор событий для учебной первой группы пользователей; обозначь окно наблюдения, контрольные точки и ограничение доступа. Не добавляй сбор секретов и лишних личных данных.',
+   'Brief: define a minimal set of events for the first training cohort, with an observation window, checkpoints, and access limits. Do not collect secrets or unnecessary personal data.'),
+  critic:pair(
+   'Бриф: проанализируй учебный результат пилота. Отдели метрики, наблюдения и неизвестное, предложи одну следующую ставку и критерий проверки. Не выдавай малую выборку за доказательство эффекта.',
+   'Brief: assess the training pilot results. Separate metrics, observations, and unknowns; propose one next bet and a validation criterion. Do not treat a small sample as proof of impact.')
+ },{
+  observation:pair(
+   'Учебный пилот даёт события первых участников: кто начал и кто завершил заказ, где остановился. Само количество приглашённых пользователей не гарантирует, что они получили пользу.',
+   'A training pilot provides events from early participants: which started or completed checkout, and where they stopped. Invitation count alone does not show that they received value.'),
+  assumption:pair(
+   'Если часть участников не вернулась, мы ещё не знаем, был ли это разовый сценарий, ошибка, проблема ценности или неудобный момент. Проверяй конкурирующие объяснения.',
+   'If some participants do not return, we do not yet know whether it was a one-off journey, an error, a value problem, or bad timing. Test competing explanations.'),
+  check:pair(
+   'В учебном отчёте сопоставь цель пилота, измеренное поведение, риски и обратную связь. Выбери одно улучшение, договорись о проверке и не скрывай неизвестное.',
+   'In the training report, compare the pilot goal, measured behavior, risks, and feedback. Choose one improvement, define the next check, and leave unknowns visible.')
  })
 });

@@ -15,7 +15,13 @@ export const prompts={
  'engineering.review':pair('Какой diff ожидается? Какие тесты обязательны? Что не менять?','Expected diff? Required tests? What stays untouched?'),
  'quality.risk':pair('Три риска. Какая проверка нужна каждому?','Three risks. Which test covers each?'),
  'quality.reproduce':pair('Шаги → ожидалось → факт → регрессия.','Steps → expected → actual → regression.'),
- 'quality.gate':pair('Что блокирует релиз? Доказательства? План отката?','What blocks release? Evidence? Rollback?')
+ 'quality.gate':pair('Что блокирует релиз? Доказательства? План отката?','What blocks release? Evidence? Rollback?'),
+ 'production.environments':pair('Окружения, секреты и безопасный выпуск: что проверишь перед запуском?','Environments, secrets and safe deployment: what will you verify?'),
+ 'production.observability':pair('Сигнал, порог, ответственный и способ проверить инцидент.','Signal, threshold, owner and incident verification.'),
+ 'production.rollback':pair('Условие отката, шаги восстановления, проверка данных.','Rollback condition, recovery steps, data verification.'),
+ 'launch.pilot':pair('Кому откроешь пилот? Как ограничишь риск?','Who will join the pilot? How will you limit risk?'),
+ 'launch.signal':pair('Целевое действие, метрика, защитный сигнал, решение.','Target action, metric, guardrail, decision.'),
+ 'launch.retro':pair('Что подтвердилось? Что нет? Какой следующий эксперимент?','What was validated? What was not? What experiment comes next?')
 };
 export const initialProject=()=>({v:1,name:'',notes:{}});
 const clean=(x,max)=>typeof x==='string'?x.replace(/\r\n?/g,'\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').slice(0,max).trim():'';

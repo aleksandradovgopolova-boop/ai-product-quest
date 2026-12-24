@@ -7,7 +7,9 @@ const stages=Object.freeze({
  garden:pair('Исследование','Discovery'),
  design:pair('Проектирование','Design'),
  engineering:pair('Разработка','Engineering'),
- quality:pair('Проверка релиза','Release checks')
+ quality:pair('Проверка релиза','Release checks'),
+ production:pair('Эксплуатация','Production'),
+ launch:pair('Запуск','Launch')
 });
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasDraft=(p,id)=>Object.hasOwn(p.notes,id)&&typeof p.notes[id]==='string'&&!!p.notes[id].trim();

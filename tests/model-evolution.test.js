@@ -123,3 +123,20 @@ test('storage admission rejects unknown schema and malformed fields, accepts leg
  assert.equal(validateCampaignRecord({v:2,completedIds:[first.id]}),true);
  for(const invalid of [null,[],{v:4},{v:2,completedIds:'oops'},{v:2,step:'1'},{v:3},{...initial(),earned:[{missionId:first.id,xp:-1,mastered:false}]}])assert.equal(validateCampaignRecord(invalid),false);
 });
+
+test('a completed legacy 12-mission campaign opens production, preserves mastery, and earns only new credit',()=>{
+ const legacy=missions.slice(0,12);
+ let s=initial();
+ for(const m of legacy)s=finish(s,legacy);
+ s=recall(s,legacy[0].id,true,legacy);
+ s=load(save(s));
+ assert.equal(s.xp,120);
+ assert.ok(s.masteredIds.includes(legacy[0].id));
+ assert.equal(activeMission(s).id,'production.environments');
+ for(const m of missions.slice(12))s=finish(s);
+ s=load(save(s));
+ assert.equal(s.xp,180);
+ assert.equal(s.completedIds.length,18);
+ assert.equal(activeMission(s),null);
+ assert.equal(s.masteredIds.includes(legacy[0].id),true);
+});
