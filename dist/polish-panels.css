@@ -1,0 +1,215 @@
+/* Field journal / equipment console. Scoped styling only; behavior and actors
+   remain unchanged. Warm brass selection, rose action, slate/plum surfaces. */
+:root{
+ --kit-surface:#27212e;
+ --kit-lift:#352b3b;
+ --kit-recess:#1e1927;
+ --kit-accent:#efc58b;
+ --kit-quiet:#cfc1ce;
+}
+.modalback{
+ background:#100d19bd;
+ backdrop-filter:blur(5px);
+}
+.modal,.modal:not(.project-editor):not(.pilot-modal),.modal.gadget-bay:not(.project-editor):not(.pilot-modal){
+ border:0;
+ border-radius:20px;
+ color:var(--ink);
+ background:linear-gradient(148deg,#332a38 0%,var(--kit-surface) 42%,#241d2b 100%);
+ box-shadow:0 22px 80px #08060bb8,0 1px 0 #f0cc9212 inset;
+ gap:14px;
+ padding:clamp(16px,3.5vw,24px);
+ min-width:0;
+}
+.modalhead{gap:12px;align-items:center;min-width:0}
+.modalhead h2{font-size:clamp(20px,2.5vw,26px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:anywhere}
+.modalhead .iconbtn{
+ background:#1c1726a8;
+ border:0;
+ color:#e9dfe8;
+ font-size:25px;
+ line-height:1;
+ border-radius:14px;
+}
+.modalhead .iconbtn:hover:not(:disabled){background:#4b3c4b}
+.modal .secondary{border:0;background:#43364a;min-height:44px;white-space:normal}
+.modal .secondary:hover:not(:disabled){background:#534056}
+.modal .primary{white-space:normal;min-height:44px}
+.modal :is(button,a,input,textarea):focus-visible,
+.project-page :is(button,a,input,textarea):focus-visible{
+ outline:2px solid var(--kit-accent);outline-offset:3px;
+}
+.modal :is(.secondary,.primary):disabled{opacity:.62;cursor:default}
+.modal .muted{color:var(--kit-quiet)}
+.modal [role=status]:empty:not(.wearable-response){display:none}
+
+/* Preferences: compact two-column service console on roomy screens, natural
+   document order and a single column when the viewport is narrow. */
+.modal:has(>.pref-group):not(.project-editor):not(.pilot-modal){
+ max-width:620px;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:16px;
+ align-items:start;
+}
+.modal:has(>.pref-group)>.modalhead,
+.modal:has(>.pref-group)>p,
+.modal:has(>.pref-group)>.pref-service,
+.modal:has(>.pref-group)>[data-action=reset]{grid-column:1/-1}
+.modal:has(>.pref-group)>.pref-group:nth-of-type(1){grid-column:1;grid-row:3}
+.modal:has(>.pref-group)>.pref-group:nth-of-type(2){grid-column:2;grid-row:3/5}
+.modal:has(>.pref-group)>.pref-group:nth-of-type(3){grid-column:1;grid-row:4}
+.modal:has(>.pref-group)>p{margin:0;font-size:13px;line-height:1.5}
+.modal .pref-group{
+ border:0;
+ background:#201a29a6;
+ padding:7px 10px 10px;
+ border-radius:13px;
+ gap:5px;
+}
+.pref-group legend{
+ padding:0 5px;color:var(--kit-accent);font-weight:700;
+ font-size:13px;letter-spacing:.01em;
+}
+.modal .pref-toggle,.modal .pref-language button{background:#392e41;border-radius:9px;border:0;margin:0;font-size:14px;min-height:44px}
+.modal .pref-toggle{padding:8px 9px;gap:7px}
+.modal .pref-toggle>span:first-child{min-width:0;overflow-wrap:anywhere}
+.modal .pref-language{gap:5px}
+.modal .pref-language button{padding-inline:5px;white-space:normal}
+.modal .pref-language button[aria-pressed=true]{background:#634b3e;color:#ffe6bb;box-shadow:none}
+.modal .pref-switch{background:#1c1723;padding:3px}
+.modal .pref-toggle[aria-pressed=true] .pref-switch{background:#634b3e}
+.modal .pref-state{font-size:12px}
+.modal .pref-service{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:3px}
+.modal .pref-service .secondary{background:#382d40;font-size:13px}
+.modal>[data-action=pilotOpen],.modal>[data-action=resetAsk]{margin:0;min-width:0;background:transparent;text-align:center;box-shadow:none;font-size:13px}
+.modal>[data-action=resetAsk]{color:#e6a9ae}
+.modal>[data-action=resetAsk]:hover:not(:disabled){background:#542f3c}
+
+/* Three physical devices: the props take center stage instead of three giant
+   text-heavy website rows. Every device retains its existing actionable CTA. */
+.modal.gadget-bay:not(.project-editor):not(.pilot-modal){max-width:630px}
+.modal.gadget-bay:has(>.gadget-slot):not(.project-editor):not(.pilot-modal){
+ max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;
+}
+.gadget-bay:has(>.gadget-slot)>.modalhead{grid-column:1/-1}
+.gadget-bay .gadget-slot{
+ min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;
+ background:linear-gradient(170deg,#392e3a,#2d2535 68%);
+ padding:12px;border-radius:15px;
+}
+.gadget-slot .gadget-showcase{
+ flex:none;min-height:114px;background:radial-gradient(ellipse at center,#b68a4a2f,transparent 70%);border-radius:12px;
+}
+.gadget-slot .gadget-showcase .gadget-art{width:clamp(96px,12vw,128px);height:clamp(96px,12vw,128px)}
+.gadget-bay .gadget-copy{gap:7px;display:flex;flex:1;flex-direction:column;align-items:stretch}
+.gadget-bay .gadget-copy h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;color:#f9e9d6}
+.gadget-bay .gadget-copy p{font-size:14px;line-height:1.42}
+.gadget-bay .gadget-copy .gadget-use{margin-top:auto;background:#634a43;color:#ffebc9;min-width:0}
+.gadget-bay .gadget-copy .gadget-use:hover:not(:disabled){background:#7c5849}
+.gadget-bay .gadget-copy .gadget-use:disabled{background:#211a2b;color:#c4b3c1;opacity:.9}
+.gadget-bay .wearable-hero{
+ border:0;background:radial-gradient(ellipse at 7% 50%,#9b714026,transparent 75%);
+ border-radius:13px;padding:4px 8px 4px 0;
+}
+.gadget-bay .wearable-hero .gadget-art{width:104px;height:104px}
+.gadget-bay .wearable-hero p{font-size:15px;color:#eee3dc;min-width:0}
+.gadget-bay .wearable-choices{gap:6px}
+.gadget-bay .wearable-choices .gadget-use{
+ margin:0;border:0;background:#3b3043;min-width:0;overflow-wrap:anywhere;
+}
+.gadget-bay .wearable-choices .gadget-use[aria-pressed=true]{
+ color:#ffeac6;background:#705342;box-shadow:inset 0 -3px #dfb97a;
+}
+.gadget-bay .wearable-response{
+ padding:16px;border-radius:12px;background:#1e1927;
+ box-shadow:inset 3px 0 #d1a77192;
+ color:#f5ece5;font-size:15px;
+}
+.gadget-bay .wearable-response b{color:var(--kit-accent)}
+.gadget-bay .wearable-artifacts{max-height:min(210px,33dvh);padding:2px;scrollbar-width:thin;scrollbar-color:#74594b transparent}
+.gadget-bay .wearable-artifacts>div{background:#211b2b;border-radius:10px;padding:8px 10px;min-width:0}
+.gadget-bay .wearable-artifacts>div>span{min-width:0;overflow-wrap:anywhere}
+.gadget-bay .wearable-artifacts>div>button{flex:none;margin:0}
+.gadget-bay>[data-action=gearTab][data-value=overview]{
+ align-self:flex-start;background:transparent;color:var(--kit-accent);padding:4px 8px;margin-top:0;font-weight:600;
+}
+
+/* The project is a tangible field journal. Clear hierarchy, a usable name
+   field, compact page-like artifact cards and draft status. */
+.project-page{
+ max-width:1080px;gap:18px;
+}
+.project-page .topline{align-items:center;margin-bottom:0}
+.project-page .topline h1{font-size:clamp(25px,3vw,36px)}
+.project-page .project-count{
+ background:#604b392e;color:var(--kit-accent);padding:8px 12px;border-radius:9px;
+ font-size:13px;font-variant-numeric:tabular-nums;
+}
+.project-page .project-head{
+ padding:clamp(16px,2.5vw,24px);gap:12px;border:0;border-radius:16px;
+ background:linear-gradient(125deg,#3c303e,var(--kit-surface) 65%);
+}
+.project-page .project-name-row input,.project-editor textarea{
+ background:var(--kit-recess);border:0;color:var(--ink);box-shadow:inset 0 1px 3px #0b08144d;
+}
+.project-page .project-name-row input::placeholder,.project-editor textarea::placeholder{color:#b5a0b7}
+.project-page .project-name-row input{min-width:140px;padding:12px 14px}
+.project-page .project-head .chapterbar{height:7px;width:100%;background:#191522;border-radius:8px}
+.project-page .project-head .chapterbar i{background:linear-gradient(90deg,#d39c62,#f0ca87);border-radius:8px}
+.project-page .project-head .muted{font-size:13px;line-height:1.45}
+.project-page .project-group h2{font-size:16px;color:var(--kit-accent);font-weight:700;margin-bottom:10px}
+.project-page .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.project-page .project-item{
+ padding:14px;grid-template-columns:36px minmax(0,1fr);gap:10px;
+ align-items:start;background:#302739;border:0;border-radius:13px;
+}
+.project-page .project-item-icon{width:36px;height:36px;background:#4d3d367a;color:#f2cd93;border-radius:10px}
+.project-page .project-item:has(.project-item-state.saved) .project-item-icon{background:#344d45;color:#b8e3cb}
+.project-page .project-item-content h3{color:#f7eee7;font-size:16px;line-height:1.3;margin:4px 0 6px}
+.project-page .project-item-content p{color:#d2c4d2;font-size:14px;line-height:1.45;min-height:42px}
+.project-page .project-item-state{color:#cfc0ce;font-size:12px}
+.project-page .project-item-state.saved{color:#b8e3cb}
+.project-page .project-item>button{grid-column:2;justify-self:start;margin:0;min-height:44px}
+.project-page .project-item>button.secondary{background:#3d3446}
+.project-page .empty{padding:25px 22px;text-align:left}
+.project-page .empty h2{font-size:21px;line-height:1.2;color:#f3dfca}
+.project-page .empty p{max-width:560px}
+.project-editor{max-width:640px}
+.project-editor .project-prompt{padding:13px 14px;background:#3a3041;box-shadow:inset 3px 0 #e3aeca88;font-size:15px}
+.project-editor .remix-editor-title{min-width:0;gap:12px}
+.project-editor .remix-editor-title .gadget-art{width:60px;height:60px}
+.project-editor textarea{font-size:16px;line-height:1.55;min-height:145px;padding:14px}
+.project-editor .project-actions{gap:6px;justify-content:flex-start}
+.project-editor .project-actions .primary{margin:0}
+.project-editor [data-action=projectDeleteAsk]{color:#dda5ac}
+.project-editor .project-delete{border:0;background:#392932}
+.project-editor .plan-game{border:0;background:#201b2a}
+.project-editor .plan-options{gap:7px}
+
+@media(max-width:620px){
+ .modal:has(>.pref-group):not(.project-editor):not(.pilot-modal){grid-template-columns:minmax(0,1fr);gap:12px}
+ .modal:has(>.pref-group)>.pref-group:nth-of-type(n){grid-column:1;grid-row:auto}
+ .modal:has(>.pref-group)>[data-action=pilotOpen],
+ .modal:has(>.pref-group)>[data-action=resetAsk]{grid-column:1}
+ .modal.gadget-bay:has(>.gadget-slot):not(.project-editor):not(.pilot-modal){display:flex;flex-direction:column;gap:9px}
+ .gadget-bay .gadget-slot{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px;padding:10px;align-items:center}
+ .gadget-slot .gadget-showcase{min-height:82px}
+ .gadget-slot .gadget-showcase .gadget-art{width:82px;height:82px}
+ .gadget-bay .gadget-copy h3{font-size:17px}
+ .gadget-bay .gadget-copy p{font-size:13px}
+ .gadget-bay .gadget-copy .gadget-use{font-size:13px;min-height:44px;margin-top:0;padding-inline:6px}
+ .gadget-bay .wearable-hero .gadget-art{width:76px;height:76px}
+ .gadget-bay .wearable-hero p,.gadget-bay .wearable-response{font-size:14px}
+ .gadget-bay .wearable-response{padding:12px}
+ .project-page .project-list{grid-template-columns:minmax(0,1fr)}
+ .project-page .project-count{font-size:12px;padding:6px 9px}
+ .project-page .project-item{padding:12px}
+ .project-page .project-item-content p{min-height:0}
+ .project-editor .remix-editor-title .gadget-art{width:48px;height:48px}
+}
+@media(max-height:650px){
+ .modal,.modal:not(.project-editor):not(.pilot-modal){gap:11px}
+ .gadget-slot .gadget-showcase{min-height:86px}
+ .gadget-slot .gadget-showcase .gadget-art{width:94px;height:94px}
+}

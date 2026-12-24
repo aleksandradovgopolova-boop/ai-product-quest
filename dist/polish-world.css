@@ -1,0 +1,65 @@
+/* Game-wide art direction: tactile matte surfaces; amber navigation, pink
+   meaningful action, mint progress. Geometry stays in scene-mode.css. */
+:root{--ui-amber:#f3c986;--ui-mint:#b3dcca;--ui-rose:#efadd3;--ui-night:#181420;--ui-matte:#2b2334;--ui-muted:#c4b6c5}
+/* Full-bleed world remains the actual interactive map, not decorated tiles. */
+.world-objective{isolation:isolate}
+.world-objective::before{content:"";position:absolute;inset:-22px -34px -24px -26px;z-index:-1;background:radial-gradient(ellipse at 30% 28%,#1b1425b8 0%,#1b142570 38%,transparent 74%);pointer-events:none}
+.world-objective h1{color:#fcf0e2;text-shadow:0 2px 9px #160f22}
+.world-objective .chapter{color:#ead4b9}
+.world-progress{display:inline-grid;grid-template-columns:repeat(12,1fr);gap:2px;flex:0 0 76px;height:5px}
+.world-progress i{border-radius:2px;background:#f4e4d150}
+.world-progress i.lit{background:var(--ui-amber)}
+.game-hud .xp,.game-hud .hud-gear{background:#201726db;box-shadow:0 3px 15px #100c164f}
+.worldgrid .node-icon{width:43px;height:43px;background:#302738;color:#f6eadb;box-shadow:0 3px 0 #160f1e9c,0 6px 14px #130e1959}
+.worldgrid .node.done .node-icon{background:#c0ddcd;color:#354c43;box-shadow:0 3px 0 #253e3980,0 3px 10px #14101b44}
+.worldgrid .node.open .node-icon{background:var(--ui-amber);color:#372939;box-shadow:0 0 0 5px #f2c98633,0 5px 0 #7c533b}
+.worldgrid .node.locked .node-icon{background:#27202de8;color:#c5b5c4;opacity:.9;box-shadow:0 3px 8px #100b16aa}
+.worldgrid .node-label{background:#211a29e8;color:#f2e3d5;box-shadow:0 3px 9px #160f1c55;font-weight:670;white-space:normal;line-height:1.2;}
+.worldgrid .node.locked .node-label{background:#2b2334dd;color:#e3d5df}
+.worldgrid .node.open .node-label{background:var(--ui-amber);color:#3a292a}
+.worldgrid .node.selected .node-icon{outline:2px solid #f6dfb3;outline-offset:3px}
+.worldgrid .node.selected:not(.open) .node-label{color:#ffe2af;background:#382c3b}
+.worldgrid .node:hover .node-icon{transform:translateY(-2px);filter:brightness(1.12)}
+.worldgrid .node-icon{transition:transform .18s ease,filter .18s ease}
+.world-ribbon{background:linear-gradient(180deg,#181420,#1b1623)}
+.world-ribbon .missioncard .missionmeta{font-size:12px;letter-spacing:.01em}
+.world-ribbon .quest-status{font-size:12px;color:var(--ui-muted)}
+.world-ribbon .missioncard[data-quest-state=open] .quest-status{color:var(--ui-amber)}
+.world-ribbon .missioncard[data-quest-state=done] .quest-status{color:var(--ui-mint)}
+.world-ribbon .missioncard h2{color:#f9eee4;letter-spacing:-.025em}
+.world-ribbon .quest-route summary{display:flex;gap:7px;align-items:center;color:#eac89b}
+.route-segments{display:inline-flex;gap:3px}
+.route-segments i{width:11px;height:5px;border-radius:2px;background:#655465}
+.route-segments i.lit{background:var(--ui-mint)}
+.world-ribbon .world-actions>.primary{background:var(--ui-rose);color:#312033;box-shadow:0 3px 0 #975d83}
+.world-ribbon .world-actions>.secondary{background:#3a2f43;color:#f5e7e9;box-shadow:0 3px 0 #201728;white-space:normal;padding:10px 16px}
+.world-ribbon .world-actions>.secondary:hover{background:#49394d}
+.world-dialogue{background:linear-gradient(90deg,#31263a75,transparent 96%);border-radius:12px}
+.world-ribbon .companion{grid-template-columns:104px minmax(0,1fr);gap:7px 14px}
+.world-ribbon .portrait{width:104px;min-height:92px;overflow:visible}
+.world-ribbon .portrait img[data-portrait]{height:100px;width:98%}
+.world-ribbon .portrait .zero-pet{width:54%;max-width:61px;min-width:44px;right:-3%;bottom:1px}
+.world-ribbon .portrait .zero-pet:hover{transform:rotate(-5deg) translateY(-2px)}
+.world-ribbon .speaker-tag{color:var(--ui-rose)}
+.world-ribbon .bubble,.world-ribbon .zero-aside{font-size:14px;line-height:1.4}
+.world-ribbon .zero-aside{color:#e5cfb1}
+/* Inventory reads as a physical tool belt. Only the current page glows. */
+.game-dock.inventory-dock{background:linear-gradient(180deg,#302737ef,#1f1927f8);box-shadow:0 7px 22px #100b17b0}
+.game-dock.inventory-dock .dock-item .dock-label,.game-dock.inventory-dock .dock-gear .dock-label{color:#cfbfce}
+.game-dock.inventory-dock .dock-item.active .dock-label{color:#ffdda0}
+.game-dock.inventory-dock .dock-gear .dock-object{filter:drop-shadow(0 3px 4px #0f0b13bb)}
+.game-dock.inventory-dock .dock-item.active .dock-object{filter:drop-shadow(0 4px 8px #e4b16c83)}
+@media(max-width:720px){
+ .world-objective::before{inset:-12px -14px -10px -12px}
+ .world-progress{flex-basis:54px;gap:1px}
+ .worldgrid .node-icon{width:36px;height:36px}
+ .worldgrid .node-label{font-size:11px;max-width:88px}
+ .world-ribbon .companion{grid-template-columns:85px minmax(0,1fr);gap:6px 10px}
+ .world-ribbon .portrait{width:85px;min-height:82px}
+ .world-ribbon .portrait img[data-portrait]{height:84px}
+ .world-ribbon .portrait .zero-pet{width:54%;right:-5%;min-width:44px}
+ .world-ribbon .bubble,.world-ribbon .zero-aside{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.worldgrid .node-icon{transition:none}.worldgrid .node:hover .node-icon,.world-ribbon .portrait .zero-pet:hover{transform:none}}
+.nomotion .worldgrid .node-icon{transition:none}
+.nomotion .worldgrid .node:hover .node-icon,.nomotion .world-ribbon .portrait .zero-pet:hover{transform:none}

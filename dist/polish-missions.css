@@ -1,0 +1,196 @@
+/* Mission presentation: cinematic companion, readable playable surface, earned
+   payoff. Scoped to quest/recall/receipt/base; no new mechanics or assets. */
+body[data-view=mission] #app,
+body[data-view=receipt] #app,
+body[data-view=practice] #app{
+  background:
+    linear-gradient(90deg,#18131f44 0%,#1b1525b0 34%,#1b1525f5 83%),
+    linear-gradient(0deg,#181420 0%,transparent 32%),
+    url("assets/duet-stage.webp") center/cover fixed no-repeat;
+}
+body[data-view=mission] .layout,body[data-view=receipt] .layout{
+  max-width:1160px;
+  padding-inline:clamp(16px,3.5vw,42px);
+}
+.missionwrap{max-width:1160px}
+.missionhead{margin-bottom:18px;gap:12px}
+.missionhead .progress{height:7px;background:#f4d3c921}
+.missionhead .progress>i{background:linear-gradient(90deg,#eab490,#f7d4a1)}
+.missionhead>.muted{color:#f4d4aa;font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;white-space:nowrap}
+.missionhead .iconbtn{background:#2e2330;color:#e7d6de;border-radius:12px}
+.missioncolumns,.successgrid{
+  grid-template-columns:minmax(230px,.78fr) minmax(0,1.72fr);
+  max-width:1160px;gap:clamp(20px,3.5vw,42px);align-items:center
+}
+.missioncolumns .exercise,.successgrid .receipt{
+  min-height:0;gap:16px;
+  background:linear-gradient(150deg,#302537fa,#231b2bf9 72%);
+  padding:clamp(20px,2.6vw,32px);border-radius:22px;
+  box-shadow:0 16px 56px #110b1790;
+}
+.missioncolumns .eyebrow{font-size:12px;color:#f2c78f;letter-spacing:.005em;font-weight:700}
+.missioncolumns .exercise .scenario{
+  border:0;background:#1a14223d;padding:12px 14px;border-radius:12px;
+  font-size:14px;line-height:1.5;color:#e4d5e0
+}
+.missioncolumns .exercise .question{font-size:clamp(22px,2.4vw,30px);font-weight:750;line-height:1.23;letter-spacing:-.025em}
+.missioncolumns .options{margin:0;gap:8px}
+.missioncolumns .option{
+  border:0;background:#3c3044;border-radius:12px;
+  min-height:54px;gap:12px;padding:11px 14px;color:#f8eef3;
+  font-size:15px;font-weight:600;line-height:1.45;
+}
+.missioncolumns .option .key{width:28px;height:28px;border-radius:7px;background:#282132;color:#d5bdca}
+.missioncolumns .option:hover:not(:disabled){background:#48394d}
+.missioncolumns .option.selected{background:#59425a;box-shadow:inset 3px 0 #f0bad7}
+.missioncolumns .option.selected .key{background:#f0b9d5;color:#34243a}
+.missioncolumns .option.correct{background:#2b5148;box-shadow:inset 3px 0 #b9dbc8;color:#e5f9ef}
+.missioncolumns .option.correct .key{background:#b9dbc8;color:#274238}
+.missioncolumns .option.incorrect{background:#573841;box-shadow:inset 3px 0 #f5b3b6;color:#ffe1e3}
+.missioncolumns .option.incorrect .key{background:#f5b3b6;color:#4e232c}
+.missioncolumns .option:disabled:not(.selected){background:#312837;color:#c8bbc8}
+.missioncolumns .feedback{border:0;border-radius:12px;padding:12px 14px;line-height:1.55}
+.missioncolumns .feedback.good{background:#25463d;color:#dcf5e7}
+.missioncolumns .feedback.bad{background:#49313b;color:#fce2e5}
+.missioncolumns .feedback b{font-size:15px}
+.missioncolumns .pulse-clue{background:#433546;color:#f3e8ef}
+.missioncolumns .exercisefooter{padding-top:3px;gap:8px}
+.missioncolumns .exercisefooter>.primary{min-height:46px;padding-inline:21px}
+.missioncolumns .wearable-actions{gap:6px}
+.missioncolumns .wearable-actions .gadget-trigger{background:#2b2233;border-radius:10px;padding:3px 10px 3px 4px}
+.missioncolumns .wearable-actions .gadget-trigger:enabled:hover{background:#49394b}
+.missioncolumns .wearable-actions .gadget-trigger[aria-pressed=true]{background:#624c38}
+.missioncolumns .wearable-actions .gadget-art{width:36px;height:36px}
+
+/* Practical labs are workbenches, with the evidence visually distinct from answers. */
+.missioncolumns .exercise:has(.lab-panel),.missioncolumns .exercise:has(.prototype){gap:12px}
+.missioncolumns .lab-panel,.missioncolumns .prototype{border:0;box-shadow:none;background:#20192a;border-radius:14px;padding:12px;gap:10px}
+.missioncolumns .lab-heading,.missioncolumns .prototype-head{color:#f1ce9d}
+.missioncolumns .lab-panel pre{background:#342b40;border-radius:9px;padding:12px;color:#e3e9e4}
+.missioncolumns .check-list .check-row{background:#30263a}
+.missioncolumns .check-list .check-row.pass{background:#293f37}
+.missioncolumns .check-list .check-row.fail{background:#432b36}
+.missioncolumns .lab-note{color:#d7c8d6}
+.missioncolumns .cart-preview{background:#f3eade;color:#36283a}
+
+/* The characters are participants, not another boxed dashboard widget. */
+.missioncolumns .companion,.successgrid .companion{
+  gap:10px;align-self:start;min-height:0;padding:0;
+}
+.missioncolumns .portrait,.successgrid .portrait{min-height:0;position:relative;isolation:isolate}
+.missioncolumns .portrait::before,.successgrid .portrait::before{
+  content:"";position:absolute;inset:8% -3% 2%;border-radius:50%;
+  background:radial-gradient(ellipse,#d5a57523 0%,#d88bab0d 45%,transparent 71%);
+  z-index:-1;pointer-events:none
+}
+.missioncolumns .portrait img[data-portrait],.successgrid .portrait img[data-portrait]{
+  height:clamp(245px,38vh,360px);filter:drop-shadow(0 10px 22px #110b1990);
+}
+.missioncolumns .portrait .zero-pet,.successgrid .portrait .zero-pet{width:46%;right:0}
+.missioncolumns .bubble,.successgrid .bubble{
+  border:0;background:#2b2132e8;border-radius:14px;min-height:0;
+  padding:13px 15px;color:#f3e5eb;font-size:14px;line-height:1.5
+}
+.missioncolumns .bubble .speaker-tag,.successgrid .bubble .speaker-tag{
+  font-size:12px;letter-spacing:.015em;color:#f2b3d3;margin-bottom:3px
+}
+.missioncolumns .zero-aside,.successgrid .zero-aside{
+  background:#2b2132e8;border-radius:14px;
+  padding:11px 15px;line-height:1.5;font-size:13px;color:#e2d2dc
+}
+.missioncolumns .zero-aside[hidden],.successgrid .zero-aside[hidden]{display:none}
+
+/* Receipt: a warm outcome and useful acquisition, rather than another task form. */
+.successgrid .receipt{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;
+  background:radial-gradient(ellipse at 10% 0,#66483d82,transparent 47%),#2b2030;
+}
+.successgrid .receipt > div,.successgrid .receipt > .moment-card,.successgrid .receipt > .primary{grid-column:1/-1}
+.successgrid .receipt>div:first-child h1{
+  font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.035em;color:#f7d39e
+}
+.successgrid .receipt>div:first-child .sub{margin-top:5px;color:#e9d6e1}
+.successgrid .receipt>.rewardrow{grid-row:2;gap:8px;opacity:1}
+.successgrid .receipt>.rewardrow .reward{border:0;background:#43333c;border-radius:12px;padding:12px 14px;min-width:0}
+.successgrid .receipt .reward small{color:#dcc5cb;font-size:12px;font-weight:600}
+.successgrid .receipt .reward b{font-size:27px;color:#f5d19a}
+.successgrid .receipt .knowledge{
+  background:#382d40;border-radius:14px;border:0;padding:16px;min-width:0
+}
+.successgrid .receipt .knowledge>b{font-size:17px;color:#f6e8ee}
+.successgrid .receipt .knowledge p{color:#e0d3df;line-height:1.5}
+.successgrid .receipt .knowledge .artifact{
+  border:0;background:#261e2e;border-radius:10px;padding:11px;margin-top:9px;
+  color:#eadbbf
+}
+.successgrid .receipt .artifact-actions{align-items:center;gap:9px}
+.successgrid .receipt .artifact-actions .gadget-trigger{
+  background:#493744;border-radius:10px;min-height:46px
+}
+.successgrid .receipt>.primary{min-height:48px}
+.successgrid .receipt>.secondary,.successgrid .receipt>.textbtn{
+  min-height:44px;font-size:14px
+}
+.successgrid .receipt>.secondary:last-child{grid-column:1/-1}
+.successgrid .receipt .moment-card{border-radius:14px;background:#392c3d;border:0}
+.successgrid .receipt .moment-card img{max-height:220px;object-fit:contain;object-position:center;background:#241b2a}
+.successgrid .receipt .moment-copy{padding:13px}
+.successgrid .receipt[data-enter=true]>.rewardrow>.reward{
+ animation:payoff-in .32s cubic-bezier(.2,.75,.2,1) both;
+}
+.successgrid .receipt[data-enter=true]>.rewardrow>.reward:nth-child(2){animation-delay:.08s}
+@keyframes payoff-in{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Base shares its scene with a compact conversation and distinct interaction
+   controls. Pose sizes, room positions, and rig motion remain untouched. */
+body[data-view=duet] .layout{max-width:1120px}
+.duet-scene{gap:12px;margin-inline:auto}
+.duet-heading{align-items:center}
+.duet-heading h1{color:#f5d2a2}
+.duet-heading .secondary{border:0;border-radius:10px;padding:10px 14px;min-height:44px}
+.duet-visuals{border-radius:20px;overflow:hidden}
+.duet-stage,.duet-interlude{border:0;border-radius:0;box-shadow:none}
+.duet-dialogue{border:0;background:#2e2335ed;border-radius:14px;padding:14px 18px;gap:5px}
+.duet-dialogue h2{font-size:18px;color:#f4d6aa;letter-spacing:-.025em}
+.duet-dialogue .duet-line{font-size:14px;line-height:1.55}
+.duet-dialogue .duet-line b{display:inline-block;margin-right:5px}
+.duet-actions.duet-controls{gap:7px}
+.duet-actions .duet-action{
+  border:0;border-radius:10px;padding:9px 14px;min-height:44px;background:#392f41;color:#e9dce6
+}
+.duet-actions .duet-action.active{background:#e5c28a;color:#332536;font-weight:700}
+.duet-actions.duet-controls>.primary{margin-left:auto;min-height:44px}
+@media(max-width:1000px){
+ .missioncolumns,.successgrid{grid-template-columns:minmax(180px,.75fr) minmax(0,1.75fr);gap:16px}
+ .missioncolumns .portrait img[data-portrait],.successgrid .portrait img[data-portrait]{height:clamp(190px,30vh,290px)}
+}
+@media(max-width:720px){
+ .missioncolumns,.successgrid{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ .missioncolumns .companion,.successgrid .companion{align-self:stretch;grid-template-columns:84px minmax(0,1fr);gap:6px 10px}
+ .missioncolumns .portrait,.successgrid .portrait{grid-row:1/3}
+ .missioncolumns .portrait img[data-portrait],.successgrid .portrait img[data-portrait]{height:100px;width:100%}
+ .missioncolumns .portrait .zero-pet,.successgrid .portrait .zero-pet{width:50%;right:-7%}
+ .missioncolumns .bubble,.successgrid .bubble,.missioncolumns .zero-aside,.successgrid .zero-aside{padding:8px 10px;font-size:13px;line-height:1.45}
+ .missioncolumns .exercise,.successgrid .receipt{padding:16px;gap:13px;border-radius:16px}
+ .missioncolumns .exercise .scenario{font-size:13px;padding:10px 12px}
+ .missioncolumns .exercise .question{font-size:23px}
+ .missioncolumns .option{font-size:14px;min-height:50px;padding:10px 12px;gap:9px}
+ .missioncolumns .options{gap:7px}
+ .missioncolumns .exercisefooter .primary{flex:1 1 140px;min-width:0;padding-inline:12px}
+ .missioncolumns .wearable-actions .gadget-trigger{padding:3px 7px 3px 3px}
+ .missioncolumns .wearable-actions .gadget-art{width:30px;height:30px}
+ .successgrid .receipt .knowledge{padding:12px}
+ .successgrid .receipt .reward b{font-size:24px}
+ .duet-dialogue{padding:12px 14px}
+ .duet-actions.duet-controls>.primary{margin-left:0;grid-column:1/-1}
+}
+@media(max-width:420px){
+ .missioncolumns .exercisefooter>.primary{flex:1 1 100%}
+ .missioncolumns .wearable-actions{width:100%}
+ .missioncolumns .wearable-actions .gadget-trigger{flex:1 1 0;justify-content:center}
+}
+.nomotion .successgrid .receipt[data-enter=true]>.rewardrow>.reward{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .successgrid .receipt[data-enter=true]>.rewardrow>.reward{animation:none}
+ .missionhead .progress>i{transition:none}
+}

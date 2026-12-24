@@ -110,3 +110,6 @@ Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a nor
 
 ### v0.14.0 full-bleed world
 61 Node tests pass; 852 browser checks passed at 360×800, 390×844, 768×1024, 1280×720, 1440×810, 1920×1080 in RU/EN. Test legacy mapList saves, full desktop width, 3:2 art proportions, markers inside stage with no overlap with objective/ribbon/dock, selection and single contextual action. Visually reviewed desktop map, triggered Zero's optional response, and confirmed the compact quest HUD.
+
+### v0.15.0 integrated design pass
+61 Node checks and 1104 browser checks passed, six viewports 360×800, 390×844, 768×1024, 1280×720, 1440×810, 1920×1080 × RU/EN. New assertions cover modal bounds/overflow, action hierarchy, accessible progress and Zero response. Manually inspected desktop full-bleed map, equipment inventory, practical mission with both race variants, and receipt with earned XP/artefact. Real user playtest and motion/illustration production are not yet performed.
