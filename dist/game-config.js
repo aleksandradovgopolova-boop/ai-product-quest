@@ -3,6 +3,6 @@
 export const game=Object.freeze({
  id:'product-engineering',
  workingTitle:'Buildworld',
- version:'0.13.1',
+ version:'0.14.0',
  progressKey:'buildworld.first-playable.v1',
 });

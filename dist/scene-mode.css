@@ -184,51 +184,70 @@ body[data-view=world] #app::before{inset:-10px;background:linear-gradient(#18142
  .worldgrid .map .art{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%)}
 }
 
-/* Location list is a dedicated, in-flow panel, not a full-map overlay.
-   Its scroll area is constrained by the free stage above the mission ribbon. */
-.world-scene.list-mode .world-stage{
- display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
- padding:84px 20px 18px;position:relative;inset:auto;isolation:isolate;
+
+/* Full-bleed world: the 3:2 artwork and its coordinate plane always match.
+   Desktop crops the plane vertically, never stretches it or moves its nodes. */
+.world-ribbon{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:center;padding:12px clamp(16px,3vw,52px) 12px;background:linear-gradient(180deg,#181420e8,#181420);margin:0}
+.world-ribbon .missioncard{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);align-items:center;gap:16px;position:relative;grid-column:1;grid-row:1;order:0}
+.quest-copy{min-width:0;display:grid;gap:5px}
+.world-ribbon .missionmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:#eac38c}
+.quest-status{color:#c9bbc8;font-weight:500}
+.quest-status::before{content:"· ";color:#eac38c}
+.world-ribbon .missioncard h2{font-size:clamp(20px,1.65vw,28px);line-height:1.15}
+.world-ribbon .missioncard .sub{font-size:14px;line-height:1.4}
+.world-ribbon .world-actions{align-self:center;justify-content:center;min-width:0}
+.world-ribbon .world-actions>.primary{padding:10px 19px;min-height:48px;font-size:14px;white-space:normal}
+.world-dialogue{grid-column:2;grid-row:1;min-width:0;padding-left:22px;background:linear-gradient(90deg,#2e2435b5,transparent);border-radius:14px}
+.world-ribbon .companion{grid-template-columns:100px minmax(0,1fr);grid-template-rows:auto;gap:5px 14px;max-width:none;min-height:100px;padding:6px 12px 6px 0}
+.world-ribbon .portrait{grid-row:1/3;min-height:100px;width:100px}
+.world-ribbon .portrait img[data-portrait]{height:110px}
+.world-ribbon .bubble{font-size:14px;line-height:1.4}
+.world-ribbon .zero-aside[hidden]{display:none}
+.world-ribbon .quest-route summary{min-height:28px;width:max-content;max-width:100%}
+.world-ribbon .quest-route .route-list{position:absolute;bottom:100%;left:0;width:min(360px,100%);padding:12px;background:#221b2bf5;border-radius:12px;box-shadow:0 4px 20px #110b17a0;z-index:4}
+@media(min-width:1001px){
+ body[data-view=world] #app{overflow-x:clip;overflow-y:visible}
+ .world-scene{height:auto;min-height:calc(100dvh - 80px);padding:0}
+ .worldgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(calc(37.34vw + 108px),1fr) auto;min-height:calc(100dvh - 80px);gap:0;position:relative}
+ .world-stage{position:relative;inset:auto;display:block;container-type:size;overflow:hidden;min-width:0;min-height:0}
+ .worldgrid .map{position:absolute;left:0;top:calc(50cqh - 29.3333cqw);width:100%;height:auto;aspect-ratio:3/2;min-height:0;max-height:none;max-width:none;margin:0;overflow:visible}
+ .worldgrid .map .art{mask-image:none;object-fit:fill}
+ .worldgrid .map::after{background:linear-gradient(180deg,#18142055,transparent 16%,transparent 80%,#18142077 100%)}
+ .world-ribbon{grid-row:2;min-height:0}
 }
-.world-scene.list-mode .world-stage::before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,#18142080,transparent 35%,#181420 100%),url("assets/world.webp") center center/contain no-repeat;
- opacity:.62;
+@media(min-width:721px) and (max-width:1000px){
+ .world-ribbon{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 20px 12px}
+ .world-dialogue{grid-column:1;grid-row:2;padding-left:12px}
+ .world-ribbon .companion{grid-template-columns:80px minmax(0,1fr);min-height:78px}
+ .world-ribbon .portrait{width:80px;min-height:78px}
+ .world-ribbon .portrait img[data-portrait]{height:78px}
 }
-.world-scene.list-mode .worldgrid .map{
- display:flex;flex-direction:column;width:min(100%,560px);height:auto;
- max-height:100%;min-height:0;aspect-ratio:auto;overflow:hidden;
- align-self:center;margin:0;background:#231b2bf2;border-radius:16px;
- box-shadow:0 14px 40px #100c1866;
+@media(max-width:720px){
+ .world-ribbon{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:8px 12px 12px}
+ .world-ribbon .missioncard{grid-template-columns:minmax(0,1fr);gap:8px}
+ .world-ribbon .missionmeta{font-size:12px}
+ .world-ribbon .missioncard h2{font-size:21px}
+ .world-ribbon .missioncard .sub{font-size:13px}
+ .world-ribbon .world-actions>.primary{min-height:44px;width:100%}
+ .world-dialogue{grid-column:1;grid-row:2;padding-left:10px}
+ .world-ribbon .companion{grid-template-columns:70px minmax(0,1fr);min-height:78px;gap:5px 10px}
+ .world-ribbon .portrait{width:70px;min-height:78px}
+ .world-ribbon .portrait img[data-portrait]{height:78px}
+ .world-ribbon .bubble{font-size:13px}
 }
-.world-scene.list-mode .map>.art,.world-scene.list-mode .map>.gardenlight,.world-scene.list-mode .map::after{display:none}
-.world-scene.list-mode .listmap{
- position:relative;inset:auto;width:100%;height:auto;min-height:0;flex:1;
- display:flex;flex-direction:column;gap:5px;padding:12px;
- background:none;overflow-y:auto;overscroll-behavior:contain;
- scrollbar-width:thin;scrollbar-color:#6f5365 transparent;
+/* Keep the top-left objective outside the Studio waypoint's hit area. */
+@media(min-width:1001px){
+ .world-objective{max-width:calc(18vw - 80px)}
+ .world-objective h1{font-size:clamp(19px,1.55vw,28px)}
+ .world-objective .chapter{gap:5px}
+ .world-objective .chapterbar{width:66px}
+ body[data-view=world] #app::before{inset:0}
+ .world-stage::after{content:"";position:absolute;inset:auto 0 0;height:36px;pointer-events:none;z-index:2;background:linear-gradient(transparent,#181420)}
 }
-.world-scene.list-mode .listmap button{
- flex:none;min-width:0;min-height:44px;padding:9px 12px;margin:0;
- border:0;border-radius:8px;background:#392f44;
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);align-items:center;gap:10px;
- text-align:left;
-}
-.world-scene.list-mode .listmap button.current{background:#5b493c;color:#ffdfa9;box-shadow:inset 3px 0 #f0ca87}
-.world-scene.list-mode .listmap button:hover{background:#4c3d51}
-.world-scene.list-mode .listmap button.current:hover{background:#675344}
-.world-scene.list-mode .listmap b{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
-.world-scene.list-mode .listmap small{font-size:12px;text-align:right;line-height:1.25;color:#d8cbd6;overflow-wrap:anywhere}
-.world-scene.list-mode .listmap button.current small{color:#f4dcb4}
-@media(min-width:1001px) and (min-height:740px){
- .world-scene.list-mode .world-stage{grid-template-rows:minmax(0,1fr)}
-}
-@media(max-width:1000px){
- .world-scene.list-mode .world-stage{padding:8px 16px 16px}
- .world-scene.list-mode .worldgrid .map{max-height:none}
-}
-@media(max-width:480px){
- .world-scene.list-mode .world-stage{padding-inline:12px}
- .world-scene.list-mode .listmap{padding:8px}
- .world-scene.list-mode .listmap button{padding:9px 10px}
+@media(min-width:1001px){
+ .worldgrid{grid-template-rows:minmax(calc(37.34vw + 86px),1fr) auto}
+ .world-ribbon{padding-block:8px;gap:20px}
+ .world-ribbon .companion{grid-template-columns:88px minmax(0,1fr);min-height:92px;padding:4px 12px 4px 0}
+ .world-ribbon .portrait{width:88px;min-height:90px}
+ .world-ribbon .portrait img[data-portrait]{height:94px}
 }

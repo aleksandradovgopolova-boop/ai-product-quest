@@ -49,3 +49,6 @@ Canonical visible labels: Кольцо / Ring, Очки / Glasses, Наушни�
 - Headphones: text-based Zoe/Zero debrief, actual available artifact and saved draft counts, chapter selection; open existing editor outside a live mission. Read-only in mission.
 - No currency, new persistent state, forced unlocks, or XP changes. Existing five-slot HUD, RU/EN and keyboard modal handling retained.
 - Illustrated sprite atlas six states, WebP. No external brands. No voice recording or live audio dialogue added in this iteration.
+
+## v0.14.0 — Full-bleed interactive world
+The world map is the only map navigation mode. Legacy mapList is ignored on load. On desktop the actual 3:2 map artwork and its marker plane share full viewport width; the free stage vertically crops the plane while maintaining marker alignment. Small laptop/ultrawide constraints may require page scrolling rather than clipping targets. The bottom quest HUD contains one context-dependent action colocated with mission information, plus one companion dialogue. Zero's optional response appears on tap. The Base remains a map location; replaying the prologue is in Settings.

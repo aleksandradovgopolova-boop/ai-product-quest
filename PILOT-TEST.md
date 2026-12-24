@@ -107,3 +107,6 @@ Technical QA: 54/54 Node tests and 312/312 browser assertions across 360, 390, 7
 
 ### v0.13.1 location-list layout regression
 Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a normal-flow list with inherited 100% height. A dedicated list-mode layout limits the panel to 560px, respects the HUD/objective and mission ribbon, and scrolls within the available stage on constrained desktop viewports. Added geometry, row sizing, selection and switch-back checks at 360×800, 390×844, 768×1024, 1280×720, 1440×900, 1920×1080 in RU and EN. 840 browser checks passed, 61 unit tests passed. Desktop visual QA of both modes completed.
+
+### v0.14.0 full-bleed world
+61 Node tests pass; 852 browser checks passed at 360×800, 390×844, 768×1024, 1280×720, 1440×810, 1920×1080 in RU/EN. Test legacy mapList saves, full desktop width, 3:2 art proportions, markers inside stage with no overlap with objective/ribbon/dock, selection and single contextual action. Visually reviewed desktop map, triggered Zero's optional response, and confirmed the compact quest HUD.

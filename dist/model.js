@@ -4,7 +4,7 @@ import {missions} from './missions.js';
 export {missions};
 export const KEY=game.progressKey;
 const views=['world','mission','receipt','codex','practice','briefing','prologue','duet','cover','project'];
-export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'cover',storySeen:false,storyStep:0,mapList:false,nomotion:false,lastCompleted:null});
+export const initial=()=>({v:2,locale:'ru',step:0,completedIds:[],masteredIds:[],xp:0,attempts:0,started:false,selected:null,feedback:null,view:'cover',storySeen:false,storyStep:0,nomotion:false,lastCompleted:null});
 export const nextIndex=s=>missions.findIndex(m=>!s.completedIds.includes(m.id));
 export const activeMission=s=>missions[nextIndex(s)]??null;
 export const finished=s=>nextIndex(s)===-1;
@@ -12,7 +12,7 @@ export const rewardTotal=ids=>missions.filter(m=>ids.includes(m.id)).reduce((n,m
 const idsFrom=x=>Array.isArray(x)?missions.filter(m=>x.includes(m.id)).map(m=>m.id):[];
 export function load(raw){
  try{const o=JSON.parse(raw);if(!o||![1,2].includes(o.v))return initial();
- let s={...initial(),locale:o.locale==='en'?'en':'ru',mapList:!!o.mapList,nomotion:!!o.nomotion,attempts:Number.isInteger(o.attempts)&&o.attempts>=0?o.attempts:0};
+ let s={...initial(),locale:o.locale==='en'?'en':'ru',nomotion:!!o.nomotion,attempts:Number.isInteger(o.attempts)&&o.attempts>=0?o.attempts:0};
  let ids=o.v===1?(o.completed?[missions[0].id]:[]):idsFrom(o.completedIds);
  // Sequential campaign: only contiguous completed prefix is valid.
  let count=missions.findIndex(m=>!ids.includes(m.id));if(count===-1)count=missions.length;
