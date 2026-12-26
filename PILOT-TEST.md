@@ -218,3 +218,9 @@ Local npm run verify passed 248/248 tests, 108 regular release files, 31 registe
 ## Candidate update — v0.30.6 (2026-12-26)
 
 Explicit account data export (persisted profile + current game's cloud save) and operator-only account deletion procedure. Added targeted transport/UI regressions: owner/game checks, missing rows, failed reads, credential field exclusion, RU/EN availability. Full verification via existing PR CI; no real OAuth, actual downloaded file, live deletion or hosted acceptance claimed. No deployment or live DB change.
+
+Independent review of #34 at exact HEAD `617b1d53b82815e4119658b2eed35eeaba522a58` (reported by coordinating reviewer): 28/28 existing account-client/UI tests and 3/3 isolated owner/session-change and foreign-second-row tests passed. Before any deletion, inventory all account-owned rows including unsupported legacy games, arrange an agreed backup of omissions or obtain explicit consent to the loss, and verify that a separate control account remains untouched. Export covers only the selected game; see operator gate in ARCHITECTURE.md. No private-site, real OAuth or actual deletion validation.
+
+## Candidate update — v0.30.7 (2026-12-26)
+
+The 21-day route now distinguishes completed missions awaiting recall from already recalled missions, while both remain replayable; the summary shows recalled versus completed missions. Both locales are supported and course order, gates, XP, saved state and authored IDs are unchanged. No new assets, dependencies, migration or service changes. Local npm run verify passed: 252/252 tests, release guard, 31 registered assets and motion CSS; existing fractional Zero walk atlas warning remains. Independent targeted review reported 7/7 course-route tests and no blocker in the route or deletion runbook; main and the merged #30 head have identical trees. Existing browser CI remains required; no deployment, hosted, real OAuth, actual deletion or participant acceptance claimed.

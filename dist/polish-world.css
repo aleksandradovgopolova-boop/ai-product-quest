@@ -81,7 +81,8 @@
 .course-day-copy{font-weight:650;overflow-wrap:anywhere}
 .course-day[data-state=current]{background:#554337;color:#ffe4b3}
 .course-day[data-state=current] .course-day-status{color:#ffdfa0}
-.course-day[data-state=done] .course-day-status{color:#b6dec9}
+.course-day[data-state=done] .course-day-status{color:#ffdfa0}
+.course-day[data-state=mastered] .course-day-status{color:#b6dec9}
 .course-day:disabled{opacity:.64;cursor:default}
 .course-market-btn{font-size:12px;max-width:120px}
 .market-scene{max-width:800px;margin:0 auto;display:grid;gap:16px}
