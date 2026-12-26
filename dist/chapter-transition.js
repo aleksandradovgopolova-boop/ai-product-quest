@@ -23,19 +23,46 @@ export const chapterTransitions=Object.freeze({
  launch:handoff(null,pair('Мы открылись!','We’re open!'),pair('Ты прошёл маршрут от идеи до запуска. Теперь твой продукт — главный герой.','You’ve completed the journey from idea to launch. Now your product is the main character.'),pair('Ура! А теперь — данные, выводы и пицца.','Hooray! Now data, lessons, and pizza.'))
 });
 
+// The second beat is a voluntary high-five, not a score, gate or saved award.
+// Each exchange acknowledges a specific practiced skill rather than claiming
+// that the learner has proven mastery or shipped a real product.
+const highFive=(zoe,zero)=>Object.freeze({zoe,zero});
+export const chapterHighFives=Object.freeze({
+ garden:highFive(
+  pair('Дай пять! Сегодня мы не строили наугад. Сначала разобрались, что происходит.','High five! No building on a hunch today. We figured out what was happening first.'),
+  pair('Я собирался нарисовать семнадцатый логотип. Ладно, факты победили.','I was about to design logo number seventeen. Fine. Evidence wins.')),
+ design:highFive(
+  pair('Вот за что я люблю прототипы: передумать можно до того, как мы всё собрали.','That’s what I love about prototypes: we can change our minds before building it all.'),
+  pair('Официально вычёркиваю «ну, сделай красиво» из технических заданий.','Officially crossing “just make it look nice” off my list of requirements.')),
+ engineering:highFive(
+  pair('И тебе пять! Я рада, что мы сначала договорились о границах, а потом позвали агентов.','High five! I’m glad we agreed on the boundaries before bringing in the agents.'),
+  pair('Работа параллельно. Хаос последовательно отменён.','Parallel work. Chaos systematically cancelled.')),
+ quality:highFive(
+  pair('Пять! Мы не спрятали баг. Мы нашли способ его повторить и проверить исправление.','High five! We didn’t hide the bug. We found a way to reproduce it and check the fix.'),
+  pair('Жаль, баг не может поставить нам лайк. Или хорошо, что не может.','Pity the bug can’t give us a like. Or maybe that’s for the best.')),
+ production:highFive(
+  pair('Дай пять! Хорошо, когда у запуска есть план, а у сбоя — путь назад.','High five! A launch needs a plan, and a failure needs a way back.'),
+  pair('Кнопка «паника» остаётся декоративной.','The “panic” button stays decorative.')),
+ launch:highFive(
+  pair('Пять, партнёр! Главное — мы потренировались не только запускать, но и слушать людей после запуска.','High five, partner! We practiced not just launching, but listening to people afterwards.'),
+  pair('Пиццу порежем на маленькие итерации. Я беру две.','We’ll cut the pizza into small iterations. I’ll take two.'))
+});
+
 export const chapterTransition=chapterId=>Object.hasOwn(chapterTransitions,chapterId)?chapterTransitions[chapterId]:null;
 
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-export function renderChapterTransition({chapterId,locale='ru'}={}){
+export function renderChapterTransition({chapterId,locale='ru',celebrated=false}={}){
  const beat=chapterTransition(chapterId);
  if(!beat)return '';
  const lang=locale==='en'?'en':'ru',t=lang==='en';
+ const bonus=celebrated===true?chapterHighFives[chapterId]:null,lines=bonus??beat;
  return `<section class="chapter-transition" data-chapter="${escapeHtml(chapterId)}" aria-labelledby="chapter-transition-title">
   <h2 id="chapter-transition-title">${escapeHtml(beat.title[lang])}</h2>
-  <div class="chapter-transition-lines">
-   <p class="chapter-transition-line zoe"><b>${t?'Zoe':'Зои'}</b><span>${escapeHtml(beat.zoe[lang])}</span></p>
-   <p class="chapter-transition-line zero"><b>${t?'Zero':'Зеро'}</b><span>${escapeHtml(beat.zero[lang])}</span></p>
+  <div class="chapter-transition-lines"${bonus?' tabindex="-1" data-chapter-highfive-result role="group" aria-label="'+(t?'High five':'Дай пять')+'"':''}>
+   <p class="chapter-transition-line zoe"><b>${t?'Zoe':'Зои'}</b><span>${escapeHtml(lines.zoe[lang])}</span></p>
+   <p class="chapter-transition-line zero"><b>${t?'Zero':'Зеро'}</b><span>${escapeHtml(lines.zero[lang])}</span></p>
   </div>
-  <button class="primary" data-action="chapterContinue">${beat.nextChapter?(t?'Continue':'Продолжить'):(t?'Back to map':'На карту')}</button>
+  ${bonus?'':`<button type="button" class="secondary" data-action="chapterCelebrate">${t?'High five!':'Дай пять!'}</button>`}
+  <button type="button" class="primary" data-action="chapterContinue">${beat.nextChapter?(t?'Continue':'Продолжить'):(t?'Back to map':'На карту')}</button>
  </section>`;
 }

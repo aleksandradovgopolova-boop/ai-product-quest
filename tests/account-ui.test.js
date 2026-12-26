@@ -18,3 +18,20 @@ test('expired account avoids profile mutation and offers keeping durable pending
  const html=renderAccount({locale:'en',configured:true,session:{user:{email:'test@example.com'}},phase:'active',expired:true,dirty:true,durable:true});
  assert.doesNotMatch(html,/accountProfile|accountSync/);assert.match(html,/accountLeavePending/);
 });
+
+test('unsaved editor changes block destructive or redirect actions but allow project return and backup',()=>{
+ for(const locale of ['ru','en']){
+  const signed=renderAccount({locale,configured:true,session:{user:{email:'me@example.com'}},phase:'active',unsavedEdits:true,dirty:true,durable:true,conflict:true,cloudChoice:true,discard:true});
+  for(const action of ['accountLogout','accountLeavePending','accountDiscardConfirm','accountUseCloudAsk','accountUseCloudConfirm'])assert.match(signed,new RegExp('data-action="'+action+'" disabled'));
+  assert.match(signed,/data-action="accountReturnProject"\s*>/);assert.match(signed,/data-action="storageBackup"\s*>/);
+  const guest=renderAccount({locale,configured:true,phase:'email',canOAuth:true,unsavedEdits:true});
+  assert.match(guest,/data-action="accountGoogle" disabled/);assert.match(guest,/data-action="accountGithub" disabled/);
+  const choose=renderAccount({locale,configured:true,phase:'choose',unsavedEdits:true});
+  assert.doesNotMatch(choose,/data-action="accountLogout" disabled/);
+ }
+});
+test('unreadable account draft export appears only on explicit availability',()=>{
+ const args={locale:'en',configured:true,session:{user:{email:'me@example.com'}},phase:'error'};
+ assert.doesNotMatch(renderAccount(args),/accountRawBackup/);
+ assert.match(renderAccount({...args,recoveryRaw:true}),/data-action="accountRawBackup"/);
+});

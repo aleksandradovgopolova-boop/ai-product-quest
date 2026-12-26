@@ -20,11 +20,14 @@ export function createAccountDraftStore({storage=()=>globalThis.localStorage,gam
   function inspect(raw){
    try{
     const data=JSON.parse(raw);
-    if(!record(data)||!Number.isInteger(data.v))return {status:'invalid'};
-    if(data.v!==1)return {status:'unsupported'};
+    // A record with explicit metadata belonging to another scope must
+    // never be exported from this owner's handle, even if malformed.
+    const foreign=record(data)&&[['ownerId',ownerId],['gameId',gameId],['namespace',namespace]].some(([key,value])=>Object.hasOwn(data,key)&&data[key]!==value);
+    if(!record(data)||!Number.isInteger(data.v))return {status:'invalid',foreign};
+    if(data.v!==1)return {status:'unsupported',foreign};
     if(Object.keys(data).length!==envelopeKeys.length||!envelopeKeys.every(k=>Object.hasOwn(data,k))||
        data.ownerId!==ownerId||data.gameId!==gameId||data.namespace!==namespace||!validRevision(data.baseRevision)||
-       !record(data.campaign)||!record(data.project)||validate({campaign:data.campaign,project:data.project})!==true)return {status:'invalid'};
+       !record(data.campaign)||!record(data.project)||validate({campaign:data.campaign,project:data.project})!==true)return {status:'invalid',foreign};
     return {status:'ok',value:{baseRevision:data.baseRevision,campaign:data.campaign,project:data.project}};
    }catch{return {status:'invalid'}}
   }
@@ -36,7 +39,11 @@ export function createAccountDraftStore({storage=()=>globalThis.localStorage,gam
    try{raw=getStorage().getItem(key)}catch(err){return unavailable(err)}
    if(raw===null){baseline=null;ready=true;return result(true,'missing')}
    const checked=inspect(raw);
-   if(checked.status!=='ok')return result(false,checked.status);
+   if(checked.status!=='ok'){
+    // Read-only recovery: the caller can explicitly download the exact
+    // stored string without unblocking this handle or changing any data.
+    return result(false,checked.status,null,typeof raw==='string'&&!checked.foreign?{raw}:{});
+   }
    baseline=raw;ready=true;return result(true,'ok',checked.value);
   }
   function change(raw){
