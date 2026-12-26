@@ -86,3 +86,9 @@ The main-targeted consolidated candidate supersedes the stacked review chain onl
 ## v0.30.1 — read-only cloud recovery and evidence wording
 
 If an account cannot attach but its fetched owner/game cloud row validates, offer a separate download of the cloud campaign and project. Re-fetch and check current owner, game and schema before export; no writes, token export, draft clearing or account activation. Preserve the original raw local recovery option. Keep logout disabled during pending editor changes even on asynchronous cloud status refresh. Correct discovery recall to describe the observed search exit rather than an inferred cause. IDs, XP and saved schema unchanged.
+
+## v0.30.2 — legacy guest save backup and database gate
+
+The previous Next/YAML prototype uses four explicitly known browser keys. On the same origin, guest settings now offer a local JSON backup of their exact raw strings, including malformed records. No automatic conversion of incompatible authored IDs, no XP claims, no mutation/deletion of old keys, and no read of auth/session or other storage keys. This is not cross-origin migration or an event-log import. The older event-log reports/YAML engine remain in Git history; replacement is intentional pending release review, not parity.
+
+Dedicated Supabase migration `registered_game_save` applied 2026-12-26 (migration history version 20261226110157); existing rollback-only SQL suite passed, and subsequent counts confirmed zero users/profiles/saves, the registered-game guard active, and security advisors returned no findings. Real provider round trip and hosted browser validation remain pending.
