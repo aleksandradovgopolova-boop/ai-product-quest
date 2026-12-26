@@ -29,3 +29,38 @@ export function createIntroAssetLoader(decode){
  }
  return {warm,get ready(){return ready}};
 }
+
+// A reconnect may arrive before the shared decode settles. Remember it for
+// this exact mounted scene, and consume it at most once if that decode fails.
+export function createIntroVisualMount({loader,getStage,isOnline}){
+ let active=null;
+ const current=stage=>stage.isConnected&&getStage()===stage;
+ function start(stage,allowDeferred=true){
+  const attempt={stage,allowDeferred,reconnect:false};
+  active=attempt;
+  stage.dataset.introReady='false';
+  return loader.warm().then(ok=>{
+   if(active!==attempt)return ok;
+   active=null;
+   if(!current(stage))return ok;
+   if(!ok&&attempt.reconnect&&isOnline())return start(stage,false);
+   stage.dataset.introReady=ok?'true':'failed';
+   return ok;
+  });
+ }
+ function mount(){
+  const stage=getStage();
+  if(!stage||!current(stage)||stage.dataset.introReady==='true')return;
+  if(loader.ready){stage.dataset.introReady='true';return}
+  if(active?.stage===stage)return;
+  return start(stage);
+ }
+ function reconnect(){
+  const stage=getStage();
+  if(!stage||!current(stage)||!isOnline())return;
+  if(active?.stage===stage){
+   if(active.allowDeferred)active.reconnect=true;
+  }else if(stage.dataset.introReady==='failed')return mount();
+ }
+ return {mount,reconnect};
+}
