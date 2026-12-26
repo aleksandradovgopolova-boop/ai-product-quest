@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
-import {renderIntroVisual,createIntroAssetLoader} from '../dist/intro.js';
+import {renderIntroVisual,createIntroAssetLoader,createIntroVisualMount} from '../dist/intro.js';
 import {dialogueKey} from '../dist/dialogue.js';
 const event=(key,extra={})=>({key,...extra});
 test('dialogue keyboard mappings respect focused controls and key repeats',()=>{
@@ -42,4 +42,41 @@ test('intro decode shares in-flight work, retries a failed attempt, and caches a
  fail=false;const second=loader.warm();assert.notEqual(second,first);assert.equal(loader.warm(),second);
  assert.equal(await second,true);assert.equal(loader.ready,true);assert.equal(loader.warm(),second);
  assert.deepEqual(paths,['assets/intro-room.webp','assets/zoe-walk.webp','assets/zero-walk.webp','assets/intro-room.webp','assets/zoe-walk.webp','assets/zero-walk.webp']);
+});
+
+test('a reconnect before pending decode rejection is consumed once for the current online intro',async()=>{
+ for(const outcome of ['success','retry-fails','offline','replaced']){
+  const paths=[];let rejectFirst,rejectRetry,online=true;
+  const firstDecode=new Promise((_,reject)=>{rejectFirst=reject});
+  const retryDecode=outcome==='retry-fails'?new Promise((_,reject)=>{rejectRetry=reject}):null;
+  const loader=createIntroAssetLoader(src=>{
+   paths.push(src);
+   if(paths.length===3)return firstDecode;
+   if(paths.length===6&&retryDecode)return retryDecode;
+   return Promise.resolve();
+  });
+  const original={isConnected:true,dataset:{}};
+  let stage=original;
+  const visual=createIntroVisualMount({loader,getStage:()=>stage,isOnline:()=>online});
+  const initial=visual.mount();
+  await Promise.resolve();
+  assert.equal(paths.length,3);
+  assert.equal(original.dataset.introReady,'false');
+  visual.reconnect();visual.reconnect();visual.mount();
+  assert.equal(paths.length,3);
+  if(outcome==='offline')online=false;
+  if(outcome==='replaced')stage={isConnected:true,dataset:{}};
+  rejectFirst(Error('transient decode failure'));
+  if(outcome==='retry-fails'){
+   // Let the first rejection settle and the deferred attempt start.
+   await new Promise(resolve=>setImmediate(resolve));
+   assert.equal(paths.length,6);
+   visual.reconnect();
+   rejectRetry(Error('retry failed'));
+  }
+  assert.equal(await initial,outcome==='success');
+  assert.equal(paths.length,['success','retry-fails'].includes(outcome)?6:3);
+  assert.equal(original.dataset.introReady,outcome==='success'?'true':outcome==='replaced'?'false':'failed');
+  if(outcome==='replaced')assert.equal(stage.dataset.introReady,undefined);
+ }
 });

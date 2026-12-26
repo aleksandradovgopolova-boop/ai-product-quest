@@ -21,7 +21,7 @@ import {isSimulation,simulationVariants,runSimulation,simulationReady} from './s
 import {renderSimulation} from './simulation-ui.js';
 import {initialPilotFeedback,updatePilotFeedback,createPilotReport,renderPilotFeedback} from './pilot-feedback.js';
 import {soundEnabled,soundPrefs,unlockSound,toggleSound,toggleChannel,cue} from './sound.js';
-import {renderIntroVisual,createIntroAssetLoader} from './intro.js';
+import {renderIntroVisual,createIntroAssetLoader,createIntroVisualMount} from './intro.js';
 import {createDialoguePlayer,dialogueKey} from './dialogue.js';
 import {initialDuet,advanceDuet,renderDuet} from './duet.js';
 import {renderRigPlayground,mountRigPlayground} from './zero-rig.js';
@@ -258,11 +258,24 @@ case'recallSubmit':{const m=byId(recallId);if(!m||!isDone(m)||recallFeedback||re
 case'recallRetry':recallChoice=null;recallFeedback=null;render();app.querySelector('.option:not(:disabled)')?.focus({preventScroll:true});return;
 case'coverReplay':modal=null;state.view='cover';break;case'settings':modal='settings';break;case'dismiss':if(modal==='account'&&(accountBusy||accountPhase==='choose'))return;modal=null;pilotDraft=initialPilotFeedback();pilotStatus='';break;case'motion':state.nomotion=!state.nomotion;break;
 case'resetAsk':modal='reset';break;case'reset':{const lang=state.locale;teamDrill=initialTeamDrill();marketScene=initialMarketScene();marketSizing=initialMarketSizing();researchDrill=initialResearchDrill();researchActive=false;marketSizingActive=false;dispatchLab=initialDispatchLab();dispatchActive=false;workOrderId=null;workOrderStatus='';scopeActive=false;scopeChoice=null;courseWeek=1;state=initial();state.locale=lang;modal=null;selectedLocation='garden';recallId=null;recallChoice=null;recallFeedback=null;break}default:return}render()});
-document.addEventListener('keydown',e=>{if(modal&&e.key==='Tab'){const dialog=app.querySelector('.modal'),list=modalTabStops(dialog),first=list[0],last=list.at(-1);if(!first){e.preventDefault();focusModal(dialog)}else if(!list.includes(document.activeElement)||(e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)){e.preventDefault();(e.shiftKey?last:first).focus()}return}if(!modal&&state.view==='cover'&&dialogueKey(e)==='next'){e.preventDefault();app.querySelector('[data-action=coverPlay]')?.click();return}if(!modal&&state.view==='prologue'){const key=dialogueKey(e);if(key){e.preventDefault();if(key==='back'){if(state.storyStep>0)app.querySelector('[data-action=storyBack]')?.click()}else app.querySelector('[data-action=storyNext],[data-action=storyInspect],[data-action=storyFinish]')?.click();return}}if(e.key==='Escape'){if(modal==='chapterTransition'||modal==='seasonFinale'){if(modal==='chapterTransition'&&chapterTransitionId==='launch'){chapterTransitionId=null;chapterCelebrated=false;selectedLocation='launch';navigate('world');return}app.querySelector('.chapter-modal [data-action=chapterContinue]')?.click();return}if(modal){if(modal==='account'&&(accountBusy||accountPhase==='choose'))return;modal=null;pilotDraft=initialPilotFeedback();pilotStatus='';render()}else if(state.view==='prologue'){state=endStory(state);render()}else if(state.view==='market'&&marketSizingActive)navigate('market');else if(state.view==='practice'&&(researchActive||dispatchActive||scopeActive||recallId))navigate('practice');else if(['mission','duet','market','briefing'].includes(state.view))navigate('world')}});
+document.addEventListener('keydown',e=>{if(modal&&e.key==='Tab'){
+ const dialog=app.querySelector('.modal'),list=modalTabStops(dialog),first=list[0],last=list.at(-1),active=document.activeElement;
+ if(!first){e.preventDefault();focusModal(dialog)}
+ else if(active===dialog||!dialog.contains(active)||(e.shiftKey&&active===first)||(!e.shiftKey&&active===last)){e.preventDefault();(e.shiftKey?last:first).focus()}
+ else if(!list.includes(active)){
+  // A programmatically focused result inside the dialog is a DOM position,
+  // not an escape from the focus loop. Move from that position in tab order.
+  const direction=e.shiftKey?Node.DOCUMENT_POSITION_PRECEDING:Node.DOCUMENT_POSITION_FOLLOWING;
+  const nearest=(e.shiftKey?[...list].reverse():list).find(el=>active.compareDocumentPosition(el)&direction);
+  e.preventDefault();(nearest??(e.shiftKey?last:first)).focus();
+ }
+ return
+}if(!modal&&state.view==='cover'&&dialogueKey(e)==='next'){e.preventDefault();app.querySelector('[data-action=coverPlay]')?.click();return}if(!modal&&state.view==='prologue'){const key=dialogueKey(e);if(key){e.preventDefault();if(key==='back'){if(state.storyStep>0)app.querySelector('[data-action=storyBack]')?.click()}else app.querySelector('[data-action=storyNext],[data-action=storyInspect],[data-action=storyFinish]')?.click();return}}if(e.key==='Escape'){if(modal==='chapterTransition'||modal==='seasonFinale'){if(modal==='chapterTransition'&&chapterTransitionId==='launch'){chapterTransitionId=null;chapterCelebrated=false;selectedLocation='launch';navigate('world');return}app.querySelector('.chapter-modal [data-action=chapterContinue]')?.click();return}if(modal){if(modal==='account'&&(accountBusy||accountPhase==='choose'))return;modal=null;pilotDraft=initialPilotFeedback();pilotStatus='';render()}else if(state.view==='prologue'){state=endStory(state);render()}else if(state.view==='market'&&marketSizingActive)navigate('market');else if(state.view==='practice'&&(researchActive||dispatchActive||scopeActive||recallId))navigate('practice');else if(['mission','duet','market','briefing'].includes(state.view))navigate('world')}});
 const introLoader=createIntroAssetLoader(src=>{const img=new Image();img.src=src;return img.decode()});
 const warmIntro=introLoader.warm;
 function warmIntroAfterCover(){const img=app.querySelector('.cover-art');if(!img||navigator.connection?.saveData)return;img.decode().then(()=>{if(state.view==='cover'){if('requestIdleCallback' in window)requestIdleCallback(()=>{if(state.view==='cover')warmIntro()},{timeout:1000});else setTimeout(()=>{if(state.view==='cover')warmIntro()},150)}}).catch(()=>{})}
-function mountIntroVisual(){const stage=app.querySelector('[data-intro-visual]');if(!stage||stage.dataset.introReady==='true')return;if(introLoader.ready){stage.dataset.introReady='true';return}stage.dataset.introReady='false';warmIntro().then(ok=>{if(stage.isConnected)stage.dataset.introReady=ok?'true':'failed'})}
+const introVisualMount=createIntroVisualMount({loader:introLoader,getStage:()=>state.view==='prologue'?app.querySelector('[data-intro-visual]'):null,isOnline:()=>navigator.onLine});
+const mountIntroVisual=introVisualMount.mount;
 // Guest data and cloud account state are separate owners.
 const account=createAccountClient({config:accountConfig,fetchImpl:fetch,storage:()=>localStorage,locks:navigator.locks});
 let guestDrafts=null,accountOwner=null,accountDiscard=false,accountCloudChoice=false;
@@ -384,5 +397,5 @@ async function restoreSession(){
 
 render();
 void restoreSession();
-window.addEventListener('online',()=>{if(accountActive&&cloud.status==='error')void cloud.flush();if(state.view==='prologue'&&app.querySelector('[data-intro-visual]')?.dataset.introReady==='failed')mountIntroVisual()});
+window.addEventListener('online',()=>{if(accountActive&&cloud.status==='error')void cloud.flush();introVisualMount.reconnect()});
 window.addEventListener('beforeunload',e=>{if(pendingEdits().any||guestDrafts?.pending||(accountActive&&cloud.dirty&&!cloud.durable)){e.preventDefault();e.returnValue='';}});
