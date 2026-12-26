@@ -53,3 +53,16 @@ export function createPersistence({storage,key,versions,validate,decode=(_raw,re
  }
  return {read,save};
 }
+
+// Previous Next/YAML prototype used a different event-log schema. Read only
+// these known campaign keys, without parsing or touching session/auth data.
+// No automatic import: the old and new authored mission IDs are incompatible.
+const legacyCampaignKeys=Object.freeze(['ai-product-quest-campaign-v1','ai-product-quest-flow-v1','ai-product-quest-mission-v2','ai-product-quest-progress']);
+export function readLegacyCampaign(storage){
+ try{
+  const source=typeof storage==='function'?storage():storage;
+  const records={};
+  for(const key of legacyCampaignKeys){const raw=source.getItem(key);if(typeof raw==='string')records[key]=raw}
+  return {status:Object.keys(records).length?'found':'missing',records};
+ }catch{return {status:'unavailable',records:{}}}
+}
