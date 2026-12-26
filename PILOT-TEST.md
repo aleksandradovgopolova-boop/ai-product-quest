@@ -206,3 +206,7 @@ Read-only cloud backup in account recovery, guarded by current owner/game/schema
 ## Candidate update — v0.30.2 (2026-12-26)
 
 Prior v0.30 CI 51931008633 passed 2024 browser assertions. Dedicated Supabase registered-game migration applied after owner approval, existing rollback-only SQL test passed, fixture counts returned to zero, and security advisors returned no findings. Legacy prototype saves on the same origin are offered as raw local backup via guest settings; no automatic conversion, and no data is modified. Actual OAuth, visual/hosted acceptance and release approval remain pending.
+
+## Candidate update — v0.30.4 (2026-12-26)
+
+Added bilingual explicit recovery from a failed remembered sign-in. Test fixtures cover malformed record, offline refresh, newer-tab replacement, failed removal and untouched progress/drafts. Existing sign-in and browser suites still required; no live OAuth, real-device or hosted acceptance claimed. No database/hosting/access changes.
