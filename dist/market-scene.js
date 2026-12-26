@@ -1,3 +1,4 @@
+import {renderMarketProfileCard} from './market-profile.js';
 // Optional, self-contained Market primer. No timers, XP, account or save writes.
 const pair=(ru,en)=>Object.freeze({ru,en});
 const stall=(id,title,scene,question,options,correct,zoe,zero,hint)=>Object.freeze({
@@ -89,12 +90,13 @@ function fieldGuide(lang){
  const L=(ru,en)=>lang==='ru'?ru:en;
  return `<details class="market-guide tile"><summary>${L('Полевой справочник · 4 вопроса к продукту','Field guide · 4 questions about your product')}</summary><dl>${guide.map(([title,body])=>`<dt><b>${esc(title[lang])}</b></dt><dd>${esc(body[lang])}</dd>`).join('')}</dl><p>${L('Собери профиль своей идеи: покупатель / пользователь / ниша / предложение / доход. Запиши, какие предположения ещё предстоит проверить.','Sketch your idea: buyer / user / niche / offer / revenue. Note which assumptions still need checking.')}</p></details>`;
 }
-export function renderMarketScene({locale='ru',state=initialMarketScene()}={}){
+export function renderMarketScene({locale='ru',state=initialMarketScene(),project=null,projectStatus=''}={}){
+ const profileCard=project?renderMarketProfileCard({p:project,locale}):'';
  const lang=locale==='en'?'en':'ru',L=(ru,en)=>lang==='ru'?ru:en;
  if(!valid(state))state=initialMarketScene();
  const item=MARKET_STALLS[state.step],answered=state.selected!==null,good=state.selected===item.correct;
  const content=state.complete
- ?`<article class="market-finale tile"><h2>${L('Профиль рынка собран!','Market profile assembled!')}</h2><p><b>${L('Зои','Zoe')}</b> ${L('Теперь мы не просто выбираем идею. Мы знаем, для кого она и что ещё нужно узнать.','Now we’re not just picking an idea. We know who it is for and what remains to learn.')}</p><p><b>${L('Зеро','Zero')}</b> ${L('Пять характеристик в кармане. А размер рынка всё ещё не гадаем на ценниках.','Five characteristics in the bag. We still don’t guess market size from price tags.')}</p></article>`
+ ?`<article class="market-finale tile"><h2>${L('Четыре прилавка пройдены!','Four stalls explored!')}</h2><p><b>${L('Зои','Zoe')}</b> ${L('Теперь мы не просто выбираем идею. Мы знаем, для кого она и что ещё нужно узнать.','Now we’re not just picking an idea. We know who it is for and what remains to learn.')}</p><p><b>${L('Зеро','Zero')}</b> ${L('Пять характеристик в кармане. А размер рынка всё ещё не гадаем на ценниках.','Five characteristics in the bag. We still don’t guess market size from price tags.')}</p></article>`
  :`<article class="market-stall plan-game" aria-labelledby="market-stall-title">
   <p class="eyebrow">${L('Прилавок','Stall')} ${state.step+1} / ${MARKET_STALLS.length}</p><h2 id="market-stall-title" tabindex="-1">${esc(item.title[lang])}</h2>
   <p class="market-situation">${esc(item.scene[lang])}</p>
@@ -104,5 +106,5 @@ export function renderMarketScene({locale='ru',state=initialMarketScene()}={}){
   ${good?`<button type="button" class="primary" data-action="marketNext">${state.step===MARKET_STALLS.length-1?L('Завершить прогулку','Finish the visit'):L('Следующий прилавок','Next stall')}</button>`:''}
  </article>`;
  return `<section class="market-scene" aria-labelledby="market-title"><div class="topline"><div><p class="eyebrow">${L('Рынок · Свободный визит','Market · Optional visit')}</p><h1 id="market-title">${L('Что ты собираешь?','What are you building?')}</h1><p class="sub">${L('Прогуляйся с Зои и Зеро по четырём прилавкам и собери профиль своего рынка.','Visit four stalls with Zoe and Zero to sketch your market profile.')}</p></div><button type="button" class="secondary" data-action="world">${L('На карту','Back to map')}</button></div>
-  ${content}${fieldGuide(lang)}<footer class="market-footer"><span class="muted">${L('Без XP, таймера и штрафов','No XP, timer or penalties')}</span>${answered||state.step>0?`<button type="button" class="textbtn" data-action="marketReset">${L('Начать заново','Replay')}</button>`:''}</footer></section>`;
+  ${content}${fieldGuide(lang)}${profileCard?'<section aria-label="'+L('Твой продукт','Your product')+'">'+profileCard+(projectStatus?'<p role="status" class="muted">'+esc(projectStatus)+'</p>':'')+'</section>':''}<footer class="market-footer"><span class="muted">${L('Без XP, таймера и штрафов','No XP, timer or penalties')}</span>${answered||state.step>0?`<button type="button" class="textbtn" data-action="marketReset">${L('Начать заново','Replay')}</button>`:''}</footer></section>`;
 }

@@ -58,6 +58,6 @@ test('bilingual interface renders native choices, feedback, next, replay and fie
   }
   const done=renderMarketScene({locale,state:s});
   assert.doesNotMatch(done,/data-action="marketAnswer"/);assert.match(done,/data-action="marketReset"/);
-  assert.match(done,locale==='ru'?/Профиль рынка собран/:/Market profile assembled/);
+  assert.match(done,locale==='ru'?/Четыре прилавка пройдены/:/Four stalls explored/);
  }
 });

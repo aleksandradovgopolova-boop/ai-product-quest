@@ -45,5 +45,5 @@ test('quality locked until the original nine missions complete; mission receipt 
 test('working title is not the persistent game identity; existing namespace preserved',()=>{
  assert.equal(game.id,'product-engineering');
  assert.equal(KEY,'buildworld.first-playable.v1');
- assert.equal(game.version,'0.25.0');
+ assert.equal(game.version,'0.26.0');
 });
