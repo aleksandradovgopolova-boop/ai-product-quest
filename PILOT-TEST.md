@@ -1,8 +1,8 @@
 # ZOE & ZERO — закрытый пилот / closed pilot
 
-## Действующий протокол — кандидат v0.30.10 (26 декабря 2026)
+## Действующий протокол — кандидат v0.30.13 (26 декабря 2026)
 
-**Статус: v0.30.10 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
+**Статус: v0.30.13 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
 
 - Состав: 18 обязательных миссий, 6 глав, 54 решения, 180 XP, 18 заданий на повторение и 18 необязательных артефактов собственного проекта. Маршрут на 21 день включает три гибких дня; рынок и дополнительные мини-игры не дают XP. Учебные данные и симуляции не являются реальной аналитикой или запуском продукта.
 - Технический baseline v0.30.2: [CI 51938733556](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51938733556), 239 модульных тестов и 2072 браузерные проверки прошли. Для v0.30.5 — [CI 51953456891](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51953456891): 248 тестов и 2072 браузерные проверки прошли. Для v0.30.6 — отдельная проверка CI.
@@ -243,3 +243,6 @@ Independent review reported a concrete race at #36 exact ae8ff9f5631f7d0d9561d4b
 
 ## Candidate update — v0.30.12 (2026-12-26)
 Original reference-driven map and first mission pass. Existing illustration inspected directly; all eight waypoint coordinates unchanged. Landmarks retain their own icon instead of turning into identical locks/checks; status seals and current chapter styling preserve meaningful labels and accessibility. Selecting locations previews their story purpose rather than repeating a generic locked line. Opening and mission copy distinguish the shop owner and the unnamed customer. First discovery mission presents four clearly fictional checkout traces for evidence interpretation (not real analytics); no new score, state, gate, IDs, asset, dependency or service change. Local Chromium launcher cannot find its binary, so no local rendered-screen or animation approval is claimed. Existing CI browser harness includes a focused trace assertion; final visual acceptance remains pending. Reference rationale and subsequent design priorities are recorded in NARRATIVE-BIBLE.md.
+
+## Candidate update — v0.30.13 (2026-12-26)
+Each of the six mandatory chapters restores a distinct static light on the existing map, projected from its completed mission IDs; optional Base/Market do not count. Completion descriptions now identify what the player achieved in the fictional case. The shopper interview displays a scripted incoming call followed by the previously accepted question and response; it never displays the next answer early. Both views derive from existing progress and localized authored content, with no new save fields, XP, gates, assets, audio or services. Existing browser smoke and model suite extended narrowly. CI evidence belongs to the draft PR; no local browser, real-device or artistic acceptance claimed.
