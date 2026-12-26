@@ -50,3 +50,10 @@
 .readiness-check strong{color:#f3c986}
 .readiness-material{white-space:normal;text-align:left;min-height:44px}
 @media(max-width:540px){.project-readiness{padding:14px}.market-profile-card .primary,.market-profile-card .secondary{min-height:44px}}
+
+.practice-challenges{max-width:900px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practice-challenges .scope-entry{margin:0;max-width:none;align-items:flex-start}
+.practice-challenges .scope-entry>div{min-width:0}
+.practice-challenges .scope-entry button{min-height:44px}
+.market-sizing-entry{margin:0}
+@media(max-width:650px){.practice-challenges{grid-template-columns:1fr;gap:8px}.practice-challenges .scope-entry{align-items:center}}

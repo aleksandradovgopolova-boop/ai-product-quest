@@ -344,6 +344,15 @@
           "joint"
         ]
       }
+    },
+    {
+      "path": "market-scene.webp",
+      "kind": "scene",
+      "width": 960,
+      "height": 540,
+      "alpha": false,
+      "maxBytes": 140000,
+      "sha256": "b57c83c5848b4f8138633ebb206c6126d5e8ecc180b43d11afa441d6cb416ebb"
     }
   ]
 }
