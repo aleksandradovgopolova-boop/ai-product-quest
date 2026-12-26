@@ -1,8 +1,8 @@
 # ZOE & ZERO — закрытый пилот / closed pilot
 
-## Действующий протокол — кандидат v0.30.9 (26 декабря 2026)
+## Действующий протокол — кандидат v0.30.10 (26 декабря 2026)
 
-**Статус: v0.30.9 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
+**Статус: v0.30.10 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
 
 - Состав: 18 обязательных миссий, 6 глав, 54 решения, 180 XP, 18 заданий на повторение и 18 необязательных артефактов собственного проекта. Маршрут на 21 день включает три гибких дня; рынок и дополнительные мини-игры не дают XP. Учебные данные и симуляции не являются реальной аналитикой или запуском продукта.
 - Технический baseline v0.30.2: [CI 51938733556](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51938733556), 239 модульных тестов и 2072 браузерные проверки прошли. Для v0.30.5 — [CI 51953456891](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51953456891): 248 тестов и 2072 браузерные проверки прошли. Для v0.30.6 — отдельная проверка CI.
@@ -232,3 +232,7 @@ Two bounded first-session fixes: the canonical intro asset decoder shares one in
 ## Candidate update — v0.30.9 (2026-12-26)
 
 Pilot feedback now distinguishes Market/mini-games, project artifacts and account sign-in from other blockers. The existing opt-in screen allowlist recognizes Market. Reduced-motion diagnostics reflect OS or in-game preference; guest-save status reflects both persistence stores and is omitted in account mode (it cannot establish cloud health). No identifiers, additional diagnostic fields, telemetry, automatic upload, new dependencies, assets or save schema. Current brand used in the feedback filename. CI evidence is recorded in the draft PR; actual account/participant acceptance remains unverified.
+
+## Candidate update — v0.30.10 (2026-12-26)
+
+Keyboard modal handling now skips hidden/disabled/inert controls, keeps focus in a busy dialog even when no controls are enabled, and restores direct cover sign-in focus on close. Account close has a localized accessible name. The finale displays the number of recalled active skills and offers optional recall when any remain; no progress mutation, score or schema change. Existing browser harness checks visible-only Tab wrapping and guest account-dialog focus; existing unit assertions cover the localized label and finale counts/actions. See draft PR for actual CI evidence. No hosted, real OAuth, assistive-technology or visual acceptance claimed.

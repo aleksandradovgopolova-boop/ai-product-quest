@@ -4,7 +4,7 @@ import {renderAccount} from '../dist/account-ui.js';
 test('MVP account sign-in UI exposes only Google and GitHub in both languages',()=>{
  for(const locale of ['ru','en']){
   const html=renderAccount({locale,configured:true,phase:'email',canOAuth:true,canRemember:true});
-  assert.match(html,/data-action="accountGoogle"/);assert.match(html,/data-action="accountGithub"/);
+  assert.match(html,/data-action="accountGoogle"/);assert.match(html,/data-action="accountGithub"/);assert.match(html,locale==='ru'?/aria-label="Закрыть"/:/aria-label="Close"/);
   assert.doesNotMatch(html,/accountSend|accountVerify|account-email|account-code/);
   assert.match(html,/data-account-field="remember"/);
   assert.match(html,/Supabase/);assert.match(html,locale==='ru'?/Можно играть без аккаунта/:/You can play without an account/);
