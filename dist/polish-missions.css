@@ -231,3 +231,16 @@ body[data-view=duet] .layout{max-width:1120px}
 .order-trace td[data-outcome=closed]{color:#f1bdaf}
 .order-trace td[data-outcome=confirmed]{color:#b9dbc8}
 @media(max-width:420px){.order-trace{padding:9px 10px}.order-trace table{font-size:12px}.order-trace thead th{font-size:10px}}
+
+/* The interview reads as a short conversation rather than another quiz paragraph. */
+.interview-record{min-width:0;padding:12px 14px;background:#201a2a;border-radius:13px;display:grid;gap:9px}
+.interview-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.interview-head h2{font-size:15px;letter-spacing:0;color:#f0d0a4}
+.interview-head span{font-size:11px;color:#cdbdce}
+.interview-waiting{font-size:13px;color:#ded0dd}
+.interview-turn{max-width:94%;justify-self:end;min-width:0;background:#3e3046;border-radius:11px 11px 3px 11px;padding:9px 11px}
+.interview-turn.shopper{justify-self:start;background:#2c403b;border-radius:11px 11px 11px 3px}
+.interview-turn b{display:block;font-size:11px;color:#f0b9d5;margin-bottom:2px}
+.interview-turn.shopper b{color:#b9dbc8}
+.interview-turn p{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:420px){.interview-record{padding:10px}.interview-turn{max-width:100%}}

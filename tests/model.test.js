@@ -14,7 +14,7 @@ test('recall only completed skill, correct response, no XP',()=>{let s=initial()
 test('invalid data is rejected or sanitized',()=>{let s=start(initial());assert.deepEqual(select(s,-1),s);assert.deepEqual(submit(s,99),s);assert.deepEqual(submit(s,null),s);s=load(JSON.stringify({...s,completedIds:[missions[2].id],xp:999,step:99,selected:999}));assert.equal(s.xp,0);assert.equal(s.step,0);assert.equal(s.selected,null);assert.deepEqual(s.completedIds,[])});
 test('all choice and recall questions have bilingual valid answer and feedback',()=>{for(const m of missions){assert.equal(m.questions.length,3);for(const q of [...m.questions,m.recall]){assert.equal(q.ru.options.length,q.en.options.length);for(const lang of ['ru','en'])for(const field of ['scene','question','hint','good','bad'])assert.ok(q[lang][field],m.id+' '+lang+' '+field);assert.ok(q.ru.options[q.correct]);assert.ok(q.en.options[q.correct])}}});
 
-import {chapterFor,chapterMissions,chapterStatus,activeChapter,chapters} from '../dist/chapters.js';
+import {chapterFor,chapterMissions,chapterStatus,activeChapter,chapters,renderLandmarkLights,chapterOutcomes} from '../dist/chapters.js';
 test('chapter unlocking and v0.2 completed progress preserved',()=>{let s=initial();assert.equal(chapterStatus(missions,s,'garden'),'open');assert.equal(chapterStatus(missions,s,'design'),'locked');for(let i=0;i<3;i++)s=complete(s);s=load(JSON.stringify(s));assert.equal(s.xp,30);assert.equal(chapterStatus(missions,s,'garden'),'done');assert.equal(chapterStatus(missions,s,'design'),'open');assert.equal(activeChapter(missions,s).id,'design');assert.equal(activeMission(s).id,'design.user-flow');assert.equal(finished(s),false);for(let i=0;i<3;i++)s=complete(s);assert.equal(chapterStatus(missions,s,'design'),'done');assert.equal(s.xp,60)});
 test('each stable mission belongs to exactly one chapter',()=>{assert.equal(new Set(missions.map(m=>m.id)).size,18);for(const m of missions)assert.ok(chapterFor(m));for(const c of chapters)assert.equal(chapterMissions(missions,c).length,3)});
 
@@ -51,4 +51,34 @@ test('first mission checkout evidence is explicitly fictional and supports the u
  }
  assert.equal(missions[0].questions[0].id,'observe-problem');
  assert.equal(missions[0].questions[0].correct,1);
+});
+
+test('map restores only completed canonical chapter landmarks, without mutating progress',()=>{
+ let s=initial();assert.equal(renderLandmarkLights(missions,s),'');
+ for(let i=0;i<missions.length;i++){
+  s=complete(s);const before=JSON.stringify(s),html=renderLandmarkLights(missions,s);
+  assert.equal((html.match(/data-restored-landmark=/g)||[]).length,Math.floor((i+1)/3));
+  for(const [index,c] of chapters.entries()){
+   assert.equal(html.includes('data-restored-landmark="'+c.id+'"'),(index+1)*3<=i+1);
+   assert.ok(chapterOutcomes[c.id].ru&&chapterOutcomes[c.id].en);
+  }
+  assert.equal(JSON.stringify(s),before);
+ }
+ assert.equal(s.xp,180);
+ assert.equal(renderLandmarkLights(missions,initial()),'');
+});
+test('interview reveals only the previous accepted exchange in either language',async()=>{
+ const {renderInterviewExchange}=await import('../dist/missions.js');
+ const m=missions.find(m=>m.id==='discovery.user-interview');
+ for(const lang of ['ru','en']){
+  const first=renderInterviewExchange(0,lang),second=renderInterviewExchange(1,lang),third=renderInterviewExchange(2,lang);
+  assert.ok(first.includes(lang==='ru'?'Учебная симуляция':'Scripted simulation'));
+  assert.ok(!first.includes('interview-turn'));
+  assert.ok(second.includes(m.questions[0][lang].options[m.questions[0].correct]));
+  assert.ok(!second.includes(m.questions[1][lang].options[m.questions[1].correct]));
+  assert.ok(third.includes(m.questions[1][lang].options[m.questions[1].correct]));
+  assert.ok(third.includes(lang==='ru'?'заказала в другом месте':'ordered elsewhere'));
+  assert.ok(!third.includes(m.questions[2][lang].options[m.questions[2].correct]));
+ }
+ assert.equal(renderInterviewExchange(-1),'');assert.equal(renderInterviewExchange(3),'');
 });
