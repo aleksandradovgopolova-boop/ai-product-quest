@@ -1,8 +1,8 @@
 # ZOE & ZERO — закрытый пилот / closed pilot
 
-## Действующий протокол — кандидат v0.30.6 (26 декабря 2026)
+## Действующий протокол — кандидат v0.30.8 (26 декабря 2026)
 
-**Статус: v0.30.6 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
+**Статус: v0.30.8 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
 
 - Состав: 18 обязательных миссий, 6 глав, 54 решения, 180 XP, 18 заданий на повторение и 18 необязательных артефактов собственного проекта. Маршрут на 21 день включает три гибких дня; рынок и дополнительные мини-игры не дают XP. Учебные данные и симуляции не являются реальной аналитикой или запуском продукта.
 - Технический baseline v0.30.2: [CI 51938733556](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51938733556), 239 модульных тестов и 2072 браузерные проверки прошли. Для v0.30.5 — [CI 51953456891](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51953456891): 248 тестов и 2072 браузерные проверки прошли. Для v0.30.6 — отдельная проверка CI.
@@ -224,3 +224,7 @@ Independent review of #34 at exact HEAD `617b1d53b82815e4119658b2eed35eeaba522a5
 ## Candidate update — v0.30.7 (2026-12-26)
 
 The 21-day route now distinguishes completed missions awaiting recall from already recalled missions, while both remain replayable; the summary shows recalled versus completed missions. Both locales are supported and course order, gates, XP, saved state and authored IDs are unchanged. No new assets, dependencies, migration or service changes. Local npm run verify passed: 252/252 tests, release guard, 31 registered assets and motion CSS; existing fractional Zero walk atlas warning remains. Independent targeted review reported 7/7 course-route tests and no blocker in the route or deletion runbook; main and the merged #30 head have identical trees. Existing browser CI remains required; no deployment, hosted, real OAuth, actual deletion or participant acceptance claimed.
+
+## Candidate update — v0.30.8 (2026-12-26)
+
+Two bounded first-session fixes: the canonical intro asset decoder shares one in-flight attempt and permits recovery on a later render or online event after failure, instead of keeping a rejected decode cached for the entire session. Dialogue and navigation remain independent of artwork; successful decoding is cached. The world progress indicator uses one automatically sized column per mission rather than the old 12-column layout; all 18 marks fit in one row. No new assets, dependencies, schema, authored IDs or XP changes. Existing intro unit suite and browser geometry harness extended. Actual CI evidence recorded in the draft PR; throttled real-device load, visual acceptance and OAuth remain separate gates.

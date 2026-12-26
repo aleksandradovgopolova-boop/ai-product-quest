@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
-import {renderIntroVisual} from '../dist/intro.js';
+import {renderIntroVisual,createIntroAssetLoader} from '../dist/intro.js';
 import {dialogueKey} from '../dist/dialogue.js';
 const event=(key,extra={})=>({key,...extra});
 test('dialogue keyboard mappings respect focused controls and key repeats',()=>{
@@ -32,4 +32,14 @@ test('motion uses multiple discrete atlas poses and preserves reduced-motion mod
  assert.match(duet,/@keyframes duet-wave-frames[\s\S]*?33\.333333% 100%[\s\S]*?100% 100%/);
  assert.match(intro,/prefers-reduced-motion:reduce/);
  assert.match(duet,/prefers-reduced-motion:reduce/);
+});
+
+test('intro decode shares in-flight work, retries a failed attempt, and caches a successful attempt',async()=>{
+ const paths=[];let fail=true;
+ const loader=createIntroAssetLoader(src=>{paths.push(src);if(fail&&src.endsWith('zero-walk.webp'))throw Error('transient decode failure');return Promise.resolve()});
+ const first=loader.warm();assert.equal(loader.warm(),first);
+ assert.equal(await first,false);assert.equal(loader.ready,false);
+ fail=false;const second=loader.warm();assert.notEqual(second,first);assert.equal(loader.warm(),second);
+ assert.equal(await second,true);assert.equal(loader.ready,true);assert.equal(loader.warm(),second);
+ assert.deepEqual(paths,['assets/intro-room.webp','assets/zoe-walk.webp','assets/zero-walk.webp','assets/intro-room.webp','assets/zoe-walk.webp','assets/zero-walk.webp']);
 });
