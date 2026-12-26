@@ -98,3 +98,17 @@
 .market-guide dd{margin:4px 0;color:#d7c9d5}
 .market-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
 @media(max-width:540px){.course-modal{padding:16px;gap:9px}.course-day{grid-template-columns:43px minmax(0,1fr);gap:3px 8px}.course-day-status{grid-column:2}.course-market-btn{max-width:84px}.market-stall>.primary,.team-drill>.primary{justify-self:stretch}}
+
+/* Original Market plate is NOT an opening preload. Keep decisions dominant. */
+.market-scene{max-width:1040px}
+.market-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:14px;align-items:start}
+.market-environment{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:15px}
+.market-challenge{min-width:0}
+.market-sizing,.market-sizing-step,.market-sizing-result{display:grid;gap:12px}
+.market-sizing-step .plan-options{display:grid;gap:8px}
+.market-sizing-estimate{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:0}
+.market-sizing-estimate dd{margin:0;font-weight:750;color:#efcc93;text-align:right}
+.market-sizing-estimate dt{overflow-wrap:anywhere}
+.market-sizing-step>.primary{justify-self:end}
+@media(max-width:760px){.market-stage{grid-template-columns:1fr;gap:10px}.market-environment{max-height:clamp(118px,24vh,190px);object-position:center 49%}}
+@media(max-width:420px){.market-sizing-estimate{grid-template-columns:1fr;gap:3px}.market-sizing-estimate dd{text-align:left;margin-bottom:8px}.market-sizing-step>.primary{justify-self:stretch}}
