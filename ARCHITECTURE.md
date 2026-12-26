@@ -70,3 +70,9 @@ Session-only project editing buffers are distinct from saved campaign/project sn
 For unreadable owner/game/backend-scoped pending drafts, a failed read may return the exact original string for an explicit authenticated local download. Known cross-scope envelopes are never returned. Export does not unlock the pending draft store, clear it, modify cloud state or repair it; automatic recovery remains blocked. The confirmation path for adopting valid data after an invalid draft is not yet implemented.
 
 Chapter celebration uses existing high-five artwork and per-chapter authored dialogue, on explicit action. No new XP, data writes, animation assets or progression gates; the existing sound channel and mute setting apply.
+
+## Browser verification and OAuth operator status (2026-12-26)
+
+One existing loopback-only browser harness now has a dependency-free Node 22/Chrome launcher in the same CI job; no new test cases, matrix or paid service. Chrome must already be installed on the runner. It isolates a fresh browser profile and local origin, blocks external page traffic, fails on an incomplete or failed harness and cleans up. Local invocation: `node tools/browser-smoke.mjs`; optional `CHROME_BIN` selects an installed executable. CI execution is required before claiming browser acceptance.
+
+Supabase Site URL and redirect allowlist now contain exactly `https://buildworld-first-playable.dovgopolova.chatgpt.site/`. No wildcard or custom-domain change. GitHub OAuth app registered under the owner account with the exact Supabase callback; secret generation is pending GitHub re-authentication and provider enablement. Google OAuth is not yet configured. Existing private site remains unchanged; no user login verified.
