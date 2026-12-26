@@ -181,3 +181,7 @@ Finish the learning route with an optional replayable finale, actual completed a
 ## Candidate update — v0.30.1 (2026-12-26)
 
 Read-only cloud backup in account recovery, guarded by current owner/game/schema and a fresh read; no local or remote mutation. Correct discovery recall observation wording in RU/EN. Existing account UI assertions updated in place, no new suite or dependency. CI verification pending; real OAuth and recovery on an authenticated device remain unverified.
+
+## Candidate update — v0.30.2 (2026-12-26)
+
+Prior v0.30 CI 51931008633 passed 2024 browser assertions. Dedicated Supabase registered-game migration applied after owner approval, existing rollback-only SQL test passed, fixture counts returned to zero, and security advisors returned no findings. Legacy prototype saves on the same origin are offered as raw local backup via guest settings; no automatic conversion, and no data is modified. Actual OAuth, visual/hosted acceptance and release approval remain pending.
