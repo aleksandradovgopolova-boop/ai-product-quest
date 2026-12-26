@@ -58,3 +58,16 @@ test('failed remembered sign-in has an explicit localized local-only recovery ac
   assert.doesNotMatch(renderAccount({...args,canForgetRestore:true,session:{user:{}}}),/accountForgetRestore/);
  }
 });
+
+test('archive recovery requires both a readable cloud version and unreadable local draft; confirmation is explicit',()=>{
+ for(const locale of ['ru','en']){
+  const args={locale,configured:true,session:{user:{email:'me@example.com'}},phase:'error'};
+  assert.doesNotMatch(renderAccount({...args,recoveryRaw:true,canArchiveDraft:true}),/accountArchiveAsk/);
+  const both={...args,recoveryRaw:true,cloudRecovery:true,canArchiveDraft:true};
+  assert.match(renderAccount(both),/accountArchiveAsk/);assert.doesNotMatch(renderAccount(both),/accountArchiveConfirm/);
+  assert.match(renderAccount({...both,recoveryChoice:true}),/accountArchiveConfirm/);
+  assert.match(renderAccount({...both,recoveryChoice:true,unsavedEdits:true}),/accountArchiveConfirm" disabled/);
+  assert.doesNotMatch(renderAccount({...both,session:null,recoveryChoice:true}),/accountArchiveAsk|accountArchiveConfirm/);
+  assert.match(renderAccount({...args,phase:'active',archivedDraft:true}),/accountArchivedBackup/);
+ }
+});

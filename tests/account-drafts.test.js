@@ -173,3 +173,25 @@ test('recovery raw value is withheld for explicit foreign scope, unavailable sto
  f.deny(true);assert.equal(Object.hasOwn(d.read(),'raw'),false);
  f.deny(false);f.values.set(key,JSON.stringify(valid));assert.equal(Object.hasOwn(d.read(),'raw'),false);
 });
+
+test('explicit quarantine copies exact unreadable bytes before releasing the owner-scoped pending slot',()=>{
+ const f=fixture(),d=f.store().open(owner);d.read();d.save(pending());
+ const key=f.key(),archive=key+':quarantine',raw='  { malformed text\n';
+ f.values.set(key,raw);f.values.set('guest-progress','keep');
+ assert.equal(d.quarantine().status,'blocked');
+ assert.equal(d.read().raw,raw);assert.equal(d.quarantine().status,'archived');
+ assert.equal(f.values.has(key),false);assert.equal(f.values.get(archive),raw);assert.equal(f.values.get('guest-progress'),'keep');
+ assert.equal(d.save(pending()).status,'blocked');assert.equal(d.readArchive().raw,raw);
+ assert.equal(f.store().open('user-b').readArchive().status,'missing');
+ assert.equal(d.read().status,'missing');assert.equal(d.save(pending(2)).ok,true);assert.equal(d.readArchive().raw,raw);
+});
+test('quarantine refuses foreign scope, changed raw data, quota failure, and a different existing archive',()=>{
+ const f=fixture(),d=f.store().open(owner);d.read();d.save(pending());
+ const key=f.key(),archive=key+':quarantine',valid=f.values.get(key);
+ f.values.set(key,JSON.stringify({...JSON.parse(valid),ownerId:'other'}));d.read();assert.equal(d.quarantine().status,'blocked');assert.equal(f.values.has(archive),false);
+ f.values.set(key,'broken');d.read();f.values.set(key,'different');assert.equal(d.quarantine().status,'conflict');assert.equal(f.values.get(key),'different');
+ d.read();f.quota(true);assert.equal(d.quarantine().reason,'quota');assert.equal(f.values.get(key),'different');
+ f.quota(false);f.values.set(archive,'prior');assert.equal(d.quarantine().status,'archive_exists');assert.equal(f.values.get(archive),'prior');assert.equal(f.values.get(key),'different');
+ f.values.delete(archive);f.denyRemove(true);assert.equal(d.quarantine().status,'unavailable');assert.equal(f.values.get(archive),'different');assert.equal(f.values.get(key),'different');
+ f.denyRemove(false);assert.equal(d.quarantine().status,'archived');assert.equal(f.values.has(key),false);
+});

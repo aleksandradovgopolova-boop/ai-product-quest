@@ -174,3 +174,17 @@ test('failed restore recovery refuses a changed record and failed local removal'
  f.values.set(key,'broken again');await blocked.restore();
  assert.equal((await blocked.forgetFailedRestore()).ok,false);assert.equal(f.values.get(key),'broken again');assert.equal(f.calls.length,0);
 });
+
+test('expired remembered token with failed removal remains recoverable after storage recovers',async()=>{
+ for(const removal of ['throw','noop']){
+  const f=fixture(),key='buildworld.auth.refresh.v1.'+config.url,raw=JSON.stringify({v:1,owner:'old',refresh_token:'expired'});
+  let blocked=true;
+  const a=f.create({storage:{...f.storage,removeItem(k){if(blocked){if(removal==='throw')throw Error('denied');return}f.storage.removeItem(k)}}});
+  f.values.set(key,raw);f.respond(null,401);
+  assert.equal((await a.restore()).status,'error');assert.equal(a.canForgetRestore,true);assert.equal(f.values.get(key),raw);
+  blocked=false;assert.equal((await a.forgetFailedRestore()).ok,true);assert.equal(f.values.has(key),false);assert.equal(f.calls.length,1);
+ }
+ const f=fixture(),key='buildworld.auth.refresh.v1.'+config.url,a=f.create();
+ f.values.set(key,JSON.stringify({v:1,owner:'old',refresh_token:'expired'}));f.respond(null,401);
+ assert.equal((await a.restore()).status,'auth_required');assert.equal(a.canForgetRestore,false);assert.equal(f.values.has(key),false);
+});

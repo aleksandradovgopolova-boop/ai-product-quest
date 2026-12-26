@@ -210,3 +210,7 @@ Prior v0.30 CI 51931008633 passed 2024 browser assertions. Dedicated Supabase re
 ## Candidate update — v0.30.4 (2026-12-26)
 
 Added bilingual explicit recovery from a failed remembered sign-in. Test fixtures cover malformed record, offline refresh, newer-tab replacement, failed removal and untouched progress/drafts. Existing sign-in and browser suites still required; no live OAuth, real-device or hosted acceptance claimed. No database/hosting/access changes.
+
+## Candidate update — v0.30.5 (2026-12-26)
+
+Local npm run verify passed 248/248 tests, 108 regular release files, 31 registered assets and motion catalog. New targeted regressions cover exact raw archival, guest/owner isolation, foreign and changed records, full storage, failed removal, pre-existing archives, explicit bilingual confirmation, and a rejected remembered refresh token whose local removal fails. No live OAuth, actual archive download, real-device visual acceptance or cloud account end-to-end claim. Existing fractional atlas warning remains. No deployment.
