@@ -32,6 +32,9 @@ const blockers=Object.freeze({
  map:pair('Карта и навигация','Map and navigation'),
  duo:pair('Зои и Зеро','Zoe and Zero'),
  mission:pair('Задание в миссии','Mission activity'),
+ market:pair('Рынок и мини-игры','Market and mini-games'),
+ project:pair('Мой проект и артефакты','My project and artifacts'),
+ account:pair('Вход в аккаунт','Account sign-in'),
  controls:pair('Управление','Controls'),
  audio:pair('Звук или анимация','Sound or motion'),
  progress:pair('Сохранение прогресса','Saved progress'),
@@ -39,7 +42,7 @@ const blockers=Object.freeze({
  none:pair('Затруднений не было','Nothing got in the way')
 });
 export const PILOT_NOTE_LIMIT=1000;
-const validViews=new Set(['cover','prologue','world','duet','briefing','mission','receipt','codex','practice','project']);
+const validViews=new Set(['cover','prologue','world','duet','briefing','mission','receipt','codex','practice','project','market']);
 const validRating=value=>Number.isInteger(value)&&value>=1&&value<=5;
 const rating=value=>typeof value==='string'&&/^[1-5]$/.test(value)?Number(value):validRating(value)?value:null;
 const validBlocker=value=>typeof value==='string'&&Object.hasOwn(blockers,value);
@@ -75,7 +78,7 @@ export function pilotDiagnostics(context={}){
  return result;
 }
 const fieldNames=Object.freeze({
- version:pair('Версия','Version'),locale:pair('Язык','Language'),view:pair('Экран','Screen'),missionCount:pair('Всего миссий','Total missions'),completedCount:pair('Миссий завершено','Completed missions'),masteredCount:pair('Миссий повторено','Missions recalled'),reducedMotion:pair('Уменьшенная анимация','Reduced motion'),storageAvailable:pair('Локальное сохранение доступно','Local storage available'),soundEnabled:pair('Звук включён','Sound enabled')
+ version:pair('Версия','Version'),locale:pair('Язык','Language'),view:pair('Экран','Screen'),missionCount:pair('Всего миссий','Total missions'),completedCount:pair('Миссий завершено','Completed missions'),masteredCount:pair('Миссий повторено','Missions recalled'),reducedMotion:pair('Уменьшенная анимация','Reduced motion'),storageAvailable:pair('Гостевое сохранение без ошибок','Guest saving without errors'),soundEnabled:pair('Звук включён','Sound enabled')
 });
 const localeOf=locale=>locale==='ru'?'ru':'en';
 const flag=(value,lang)=>typeof value==='boolean'?(value?(lang==='ru'?'да':'yes'):(lang==='ru'?'нет':'no')):String(value);

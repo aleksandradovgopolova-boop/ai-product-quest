@@ -1,8 +1,8 @@
 # ZOE & ZERO — закрытый пилот / closed pilot
 
-## Действующий протокол — кандидат v0.30.8 (26 декабря 2026)
+## Действующий протокол — кандидат v0.30.9 (26 декабря 2026)
 
-**Статус: v0.30.8 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
+**Статус: v0.30.9 — технический кандидат, не развёрнут; ранее одобренная v0.30.2 — приватный стенд владельца.** История ниже описывает прежние сборки; её числа и старые инструкции не являются текущими критериями. До приглашений записать точный SHA и фактически развёрнутую версию.
 
 - Состав: 18 обязательных миссий, 6 глав, 54 решения, 180 XP, 18 заданий на повторение и 18 необязательных артефактов собственного проекта. Маршрут на 21 день включает три гибких дня; рынок и дополнительные мини-игры не дают XP. Учебные данные и симуляции не являются реальной аналитикой или запуском продукта.
 - Технический baseline v0.30.2: [CI 51938733556](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51938733556), 239 модульных тестов и 2072 браузерные проверки прошли. Для v0.30.5 — [CI 51953456891](https://github.com/aleksandradovgopolova-boop/ai-product-quest/actions/runs/51953456891): 248 тестов и 2072 браузерные проверки прошли. Для v0.30.6 — отдельная проверка CI.
@@ -228,3 +228,7 @@ The 21-day route now distinguishes completed missions awaiting recall from alrea
 ## Candidate update — v0.30.8 (2026-12-26)
 
 Two bounded first-session fixes: the canonical intro asset decoder shares one in-flight attempt and permits recovery on a later render or online event after failure, instead of keeping a rejected decode cached for the entire session. Dialogue and navigation remain independent of artwork; successful decoding is cached. The world progress indicator uses one automatically sized column per mission rather than the old 12-column layout; all 18 marks fit in one row. No new assets, dependencies, schema, authored IDs or XP changes. Existing intro unit suite and browser geometry harness extended. Actual CI evidence recorded in the draft PR; throttled real-device load, visual acceptance and OAuth remain separate gates.
+
+## Candidate update — v0.30.9 (2026-12-26)
+
+Pilot feedback now distinguishes Market/mini-games, project artifacts and account sign-in from other blockers. The existing opt-in screen allowlist recognizes Market. Reduced-motion diagnostics reflect OS or in-game preference; guest-save status reflects both persistence stores and is omitted in account mode (it cannot establish cloud health). No identifiers, additional diagnostic fields, telemetry, automatic upload, new dependencies, assets or save schema. Current brand used in the feedback filename. CI evidence is recorded in the draft PR; actual account/participant acceptance remains unverified.
