@@ -71,3 +71,21 @@ test('consent can be withdrawn and diagnostics are separately reversible',()=>{
  d=updatePilotFeedback(d,'consent',false);
  assert.equal(createPilotReport(d,context),null);
 });
+
+ test('current pilot surfaces can be reported in both locales without collecting account data',()=>{
+ const marketContext={...context,view:'market',storageAvailable:undefined,accountId:'private-account',accessToken:'private-token'};
+ assert.equal(pilotDiagnostics(marketContext).view,'market');
+ assert.equal(Object.hasOwn(pilotDiagnostics(marketContext),'storageAvailable'),false);
+ for(const [locale,expected] of [['ru',['Рынок и мини-игры','Мой проект и артефакты','Вход в аккаунт']],['en',['Market and mini-games','My project and artifacts','Account sign-in']]]){
+  const c={...marketContext,locale};
+  for(const [i,blocker] of ['market','project','account'].entries()){
+   const draft=fill({blocker,consent:true,includeContext:true});
+   const report=createPilotReport(draft,c);
+   assert.ok(report.includes(expected[i]));assert.match(report,/market/);
+   assert.doesNotMatch(report,/private-account|private-token|SECRET|secret@example/);
+   assert.ok(renderPilotFeedback({locale,draft,context:c}).includes('value="'+blocker+'" selected'));
+  }
+  const withoutContext=createPilotReport(fill({blocker:'account',consent:true}),c);
+  assert.doesNotMatch(withoutContext,/market|0\\.7\\.0/);
+ }
+});
