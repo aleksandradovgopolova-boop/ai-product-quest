@@ -3,7 +3,7 @@
 export const game=Object.freeze({
  id:'product-engineering',
  workingTitle:'ZOE & ZERO',
- version:'0.30.8',
+ version:'0.30.9',
  progressKey:'buildworld.first-playable.v1',
 });
 
