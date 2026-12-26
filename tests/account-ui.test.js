@@ -46,3 +46,15 @@ test('unreadable account draft export appears only on explicit availability',()=
   assert.match(renderAccount({...args,locale,cloudRecovery:true,busy:true}),/data-action="accountCloudBackup" disabled/);
  }
 });
+
+test('failed remembered sign-in has an explicit localized local-only recovery action',()=>{
+ for(const locale of ['ru','en']){
+  const args={locale,configured:true,phase:'restore-error'};
+  assert.doesNotMatch(renderAccount(args),/accountForgetRestore/);
+  const html=renderAccount({...args,canForgetRestore:true});
+  assert.match(html,/data-action="accountForgetRestore"\s*>/);
+  assert.match(html,locale==='ru'?/Серверная сессия не будет отозвана/:/server session will not be revoked/);
+  assert.match(renderAccount({...args,canForgetRestore:true,busy:true}),/data-action="accountForgetRestore" disabled/);
+  assert.doesNotMatch(renderAccount({...args,canForgetRestore:true,session:{user:{}}}),/accountForgetRestore/);
+ }
+});

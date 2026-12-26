@@ -96,3 +96,7 @@ Dedicated Supabase migration `registered_game_save` applied 2026-12-26 (migratio
 ## v0.30.3 — conflict adoption and pilot disclosure
 
 Explicit cloud adoption validates the freshly fetched owner/game, revision and decoded snapshot before clearing the pending draft; refuses stale revisions, wrong owner, invalid payloads or a changed local record. Reuses the existing attachment and compare-before-clear handle, without a second storage read. No server write during adoption; subsequent edits still use server CAS. Sign-in copy clarifies optional accounts, cloud-stored profile/progress/saved notes and voluntary feedback. No migration, schema, secret, new dependency, asset or hosting change. Real OAuth, unsupported-draft repair, account deletion/operator workflow and hosted acceptance remain open.
+
+## v0.30.4 — recovery from failed remembered sign-in
+
+A failed remembered-session restore can trap a player behind Retry when the local auth record is malformed or the refresh request fails. Explicit local-only recovery captures the exact failed record in memory and compare-before-removes only that auth key under the existing Web Lock. A newer tab's record is refused, removal is verified, no draft/progress key is touched, and no network request or server revocation is claimed. The player can retry or explicitly forget the remembered sign-in and start a new sign-in. See Supabase sign-out semantics: https://supabase.com/docs/guides/auth/signout. No live Auth or database changes.

@@ -66,7 +66,7 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
  const enabledProviders=Object.freeze(Array.isArray(config?.enabledProviders)?[...new Set(config.enabledProviders.filter(p=>OAUTH_PROVIDERS.has(p)))]:[...OAUTH_PROVIDERS]);
  const storageKey=settings?'buildworld.auth.refresh.v1.'+settings.url:'';
  const attemptKey=settings?'buildworld.auth.oauth.v1.'+settings.url:'';
- let current=null,pending=Promise.resolve(),restoreBlocked=false;
+ let current=null,pending=Promise.resolve(),restoreBlocked=false,failedRestoreRaw=null;
  const getSessionStorage=()=>typeof sessionStorage==='function'?sessionStorage():sessionStorage;
  const getLocation=()=>typeof location==='function'?location():location;
  const getHistory=()=>typeof history==='function'?history():history;
@@ -84,6 +84,7 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
  const sequential=fn=>{const op=pending.then(fn);pending=op.catch(()=>{});return op};
  const withLock=fn=>canRemember()?locks.request(storageKey,fn):fn();
  const readRecord=()=>storageRecord(getStorage().getItem(storageKey));
+ const canForgetRestore=()=>!current&&typeof failedRestoreRaw==='string'&&canRemember();
  const persist=s=>getStorage().setItem(storageKey,JSON.stringify({v:1,owner:s.owner,refresh_token:s.refresh}));
  function discardIfOwned(owner){try{if(owner&&readRecord()?.owner===owner)getStorage().removeItem(storageKey);return true}catch{return false}}
  async function request(path,{method='GET',body,token,headers={}}={}){
@@ -153,7 +154,7 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
  };
  async function adoptSession(value,remember){
    const next=parsedSession(value,now);if(!next)return fail('error');
-   current=next;restoreBlocked=false;
+   current=next;restoreBlocked=false;failedRestoreRaw=null;
    if(remember&&canRemember()){
     try{return await withLock(()=>{
      // Do not overwrite a session belonging to an unrelated existing tab.
@@ -164,7 +165,7 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
    return good(publicSession(),remember?{warning:'persistence_unavailable'}:{});
  }
  return {
-  configured,enabledProviders,get canRemember(){return canRemember()},get canOAuth(){return canOAuth()},session:publicSession,
+  configured,enabledProviders,get canRemember(){return canRemember()},get canOAuth(){return canOAuth()},get canForgetRestore(){return canForgetRestore()},session:publicSession,
   beginOAuth(provider,{remember=false}={}){return sequential(async()=>{
    if(!configured)return fail('not_configured');
    if(!OAUTH_PROVIDERS.has(provider)||current)return fail('invalid');
@@ -221,7 +222,29 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
   })},
   restore(){return sequential(async()=>{
    if(!configured)return fail('not_configured');if(current)return ensure();if(restoreBlocked||!canRemember())return good(null);
-   try{return await withLock(async()=>{const stored=readRecord();if(stored===undefined)return fail('error');if(!stored)return good(null);return rotate(stored.refresh_token,{owner:stored.owner})})}catch{return fail('error')}
+   failedRestoreRaw=null;
+   try{return await withLock(async()=>{
+    const raw=getStorage().getItem(storageKey),stored=storageRecord(raw);
+    if(stored===undefined){failedRestoreRaw=raw;return fail('error')}
+    if(!stored)return good(null);
+    const result=await rotate(stored.refresh_token,{owner:stored.owner});
+    if(!result.ok&&result.status!=='auth_required'&&!current)failedRestoreRaw=raw;
+    return result;
+   })}catch{return fail('error')}
+  })},
+  // Explicit local-only recovery after a failed restore. Never remove a
+  // newer tab's session, touch drafts, or claim server token revocation.
+  forgetFailedRestore(){return sequential(async()=>{
+   if(!canForgetRestore())return fail('invalid');
+   const observed=failedRestoreRaw;
+   try{return await locks.request(storageKey,()=>{
+    if(current||failedRestoreRaw!==observed)return fail('invalid');
+    const target=getStorage();
+    if(target.getItem(storageKey)!==observed){failedRestoreRaw=null;return fail('conflict')}
+    target.removeItem(storageKey);
+    if(target.getItem(storageKey)!==null)return fail('error');
+    failedRestoreRaw=null;restoreBlocked=true;return good();
+   })}catch{return fail('error')}
   })},
   signOut(){return sequential(async()=>{
    try{getSessionStorage().removeItem(attemptKey)}catch{}
