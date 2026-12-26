@@ -38,4 +38,10 @@ test('unreadable account draft export appears only on explicit availability',()=
  const args={locale:'en',configured:true,session:{user:{email:'me@example.com'}},phase:'error'};
  assert.doesNotMatch(renderAccount(args),/accountRawBackup/);
  assert.match(renderAccount({...args,recoveryRaw:true}),/data-action="accountRawBackup"/);
+ for(const locale of ['ru','en']){
+  assert.doesNotMatch(renderAccount({...args,locale}),/data-action="accountCloudBackup"/);
+  assert.match(renderAccount({...args,locale,cloudRecovery:true}),/data-action="accountCloudBackup"/);
+  assert.doesNotMatch(renderAccount({...args,locale,session:null,cloudRecovery:true}),/data-action="accountCloudBackup"/);
+  assert.match(renderAccount({...args,locale,cloudRecovery:true,busy:true}),/data-action="accountCloudBackup" disabled/);
+ }
 });
