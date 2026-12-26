@@ -1,179 +1,48 @@
-# AI Product Quest
+# ZOE & ZERO — hands-on simulation candidate
 
-Минималистичная образовательная игра-платформа про AI Product Engineering. MVP реализует только `Chapter 01` как вертикальный срез внутри целевой архитектуры:
+Current candidate v0.30.0: Replayable season finale with real learning and optional draft counts; move directly into personal product work. GitHub sign-in is enabled on Supabase, while Google waits for provider configuration. Optional chapter high-five exchanges with Zoe and Zero; explicit session-only unsaved project edits, protected account actions, and read-only export of unreadable owner-scoped account drafts. Task dispatcher practices contract-first parallel agent scheduling; My project exports an explicitly selected saved artifact as a bounded bilingual AI-agent work order with a separate reviewer and evidence criteria. Neither invokes an AI service or awards XP. Practice navigation is more compact. 21 suggested study days, 18 scored missions / 54 decisions, 6 chapters, 180 XP, 8 map locations. Day 1 offers an optional team drill and four Market scenarios; days 14 and 21 link to review and My project. Route is a recommendation, never a deadline or progress gate. Market uses the existing map marker and a new original environment plate at the destination. Optional Market sizing and Discovery interview challenges offer three decisions each, using fictional evidence and no XP. An optional authored Market profile persists in My project and is included in Markdown and Codex brief exports. The launch review agenda prompts evidence checks across 18 mission drafts; it does not assess or certify readiness. Production release drill and launch funnel lab require deterministic comparative evidence; fixture values are synthetic. Personal cloud save and account client added; dedicated Supabase migration applied and SQL isolation verified. Google/GitHub PKCE client and local pending-save recovery implemented; provider configuration, new game allowlist migration and live-user login remain unverified; current public/private preview is unchanged. See [ARCHITECTURE.md](ARCHITECTURE.md) for current scope and remaining gates. The notes below describe historical releases.
+Private, bilingual code-first browser prototype. Seven map locations with centralized Russian/English names. Three playable chapters: Greenhouse, Studio, Workshop. Nine missions (27 decisions), nine knowledge/artifact cards, independent recall, 90 XP. Includes interactive fictional cart prototypes, a readable training repository, and a local code lab that runs two fixed functions against four deterministic cases (no arbitrary code execution). Optional Hub briefing covers product team roles.
+Progress uses stable mission IDs in browser localStorage; v1, v0.2 and v0.3 completion, XP and mastery remain intact. No penalties for errors. RU/EN place names and learning phases share a single location registry. Zoe has authored step-specific dialogue; see UX-VOICE.md.
+No backend, account, team mode, real GitHub or AI-agent integration, payment, analytics, real experiments or production curriculum beyond these three chapters. Prototype decisions and quiz answers are client-side. Production target remains an AI-native modular monolith.
+## Verification
+Run `npm test` for transitions, bilingual question and map labels, chapter gating, migrations, XP and code-lab fixtures. Serve `dist/` over HTTP. Generated visual assets require final production art direction.
+## Story v0.5
+New users enter a five-beat cinematic prologue with an interactive fictional checkout clue before the map. Replay from the map without losing progress. Zoe and Zero form a duo; contextual hints are attributed to Zero. See NARRATIVE-BIBLE.md for story, art/motion, 21-day roadmap, and acceptance criteria. The full 21-day campaign and animation rig are not yet implemented.
+Zero v0.6.0: approved character with two legs, golden digital expressions; interactive body sprite with CSS screen transitions, optional character dialogue and gentle error context. No rewards or progress changes from pet interaction. The intro uses camera-POV illustrated keyframes with a short camera move; full skeletal animation and voiceover are future work.
+The optional interactive Base scene now has two independent sprite actors, four-frame walk cycles, four replayable story beats (arrival, headphone gag, high five, support), three cinematic interludes, and a cozy room background. Uses CSS and native JavaScript only, no added dependencies; all core progress stays intact. Sprite animations are short authored pose sequences, not a full skeletal rig.
+The opening begins with Zoe adjusting the camera, stepping back in a wider shot and greeting the player, followed by Zero's introduction and the checkout mystery. Keep one fixed room layout across new opening frames, use a closed blush-pink laptop on the desk and no keyboard in the opening shot. Replayable and skippable, both languages; no enforced wait.
 
-```text
-Platform → Season → Chapter → Scene
-```
+## Pilot candidate 0.7.0 — 25 December
+New visitors see the approved original cover illustration (asset restored from 0.5.1 source, not regenerated), then a skippable visual-novel-style intro with Enter/Space/Right to reveal/advance and Left to revisit. The first chapter remains accessible without watching the whole sequence. One immutable room plate and independently animated actor atlases replace the still-image crossfade. Returning visitors resume their existing local progress; no forced replay. Original sound cues and a quiet music loop are loaded after interaction, mute persists; they do not block navigation. Assets ship as WebP, not uncompressed PNGs (original PNGs retained in Git history). No global idle prefetch. Intro assets may be warmed after the cover decodes and are gated on readiness, with a cover fallback under slow/failing image requests. All visuals retain the original dimensions; WebP is lossy.
+Scope remains a **small closed pilot**, not the full 21-day course: nine missions, three chapters; remaining locations marked in development. Local-only browser progress, no remote account or cohort analytics. Site access is currently private; explicit pilot audience and access method must be confirmed before sharing. See RELEASE-ART-QA.md.
 
-Игра строится не как лендинг, LMS или SaaS-панель, а как интерфейс компьютерной системы, которая ведёт пользователя через расследование. Первый запуск начинается с пролога First Contact with ZERO, затем переходит в Chapter 01.
+## Pilot UX polish 0.7.1
+A shared matte visual system, with pink primary actions, gold focus, mint success and explicit readable feedback. The selected location and next mission lead the map panel; map controls sit outside the artwork. Mobile layouts keep answer choices and core actions ahead of optional conversation; all interactive content is bilingual. Dialogue has stable typography during reveal; keyboard focus is restored after rerender, dialogs are focus-trapped and background controls inert. The original room and cover remain unchanged; existing sprite choreography uses more consistent contact and distinct gesture frames. Optional feedback is deliberately local: Settings → Pilot feedback, copy or download by choice after explicit consent. Never sends anything automatically. See PILOT-TEST.md and UX-SYSTEM.md.
 
-## Stack
 
-- Next.js 16 / React 19 / TypeScript
-- Tailwind CSS 4
-- Motion (`motion/react`)
-- YAML + JSON Schema validation
-- Vinext runtime/build
-- Node test runner + Playwright
+## 0.8.0 — Observatory
+Fourth playable chapter: risk-based testing (unit, integration, E2E), reproducible bug and regression, release gate. Twelve missions, 36 decisions, 12 artifacts and 120 XP. The race simulator executes a fixed local sequence against two algorithms; it models stale responses for different addresses, not network timing or every possible race. Both variants must run before the learner can submit the lab decision. No arbitrary code, no backend. Older nine-mission saves unlock Observatory while retaining 90 XP and mastery; production and launch are still in development.
+Display brand is ZOE & ZERO (Зои и Зеро in RU). Stable game ID `product-engineering` lives separately in game-config.js; preserve the legacy progress key. Future DEX game should register its own content and progress key, not fork the platform or reuse this campaign state. No visible catalogue or DEX content yet.
 
-Backend, авторизация, платежи, AI-чат и внешняя база в MVP не используются.
+## 0.9.0 — Shared moments and My project
+Four chapter-specific duo dialogues unlock from actual campaign progress and remain in the Base album. Contextual Zero reactions and recovery-after-retry feedback never award XP; the chapter reward uses one short reveal on the earned transition, with reduced-motion support. Existing canonical artwork and pose sequences are reused, not regenerated. An optional tap-order planning puzzle appears in the decomposition artifact editor; it never blocks the campaign.
 
-## Run
+My project is an independent local notebook with one optional authored draft per completed mission, a saved product name, editing and explicit deletion, Markdown download and a count of saved artifacts. No fabricated research or automated AI generation. Notes survive the learning reset and a locale change; unsaved text is held only for the current session, while explicitly saved notes survive refresh. No backend or cross-device synchronization. Browser clearing removes local notes; export important work. Separate namespaced key leaves the existing game progress intact and prepares future games to keep distinct drafts.
 
-```bash
-npm install
-npm run dev
-```
+Sound: separate music/effects preferences under the master mute, lower music/effects mix, reward cue priority, lazy audio cache, pause when hidden, new generated note-save cue (1.2s WAV source, encoded 1.224s MP3). No added libraries. Technical audio decoding/level check completed; subjective headphone listening remains unverified.
 
-Локальный адрес: `http://localhost:3000/`.
+## 0.10.0 — Game shell
+- HUD replaces the website-style navigation: scene context, XP and one settings entry; game dock for Map, Codex, Practice and My project.
+- Settings available from title screen and prologue: RU/EN, master sound, independent music/effects and reduced motion. Existing progress and audio keys retained.
+- World art, map positions and character assets unchanged; quest panel, waypoint states and consistent matte frames emphasize the game loop.
 
-## Tests
+## 0.11.0 — Immersive scene mode
+- World is an illustrated game canvas with floating objective and XP; mission, route and dialogue occupy the lower scene ribbon rather than separate sidebar cards.
+- Mission and receipt use the room backdrop and transparent character staging, with one task surface.
+- Matte surfaces replace most outlines. The focus ring, selected waypoint and feedback states remain distinct.
+- Original artwork, coordinates, progress and settings keys are preserved. Narrow screens use vertically flowing scenes.
 
-Быстрые проверки:
-
-```bash
-npm run typecheck
-npm run lint
-npm test
-```
-
-Браузерный playthrough:
-
-```bash
-npm run test:e2e
-```
-
-Визуальные QA-снимки Chapter 01 при запущенном dev-сервере:
-
-```bash
-npm run qa:chapter01:screens
-```
-
-Полная foundation-проверка:
-
-```bash
-npm run test:foundation
-```
-
-## Route Contract
-
-- `/` — главная / продолжить кампанию;
-- `/journey` — карта сезона и глав;
-- `/play/[chapterId]` — запуск и прохождение главы;
-- `/codex` — Codex;
-- `/artifacts` — инженерные артефакты;
-- `/profile` — профиль AI Product Engineer.
-
-Legacy-маршруты `/episode`, `/museum`, `/competencies` не входят в контракт.
-
-## Sources Of Truth
-
-- `content/` — YAML-контент платформы, сезона, глав, сцен, Codex и артефактов;
-- `schemas/` — JSON Schema для контента и состояния;
-- `docs/` — продуктовые и архитектурные решения;
-- `docs/claude_handoff.md` — краткий handoff для продолжения работы с Claude;
-- `DESIGN.md` — обязательный визуальный контракт;
-- `REPOSITORY_RULES.md` — правила изменения репозитория.
-- `.ai/` и `.ai-ops.yaml` — установленный AI Ops Kit child-layer для workflow, gates, agents и runtime prompts.
-
-Не хранить игровой контент в TypeScript-массивах.
-
-## AI Ops Kit
-
-В проект установлен AI Ops Kit `3.7.3` из `aleksandradovgopolova-boop/ai-ops-kit`.
-
-Полезные проверки:
-
-```bash
-npm run ai:status
-npm run ai:validate
-```
-
-Управление установкой через parent installer:
-
-```bash
-python3 <path-to-ai-ops-kit>/installer/ai_ops.py doctor
-python3 <path-to-ai-ops-kit>/installer/ai_ops.py validate
-python3 <path-to-ai-ops-kit>/installer/ai_ops.py status
-```
-
-Codex prompts сгенерированы в `.ai/generated/codex/prompts/`. Глобальная установка в `$CODEX_HOME/prompts` не выполнялась, потому что `CODEX_HOME` в окружении не задан.
-
-Проектный AI Ops context живёт в `.ai/project/`:
-
-- `.ai/project/RepositoryProfile.yaml`;
-- `.ai/project/context/product/`;
-- `.ai/project/context/system/`;
-- `.ai/project/context/team/`;
-- `.ai/project/contracts/events.yaml`;
-- `.ai/project/quality-gates.yaml`.
-
-## Runtime Architecture
-
-- `app/` — маршруты приложения и CSS-зоны;
-- `src/domain/campaign/` — каноническая модель CampaignState, событий, сцен, Evidence и Hypothesis;
-- `src/application/` — orchestration services: запуск главы, выборы, persistence facade, content access;
-- `src/engines/` — deterministic simulation, projection engine, Codex rules, artifact generation;
-- `src/infrastructure/content/` — YAML loader + schema validation;
-- `src/infrastructure/save/` — один save key и миграции legacy-сохранений;
-- `src/platform/` — AppShell и платформенные views;
-- `src/features/chapter-01/` — временный вертикальный adapter Chapter 01, view, keyboard и sound adapters;
-- `tests/` — route contract, architecture boundaries, migrations, Golden Playthrough, deterministic simulation и browser E2E.
-
-## State Model
-
-История хранится как Event Log. `CampaignState`, Dashboard, Codex, профиль инженера и артефакты строятся как проекции событий.
-
-Канонический ключ сохранения:
-
-```text
-ai-product-quest-campaign-v1
-```
-
-Legacy-ключи мигрируются и удаляются:
-
-```text
-ai-product-quest-flow-v1
-ai-product-quest-mission-v2
-ai-product-quest-progress
-```
-
-## Adding Content
-
-До приёмки Chapter 01 Polish не добавлять Chapters 02-06.
-
-Для будущей главы нужно:
-
-1. Добавить YAML в `content/chapters/<chapter-id>/`.
-2. Подключить главу в `content/seasons/season-01.yml`.
-3. Обновить или добавить schemas, если меняется контракт.
-4. Добавить Golden Playthrough.
-5. Добавить browser E2E happy path.
-6. Проверить Codex unlocks, artifacts, migrations and deterministic simulation.
-7. Пройти `npm run test:foundation`.
-
-## Current Scope
-
-Реализовано:
-
-- Chapter 01: `Глава I: Создать`;
-- First Contact with ZERO: пролог `zero-boot` → `chapter-title` → `mission-handoff`;
-- bare-сцены с `advanceMode: any-input` для клавиши/тапа без кнопок;
-- AppShell и целевая карта маршрутов;
-- YAML content loader;
-- Event Log + Projection Engine;
-- migration path из старых save formats;
-- Codex и artifact projections;
-- architecture guardrails;
-- browser playthrough Chapter 01.
-
-Визуальные QA-снимки сохраняются в `.tmp/qa-screens/` и не входят в репозиторий.
-
-Не реализовано:
-
-- Chapters 02-06;
-- серверное сохранение;
-- редактор контента;
-- авторизация;
-- production analytics.
+## 0.12.0 — Field kit
+- Five tactile inventory slots, with illustrated objects instead of line glyphs. Map, Codex, Gear, Practice, and Project.
+- Zero's Pulse is an unfolding antenna projector for the current authored clue. Zoe's Remix is a cassette charm that opens the existing artifact editor; no additional XP, charges, or forced steps.
+- Original 2.5D sprite sheets with folded/deployed appearances, compressed WebP; no new persistent state. Both tools respect existing accessibility, localization, and progress.

@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {renderAccount} from '../dist/account-ui.js';
+test('MVP account sign-in UI exposes only Google and GitHub in both languages',()=>{
+ for(const locale of ['ru','en']){
+  const html=renderAccount({locale,configured:true,phase:'email',canOAuth:true,canRemember:true});
+  assert.match(html,/data-action="accountGoogle"/);assert.match(html,/data-action="accountGithub"/);
+  assert.doesNotMatch(html,/accountSend|accountVerify|account-email|account-code/);
+  assert.match(html,/data-account-field="remember"/);
+  const live=renderAccount({locale,configured:true,phase:'email',canOAuth:true,enabledProviders:['github']});
+  assert.doesNotMatch(live,/data-action="accountGoogle"/);
+  assert.match(live,/data-action="accountGithub"/);
+
+ }
+});
+test('unsupported browser has no ineffective sign-in controls',()=>{
+ const html=renderAccount({locale:'en',configured:true,canOAuth:false,phase:'email'});
+ assert.doesNotMatch(html,/accountGoogle|accountGithub/);
+ assert.match(html,/unavailable/);
+});
+test('expired account avoids profile mutation and offers keeping durable pending data',()=>{
+ const html=renderAccount({locale:'en',configured:true,session:{user:{email:'test@example.com'}},phase:'active',expired:true,dirty:true,durable:true});
+ assert.doesNotMatch(html,/accountProfile|accountSync/);assert.match(html,/accountLeavePending/);
+});
+
+test('unsaved editor changes block destructive or redirect actions but allow project return and backup',()=>{
+ for(const locale of ['ru','en']){
+  const signed=renderAccount({locale,configured:true,session:{user:{email:'me@example.com'}},phase:'active',unsavedEdits:true,dirty:true,durable:true,conflict:true,cloudChoice:true,discard:true});
+  for(const action of ['accountLogout','accountLeavePending','accountDiscardConfirm','accountUseCloudAsk','accountUseCloudConfirm'])assert.match(signed,new RegExp('data-action="'+action+'" disabled'));
+  assert.match(signed,/data-action="accountReturnProject"\s*>/);assert.match(signed,/data-action="storageBackup"\s*>/);
+  const guest=renderAccount({locale,configured:true,phase:'email',canOAuth:true,unsavedEdits:true});
+  assert.match(guest,/data-action="accountGoogle" disabled/);assert.match(guest,/data-action="accountGithub" disabled/);
+  const choose=renderAccount({locale,configured:true,phase:'choose',unsavedEdits:true});
+  assert.doesNotMatch(choose,/data-action="accountLogout" disabled/);
+ }
+});
+test('unreadable account draft export appears only on explicit availability',()=>{
+ const args={locale:'en',configured:true,session:{user:{email:'me@example.com'}},phase:'error'};
+ assert.doesNotMatch(renderAccount(args),/accountRawBackup/);
+ assert.match(renderAccount({...args,recoveryRaw:true}),/data-action="accountRawBackup"/);
+ for(const locale of ['ru','en']){
+  assert.doesNotMatch(renderAccount({...args,locale}),/data-action="accountCloudBackup"/);
+  assert.match(renderAccount({...args,locale,cloudRecovery:true}),/data-action="accountCloudBackup"/);
+  assert.doesNotMatch(renderAccount({...args,locale,session:null,cloudRecovery:true}),/data-action="accountCloudBackup"/);
+  assert.match(renderAccount({...args,locale,cloudRecovery:true,busy:true}),/data-action="accountCloudBackup" disabled/);
+ }
+});

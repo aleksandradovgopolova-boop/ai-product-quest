@@ -1,0 +1,37 @@
+/* New workspace uses the game's existing warm matte palette and clear hierarchy. */
+.project-page{max-width:920px;margin:0 auto;display:grid;gap:20px}
+.project-head,.project-item,.moment-card{background:var(--pilot-surface);border:1px solid var(--line);border-radius:16px;min-width:0}
+.project-head{padding:20px;display:grid;gap:12px}
+.project-head label,.project-editor label{font-weight:700;font-size:.9rem;color:var(--ink)}
+.project-name-row,.project-actions,.artifact-actions,.plan-options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.project-name-row input,.project-editor textarea{min-width:0;color:var(--ink);font:inherit;background:#211b2b;border:1px solid #786278;border-radius:10px;padding:12px;outline:none}
+.project-name-row input{flex:1;min-height:44px}
+.project-editor textarea{width:100%;resize:vertical;min-height:136px;line-height:1.5}
+.project-name-row input:focus,.project-editor textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.project-count{font-size:.9rem;color:var(--gold);font-weight:700;white-space:nowrap;align-self:center}
+.project-group h2,.moments-album h2{font-size:1.2rem;margin:0 0 12px}
+.project-list{display:grid;gap:10px}
+.project-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px}
+.project-item-icon{width:38px;height:38px;display:grid;place-items:center;background:#f0cc9220;color:var(--gold);border-radius:12px}
+.project-item-content{min-width:0}
+.project-item-content h3{margin:4px 0;font-size:1rem;overflow-wrap:anywhere}
+.project-item-content p{margin:0;color:var(--muted);line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.project-item-state{font-size:.8rem;color:var(--muted)}.project-item-state.saved{color:var(--mint)}
+.project-status,.project-error{margin:0;color:var(--mint);font-size:.9rem}.project-status:empty,.project-error:empty{display:none}.project-error{color:#ffb8b8}
+.project-editor{max-width:600px;display:grid;gap:14px}.project-editor p{margin:0;line-height:1.5}.project-prompt{padding:12px 14px;background:var(--pilot-raised);border-radius:10px}.project-prompt b{color:var(--violet)}
+.project-delete,.plan-game{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.plan-game h3{margin:0;font-size:1rem}.plan-order{display:grid;gap:6px}.plan-order span{color:var(--gold);font-size:.9rem}.plan-options .secondary{font-size:.86rem}
+.moment-card{overflow:hidden;text-align:left}.moment-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#1b1723}
+.moment-copy{padding:14px;display:grid;gap:8px}.moment-copy h3{font-size:1.15rem;margin:0}.moment-copy p{margin:0;line-height:1.45;font-size:.95rem;overflow-wrap:anywhere}.moment-copy p b{color:var(--violet);margin-right:3px}.moment-copy .moment-zero b{color:var(--gold)}
+.reward-receipt .rewardrow{opacity:.9}.reward-receipt[data-enter=true] .knowledge,.moment-card[data-enter=true]{animation:reward-arrive .32s ease-out both}
+@keyframes reward-arrive{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.moments-album{margin:24px auto;max-width:1100px}.moments-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.artifact-actions{margin-top:10px}.artifact-actions .secondary{max-width:100%;white-space:normal}
+.sound-preferences{display:grid;gap:8px}.sound-preferences [aria-pressed=true]{border-color:#f0cc9260}
+.duet-visuals:has(.duet-interlude){grid-template-columns:minmax(0,1fr)}.duet-visuals:has(.duet-interlude) .duet-stage{display:none}.duet-visuals:has(.duet-interlude) .duet-interlude{aspect-ratio:16/9}.duet-visuals:has(.duet-interlude) img{object-fit:contain}
+@media(max-width:720px){.project-head{padding:16px}.project-item{grid-template-columns:32px minmax(0,1fr);gap:10px}.project-item-icon{width:32px;height:32px}.project-item>button{grid-column:2;justify-self:start}.project-name-row input{flex-basis:150px}.header:not(.story-header) .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.nav button{white-space:normal;padding:6px 4px;font-size:.8rem;line-height:1.15}.project-editor .modalhead h2{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.reward-receipt[data-enter=true] .knowledge,.moment-card[data-enter=true]{animation:none}}
+.nomotion .reward-receipt[data-enter=true] .knowledge,.nomotion .moment-card[data-enter=true]{animation:none}
+/* High five is an actual animated actor beat; still artwork is used for chapter rewards. */
+.duet-visuals:has(.duet-beat-highfive) .duet-stage{display:block;min-height:0;aspect-ratio:16/9;height:auto}
+.duet-visuals:has(.duet-beat-highfive) .duet-interlude{display:none}

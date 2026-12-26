@@ -1,0 +1,93 @@
+/* Game frame: quiet controls; the illustrated world carries the atmosphere. */
+:root{--game-base:#191520;--game-frame:#302833;--game-edge:#685765;--game-amber:#f0ca87;--game-paper:#f8ebe0}
+body:not(.story-mode){background:var(--game-base);color:var(--game-paper)}
+body:not(.story-mode) #app{min-height:100dvh;padding-bottom:88px}
+body:not(.story-mode) .layout{max-width:1440px;padding:20px clamp(16px,3vw,46px) 24px}
+.game-hud:not(.story-header){height:58px;min-height:58px;display:flex;flex-wrap:nowrap;padding:0 clamp(16px,3vw,46px);background:#211b28;border-bottom:1px solid #65505c60}
+.hud-identity,.hud-right{display:flex;align-items:center;gap:16px;min-width:0}
+.game-hud .brand{font-size:16px;letter-spacing:-.025em;white-space:nowrap;gap:8px}
+.game-hud .brandmark{width:28px;height:28px;border-radius:8px;color:#302126;background:var(--game-amber);font-size:19px}
+.hud-context{font-size:13px;color:#cec0c5;border-left:1px solid #675663;padding-left:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-hud .xp{gap:5px;font-size:13px;letter-spacing:.02em}
+.xp-star{font-size:20px;color:var(--game-amber)}
+.game-hud .xp b{font-size:18px}
+.game-hud .hud-gear{width:44px;height:44px;background:transparent;border:1px solid #a48c9a45;border-radius:12px;font-size:20px;color:#e9d7c9}
+.game-hud .hud-gear:hover{background:#4a3848}
+.game-dock.nav{position:fixed;z-index:4;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(480px,calc(100% - 24px));padding:5px;gap:4px;border-radius:18px;border:1px solid #79636f;background:#28212e;box-shadow:0 4px 0 #100d16,0 8px 22px #100d1670}
+.game-dock .dock-item{position:relative;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;min-width:0;min-height:54px;padding:4px 7px;font-size:12px;color:#d0c2cb;line-height:1.15;white-space:normal;text-align:center;border:1px solid transparent;border-radius:12px;transition:background .15s,transform .15s}
+.game-dock .dock-icon{font-size:22px;line-height:1;font-weight:600;color:#d1bac8}
+.game-dock .dock-item.active{background:#51404a;border-color:#d4aa7580;color:#fff5e9}
+.game-dock .dock-item.active .dock-icon{color:var(--game-amber)}
+.game-dock .dock-item:active{transform:translateY(2px)}
+/* A single map-and-quest scene, with the art retaining its native 3:2 geometry. */
+body[data-view=world] .topline{margin-bottom:14px;align-items:center}
+body[data-view=world] .topline h1{font-size:clamp(23px,2.4vw,32px);line-height:1.15}
+body[data-view=world] .topline .sub{font-size:13px}
+body[data-view=world] .chapter{color:var(--game-amber)}
+.worldgrid{grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+.worldgrid .map{border:2px solid #77606c;border-radius:18px;box-shadow:0 4px 0 #100d16;isolation:isolate}
+.worldgrid .node-label{background:#28202eee;border-color:#a18b9240;box-shadow:0 2px 2px #120d19;font-size:12px;padding:5px 8px}
+.worldgrid .node-icon{border:2px solid #ab8b9860;background:#312934;box-shadow:0 3px 0 #1b151f}
+.worldgrid .node.open .node-icon,.worldgrid .node.open .node-label{color:#34252b;background:#f0ca87;border-color:#f6dda9}
+.worldgrid .node.open .node-icon{box-shadow:0 0 0 5px #f0ca8740,0 3px 0 #6c4b32}
+.worldgrid .node.done .node-icon{background:#b8ddce;color:#263b35;border-color:#dbf3e9}
+.worldgrid .node.selected .node-icon{outline:2px solid #fff2d9;outline-offset:4px}
+.worldgrid .maptools .pill{background:#2c2530;border-color:#695764;color:#e2cbd3;border-radius:9px}
+.worldgrid .maplegend span{background:transparent;color:#c7b9c4;border:0;padding-inline:3px}
+.worldgrid .side{gap:12px}
+.worldgrid .missioncard{background:#302732;border:1px solid #806374;border-top:3px solid #d0a374;border-radius:12px;padding:15px;gap:10px}
+.worldgrid .missionmeta{color:#e7bf88;font-weight:700;text-transform:none;font-size:12px;letter-spacing:.02em}
+.worldgrid .missioncard h2{font-size:21px;line-height:1.2}
+.worldgrid .route-item{border-radius:8px}
+.worldgrid .companion{background:#26212c;border:1px solid #6b5364;border-radius:12px;padding:12px}
+.companionname b{color:#ecc5d7;font-size:14px}
+.worldgrid .bubble,.worldgrid .zero-aside{background:#362b3b;border:1px solid #916c7933;border-radius:9px}
+.primary:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #9d6689}
+/* Quest, receipt and codex panels use the same restrained frame. */
+.exercise,.receipt,.tile,.missioncolumns .companion,.successgrid .companion{border-color:#6c5664;border-radius:13px}
+.exercise{border-top:3px solid #d0a374}
+.receipt{border-top:3px solid #d0a374}
+.option{border-radius:9px}
+.modalback{z-index:10}
+.modal:not(.project-editor):not(.pilot-modal){background:#2b2330;border:1px solid #8e7080;border-radius:16px;gap:13px;max-width:440px;padding:20px}
+.pref-group{display:grid;gap:7px;border:0;border-top:1px solid #8e708050;padding:9px 0 0;margin:0;min-width:0}
+.pref-group legend{padding:0 8px 0 0;font-size:13px;color:#e8c58f;font-weight:700}
+.pref-language{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pref-language button,.pref-toggle{background:#382e3e;color:#e9dce4;border:1px solid #8e708050;border-radius:9px;min-height:44px;padding:8px 12px;font-size:14px}
+.pref-language button[aria-pressed=true]{border-color:#ebbd86;background:#57404b;color:#fff2dd}
+.pref-toggle{display:flex;align-items:center;gap:8px;text-align:left}
+.pref-toggle>span:first-child{flex:1}
+.pref-state{font-size:12px;color:#e1cbd8}
+.pref-switch{width:34px;height:20px;flex:none;border:1px solid #a2869a;border-radius:20px;background:#211a2a;padding:2px}
+.pref-switch::before{content:"";display:block;width:14px;height:14px;border-radius:100%;background:#b7a4b0;transition:transform .15s}
+.pref-toggle[aria-pressed=true] .pref-switch{background:#654a3b;border-color:#edbf82}
+.pref-toggle[aria-pressed=true] .pref-switch::before{transform:translateX(14px);background:#f0ca87}
+.pref-group small{font-size:12px}
+.pref-service .secondary{width:100%}
+@media(max-width:1000px) and (min-width:721px){.worldgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ body:not(.story-mode) #app{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ body:not(.story-mode) .layout{padding:15px 12px 18px}
+ .game-hud:not(.story-header){display:flex;height:56px;min-height:56px;gap:6px;padding:0 12px}
+ .game-hud .brand{font-size:15px}.hud-context{display:none}.hud-right{gap:8px}
+ .game-hud .hud-gear{width:44px;height:44px}
+ .game-dock.nav{width:calc(100% - 20px);bottom:max(8px,env(safe-area-inset-bottom))}
+ .game-dock .dock-item{font-size:11px;padding-inline:3px}
+ .worldgrid{grid-template-columns:1fr;gap:10px}
+ .worldgrid .node-label{font-size:11px;padding:4px 5px}
+ body[data-view=world] .topline{align-items:flex-start}
+ .worldgrid .map{min-height:300px}
+ .missioncolumns .companion{position:relative;top:auto;min-height:0}
+ .modal:not(.project-editor):not(.pilot-modal){padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.game-dock .dock-item,.pref-switch::before{transition:none}}
+.nomotion .game-dock .dock-item,.nomotion .pref-switch::before{transition:none}
+
+.account-modal { display: grid; gap: 12px; }
+.account-modal label { font-size: .9rem; color: var(--muted, #c5bdcc); }
+.account-modal input:not([type=checkbox]) { width:100%; box-sizing:border-box; font:inherit; color:inherit; padding:12px; background:#272333; border:0; border-radius:10px; }
+.account-modal .account-remember { display:flex; align-items:center; gap:8px; }
+.account-modal .primary,.account-modal .secondary { width:100%; }
+.account-modal [data-cloud-status]:empty { display:none; }
+.cloud-indicator { padding:8px 14px; background:#392b39; color:#f5cee1; font-size:.85rem; }
+.cloud-indicator[hidden] { display:none; }
