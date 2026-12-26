@@ -17,7 +17,7 @@ function missionStatus({missions,state,day}){
  const mission=missions[dayIndex(day)];
  if(!mission)return {status:'missing'};
  const completed=state.completedIds.includes(mission.id);
- if(completed)return {mission,status:'done'};
+ if(completed)return {mission,status:state.masteredIds?.includes(mission.id)?'mastered':'done'};
  return {mission,status:missions.find(m=>!state.completedIds.includes(m.id))?.id===mission.id?'current':'locked'};
 }
 export function currentCourseWeek({missions,state}){
@@ -32,7 +32,7 @@ export function courseDayAction({missions,state,day}){
  const n=Number(day);
  if(flexDays[n])return {action:flexDays[n].action};
  const {mission,status}=missionStatus({missions,state,day:n});
- if(status==='done')return {action:'practiceCard',value:mission.id};
+ if(status==='done'||status==='mastered')return {action:'practiceCard',value:mission.id};
  if(status==='current')return {action:'start'};
  return null;
 }
@@ -42,12 +42,14 @@ export function renderCourseRoute({missions,state,week}){
  const days=dayNumbers.slice((activeWeek-1)*7,activeWeek*7);
  const statusLabels={
   current:t('Текущая миссия','Current mission'),
-  done:t('Повторить','Review'),
+  done:t('Повторить','Recall'),
+  mastered:t('Повторено','Recalled'),
   locked:t('Позже','Later'),
   missing:t('Пока недоступно','Not available yet'),
   flex:t('По желанию','Optional')
  };
- const count=missions.filter(m=>state.completedIds.includes(m.id)).length;
+ const completed=missions.filter(m=>state.completedIds.includes(m.id));
+ const count=completed.length,mastered=completed.filter(m=>state.masteredIds?.includes(m.id)).length;
  const renderDay=day=>{
   const flex=flexDays[day];
   const {mission,status}=flex?{status:'flex'}:missionStatus({missions,state,day});
@@ -56,5 +58,5 @@ export function renderCourseRoute({missions,state,week}){
   return `<li class="course-day-row"><button type="button" class="course-day" data-action="courseGo" data-value="${day}" data-state="${status}"${status==='current'?' aria-current="step"':''}${enabled?'':' disabled'}><span class="course-day-number">${t('День','Day')} ${day}</span><span class="course-day-copy">${esc(title)}</span><span class="course-day-status">${statusLabels[status]}</span></button>${day===1?`<button type="button" class="course-market-btn" data-action="courseMarket">${t('На Рынок','Visit the Market')}</button>`:''}</li>`;
  };
  const weekButtons=[1,2,3].map(n=>`<button type="button" class="course-week-btn" data-action="courseWeek" data-value="${n}" aria-pressed="${n===activeWeek}">${t('Неделя','Week')} ${n}</button>`).join('');
- return `<div class="modalback"><section class="modal course-modal" role="dialog" aria-modal="true" aria-labelledby="course-title"><h2 id="course-title">${t('Маршрут на 21 день','Your 21-day route')}</h2><p class="muted">${t('В своём темпе, без дедлайнов. Пройдено миссий','At your own pace, no deadlines. Missions completed')}: ${count}/${missions.length}</p><nav class="course-weeks" aria-label="${t('Недели маршрута','Course weeks')}">${weekButtons}</nav><ol class="course-days" aria-label="${t('Дни недели','Days of the week')}">${days.map(renderDay).join('')}</ol><p class="muted">${t('Команда, повторение и свой проект не блокируют следующие миссии.','Team, review and project sessions never block your next mission.')}</p><button type="button" class="secondary" data-action="dismiss">${t('Закрыть','Close')}</button></section></div>`;
+ return `<div class="modalback"><section class="modal course-modal" role="dialog" aria-modal="true" aria-labelledby="course-title"><h2 id="course-title">${t('Маршрут на 21 день','Your 21-day route')}</h2><p class="muted">${t('В своём темпе, без дедлайнов. Пройдено миссий','At your own pace, no deadlines. Missions completed')}: ${count}/${missions.length} · ${t('Повторено','Recalled')}: ${mastered}/${count}</p><nav class="course-weeks" aria-label="${t('Недели маршрута','Course weeks')}">${weekButtons}</nav><ol class="course-days" aria-label="${t('Дни недели','Days of the week')}">${days.map(renderDay).join('')}</ol><p class="muted">${t('Команда, повторение и свой проект не блокируют следующие миссии.','Team, review and project sessions never block your next mission.')}</p><button type="button" class="secondary" data-action="dismiss">${t('Закрыть','Close')}</button></section></div>`;
 }

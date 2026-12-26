@@ -62,3 +62,18 @@ test('route titles are escaped and absent missions have disabled rows',()=>{
  assert.match(html,/data-value="3" data-state="missing" disabled/);
  assert.equal(courseDayAction({missions:catalog,state:stateWith(0),day:3}),null);
 });
+
+test('route distinguishes completed lessons still due for recall from recalled lessons',()=>{
+ for(const locale of ['ru','en']){
+  const state={...stateWith(2,locale),masteredIds:[missions[0].id,missions[4].id]};
+  const before=JSON.stringify(state);
+  const html=renderCourseRoute({missions,state,week:1});
+  assert.match(html,/data-value="2" data-state="mastered"/);
+  assert.match(html,/data-value="3" data-state="done"/);
+  assert.match(html,/data-value="6" data-state="locked" disabled/);
+  assert.ok(html.includes(locale==='ru'?'Повторено: 1/2':'Recalled: 1/2'));
+  assert.deepEqual(courseDayAction({missions,state,day:2}),{action:'practiceCard',value:missions[0].id});
+  assert.deepEqual(courseDayAction({missions,state,day:3}),{action:'practiceCard',value:missions[1].id});
+  assert.equal(JSON.stringify(state),before);
+ }
+});
