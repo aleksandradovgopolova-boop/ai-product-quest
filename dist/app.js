@@ -303,10 +303,13 @@ async function accountAction(action){if(accountBusy)return;if(accountPhase!=='ch
  if(action==='accountUseCloudAsk'&&accountActive&&cloud.status==='conflict'){accountCloudChoice=true;return}
  if(action==='accountUseCloudCancel'){accountCloudChoice=false;return}
  if(action==='accountUseCloudConfirm'&&accountActive&&accountCloudChoice&&cloud.status==='conflict'){
+  const owner=account.session()?.user.id;
+  if(!owner||owner!==accountOwner?.user.id){accountMessage=L('Сессия изменилась. Скачай копию и войди снова.','The session changed. Download a backup and sign in again.');return}
   const r=await account.getGameSave(game.id);
-  if(!r.ok||!r.data||!validateSnapshot(r.data)){accountMessage=L('Не удалось проверить облачную версию. Локальная копия сохранена.','Could not validate the cloud version. Your local copy is preserved.');return}
-  if(!cloud.discardPending()){accountMessage=L('Данные изменились в другой вкладке или ещё сохраняются. Скачай копию и обнови страницу.','Data changed in another tab or is still saving. Download a backup and reload.');return}
-  const snap=attachAccount(r.data);if(snap){activate(snap);accountCloudChoice=false;accountMessage=L('Облачная версия восстановлена.','Cloud version restored.')}return
+  if(!r.ok||account.session()?.user.id!==owner||accountOwner?.user.id!==owner){accountMessage=L('Не удалось проверить облачную версию. Локальная копия сохранена.','Could not validate the cloud version. Your local copy is preserved.');return}
+  const snap=cloud.adoptRemote(r.data,owner);
+  if(!snap){accountMessage=L('Не удалось безопасно заменить копию. Данные сохранены; скачай резервную копию и обнови страницу.','Could not safely replace the copy. Your data is preserved; download a backup and reload.');return}
+  activate(snap);accountCloudChoice=false;accountMessage=L('Облачная версия восстановлена.','Cloud version restored.');return
  }
  if(action==='accountDiscardAsk'){accountDiscard=true;return}if(action==='accountDiscardCancel'){accountDiscard=false;return}
  if(['accountLogout','accountDiscardAsk','accountDiscardConfirm','accountLeavePending'].includes(action)){
