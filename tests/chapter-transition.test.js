@@ -39,9 +39,10 @@ test('handoff renders one immediate, non-gated continue action with localized ch
  const ids=missions.map(m=>m.id),project={notes:{[ids[0]]:'Draft','market.profile':'Optional','archived.id':'Old'}};
  assert.equal(renderSeasonFinale({missions,state:{completedIds:ids.slice(1)},project}),'');
  for(const locale of ['ru','en']){
-  const finale=renderSeasonFinale({missions,state:{completedIds:ids},project,locale});
+  const finale=renderSeasonFinale({missions,state:{completedIds:ids,masteredIds:[ids[0],ids[1],ids[1],'retired.id']},project,locale});
   assert.match(finale,/data-action="finaleProject"/);assert.match(finale,/<strong>1\/18<\/strong>/);
-  assert.match(finale,/<strong>18\/18<\/strong>/);assert.doesNotMatch(finale,/XP/);
+  assert.match(finale,/<strong>18\/18<\/strong>/);assert.match(finale,/<strong>2\/18<\/strong>/);assert.match(finale,/data-action="practice"/);
+  const allRecalled=renderSeasonFinale({missions,state:{completedIds:ids,masteredIds:ids},project,locale});assert.doesNotMatch(allRecalled,/data-action="practice"/);assert.doesNotMatch(finale,/XP/);
  }
 });
 
