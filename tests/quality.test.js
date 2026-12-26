@@ -1,5 +1,6 @@
 import {runCandidate} from '../dist/code-lab.js';
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {raceScenarios,simulateRace,runRaceSuite,qualityLabReady} from '../dist/quality-lab.js';
 import {KEY,initial,missions,load,start,submit,advance,activeMission,finished} from '../dist/model.js';
@@ -45,5 +46,6 @@ test('quality locked until the original nine missions complete; mission receipt 
 test('working title is not the persistent game identity; existing namespace preserved',()=>{
  assert.equal(game.id,'product-engineering');
  assert.equal(KEY,'buildworld.first-playable.v1');
- assert.equal(game.version,'0.30.1');
+ assert.match(game.version,/^\d+\.\d+\.\d+$/);
+ assert.equal(game.version,JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version);
 });
