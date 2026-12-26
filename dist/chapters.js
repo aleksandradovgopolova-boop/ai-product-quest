@@ -11,7 +11,7 @@ export const chapters=[
 export const chapterFor=m=>chapters.find(c=>m?.id.startsWith(c.prefix));
 export const chapterMissions=(missions,c)=>missions.filter(m=>m.id.startsWith(c.prefix));
 export const chapterStatus=(missions,s,id)=>{
- const c=chapters.find(c=>c.id===id);if(!c)return id==='hub'?'done':'locked';
+ const c=chapters.find(c=>c.id===id);if(!c)return id==='hub'?'done':id==='market'?'open':'locked';
  const group=chapterMissions(missions,c);
  if(group.length&&group.every(m=>s.completedIds.includes(m.id)))return 'done';
  return chapters.slice(0,chapters.indexOf(c)).every(prev=>chapterMissions(missions,prev).every(m=>s.completedIds.includes(m.id)))?'open':'locked';

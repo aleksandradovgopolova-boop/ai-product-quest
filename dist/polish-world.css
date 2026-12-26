@@ -63,3 +63,38 @@
 @media(prefers-reduced-motion:reduce){.worldgrid .node-icon{transition:none}.worldgrid .node:hover .node-icon,.world-ribbon .portrait .zero-pet:hover{transform:none}}
 .nomotion .worldgrid .node-icon{transition:none}
 .nomotion .worldgrid .node:hover .node-icon,.nomotion .world-ribbon .portrait .zero-pet:hover{transform:none}
+
+/* The course route is an optional field journal, not a replacement for the map. */
+.world-objective .course-open{pointer-events:auto;background:transparent;border:0;min-height:32px;color:#f6dbab;padding:3px 0;font:inherit;font-weight:700;text-shadow:inherit;cursor:pointer;white-space:nowrap}
+.world-objective .course-open:hover{color:#fff1d0;text-decoration:underline}
+.worldgrid .node[data-value=market].open .node-icon{animation:none;background:#d8ccac;box-shadow:0 4px 0 #635543}
+.worldgrid .node[data-value=market].open .node-label{background:#27222f;color:#f6e4ca}
+.course-modal{width:min(570px,calc(100vw - 30px));max-height:min(90dvh,760px);overflow:auto;padding:22px;display:grid;gap:12px}
+.course-modal h2,.course-modal p{margin:0}
+.course-weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.course-week-btn,.course-market-btn{min-height:44px;border:0;background:#3a3043;color:#f3e4db;padding:8px;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}
+.course-week-btn[aria-pressed=true]{background:#e6c48d;color:#29212f}
+.course-days{padding:0;margin:0;display:grid;gap:5px;list-style:none}
+.course-day-row{display:flex;gap:5px;align-items:stretch}
+.course-day{display:grid;grid-template-columns:57px minmax(0,1fr) auto;gap:8px;align-items:center;flex:1;min-width:0;min-height:48px;text-align:left;background:#322a3b;color:#f6eee7;border:0;border-radius:9px;padding:8px 10px;font:inherit;cursor:pointer}
+.course-day-number,.course-day-status{font-size:11px;color:#c9b9c9}
+.course-day-copy{font-weight:650;overflow-wrap:anywhere}
+.course-day[data-state=current]{background:#554337;color:#ffe4b3}
+.course-day[data-state=current] .course-day-status{color:#ffdfa0}
+.course-day[data-state=done] .course-day-status{color:#b6dec9}
+.course-day:disabled{opacity:.64;cursor:default}
+.course-market-btn{font-size:12px;max-width:120px}
+.market-scene{max-width:800px;margin:0 auto;display:grid;gap:16px}
+.market-stall,.team-drill{display:grid;gap:12px;padding:clamp(16px,3vw,25px);background:#30283a;border-radius:16px}
+.market-stall p,.market-stall h2,.market-stall h3,.team-drill p,.team-drill h2,.team-drill h3{margin:0}
+.market-options{display:grid;gap:8px}
+.market-option{min-height:48px;text-align:left;white-space:normal}
+.market-option[aria-pressed=true]{background:#514039;color:#ffe3aa}
+.market-feedback p+p{margin-top:8px}
+.market-stall>.primary,.team-drill>.primary{justify-self:end}
+.market-guide{padding:16px}
+.market-guide summary{cursor:pointer;color:#eacd9f;font-weight:650}
+.market-guide dt{margin-top:12px}
+.market-guide dd{margin:4px 0;color:#d7c9d5}
+.market-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:540px){.course-modal{padding:16px;gap:9px}.course-day{grid-template-columns:43px minmax(0,1fr);gap:3px 8px}.course-day-status{grid-column:2}.course-market-btn{max-width:84px}.market-stall>.primary,.team-drill>.primary{justify-self:stretch}}

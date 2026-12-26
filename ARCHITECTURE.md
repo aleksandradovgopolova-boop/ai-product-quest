@@ -44,3 +44,7 @@ Google/GitHub OAuth PKCE, durable pending drafts, explicit conflict recovery and
 
 ### Interactive lab contract (v0.24 candidate)
 Production and launch have two comparative local simulations, gated by canonical reproducible reports. They run no external code, infrastructure, network or telemetry; course IDs, XP and saved schema are unchanged. Simulation evidence is transient, regenerate after navigation/reload before submitting an unanswered decision. Historical accepted answers remain valid. Local learner scores are not server attestations.
+
+## v0.25.0 — course projection and optional scenes
+
+The route is a read-only projection of ordered missions, stable completion IDs and locale. Days 1, 14 and 21 are optional navigation to team/market, review and project. Market is an independently open map location, not a chapter or a scored mission. Team and Market exercise state lives only in the current browser session and resets when switching account or resetting the game. The game view allowlist includes market; saved campaign progress, XP, cloud schema and authored mission IDs are unchanged. No dependencies or assets added. Existing map artwork is reused with a temporary Market marker; dedicated environment art and browser visual acceptance are separate gates.

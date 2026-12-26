@@ -8,7 +8,7 @@ import {isSimulation,simulationReady} from './simulation-evidence.js';
 export {missions};
 export const KEY=game.progressKey;
 export const SAVE_VERSION=3;
-const views=['world','mission','receipt','codex','practice','briefing','prologue','duet','cover','project'];
+const views=['world','mission','receipt','codex','practice','briefing','prologue','duet','cover','project','market'];
 const record=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const id=x=>typeof x==='string'&&x.length>0;
 const nn=x=>Number.isSafeInteger(x)&&x>=0;
