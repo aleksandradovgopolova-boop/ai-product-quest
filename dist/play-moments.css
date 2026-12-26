@@ -20,3 +20,6 @@
 @media(max-height:550px){.chapter-scene{height:100px}.chapter-transition{gap:8px;padding:14px}.chapter-transition-lines{gap:6px}}
 @media(prefers-reduced-motion:reduce){.companion[data-reaction] .duo>img,.companion[data-reaction] .zero-pet,.chapter-scene{animation:none!important}}
 .nomotion .companion[data-reaction] .duo>img,.nomotion .companion[data-reaction] .zero-pet,.nomotion .chapter-scene{animation:none!important}
+.season-finale-progress{padding:10px 0;color:#f4d69f;font-size:15px}
+.season-finale-next{margin:0;line-height:1.45}
+.season-finale .primary,.season-finale .secondary{justify-self:stretch;min-height:44px}

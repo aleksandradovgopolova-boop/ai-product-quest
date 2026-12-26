@@ -7,6 +7,10 @@ test('MVP account sign-in UI exposes only Google and GitHub in both languages',(
   assert.match(html,/data-action="accountGoogle"/);assert.match(html,/data-action="accountGithub"/);
   assert.doesNotMatch(html,/accountSend|accountVerify|account-email|account-code/);
   assert.match(html,/data-account-field="remember"/);
+  const live=renderAccount({locale,configured:true,phase:'email',canOAuth:true,enabledProviders:['github']});
+  assert.doesNotMatch(live,/data-action="accountGoogle"/);
+  assert.match(live,/data-action="accountGithub"/);
+
  }
 });
 test('unsupported browser has no ineffective sign-in controls',()=>{

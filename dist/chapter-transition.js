@@ -63,6 +63,6 @@ export function renderChapterTransition({chapterId,locale='ru',celebrated=false}
    <p class="chapter-transition-line zero"><b>${t?'Zero':'Зеро'}</b><span>${escapeHtml(lines.zero[lang])}</span></p>
   </div>
   ${bonus?'':`<button type="button" class="secondary" data-action="chapterCelebrate">${t?'High five!':'Дай пять!'}</button>`}
-  <button type="button" class="primary" data-action="chapterContinue">${beat.nextChapter?(t?'Continue':'Продолжить'):(t?'Back to map':'На карту')}</button>
+  <button type="button" class="primary" data-action="chapterContinue">${beat.nextChapter?(t?'Continue':'Продолжить'):(t?'Finale':'Финал')}</button>
  </section>`;
 }

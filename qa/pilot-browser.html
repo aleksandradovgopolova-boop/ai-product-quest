@@ -68,6 +68,12 @@ runButton.onclick=async()=>{
     click('simulationVariant',first);click('simulationRun');check(d.querySelector('[data-action=submit]').disabled,w+' '+locale+' '+id+' gated after one run');click('simulationVariant',second);click('simulationRun');fit(id+' results');
     check(!d.querySelector('[data-action=submit]').disabled,w+' '+locale+' '+id+' two runs unlock answer');click('submit');check(!!d.querySelector('.feedback.good'),w+' '+locale+' '+id+' accepted');check(JSON.parse(localStorage.getItem(KEY)).xp===index*10,w+' '+locale+' '+id+' no extra XP');
    }
+   // A single mobile RU and desktop EN smoke for the new final interaction.
+   if((w===360&&locale==='ru')||(w===1280&&locale==='en')){
+    const final={...initial(),locale,nomotion:true,storySeen:true,view:'world',started:false,earned:missions.map(m=>({missionId:m.id,xp:m.xp,mastered:false})),activeMissionId:null,questionId:null,answeredQuestionIds:[]};
+    localStorage.setItem(KEY,JSON.stringify(final));const finalLoad=new Promise(r=>frame.onload=r);frame.src='index.html?finale='+w+'-'+locale;await finalLoad;d=frame.contentDocument;win=frame.contentWindow;
+    click('location','launch');click('finaleOpen');fit('season finale');const xp=JSON.parse(localStorage.getItem(KEY)).xp;click('finaleProject');check(!!d.querySelector('.project-page')&&JSON.parse(localStorage.getItem(KEY)).xp===xp,w+' '+locale+' finale opens own project with unchanged XP');
+   }
    const nav=win.performance.getEntriesByType('navigation')[0];if(nav)log('INFO local navigation '+Math.round(nav.domContentLoadedEventEnd)+' ms (not throttled)');
   }
  }

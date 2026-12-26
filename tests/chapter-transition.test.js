@@ -1,3 +1,5 @@
+import {renderSeasonFinale} from '../dist/season-finale.js';
+import {missions} from '../dist/missions.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chapters} from '../dist/chapters.js';
@@ -31,9 +33,16 @@ test('handoff renders one immediate, non-gated continue action with localized ch
   assert.doesNotMatch(html,/\bdisabled\b|localStorage|setTimeout|\bXP\b/);
   assert.match(html,locale==='ru'?/<b>Зои<\/b>.*<span>/s:/<b>Zoe<\/b>.*<span>/s);
   assert.match(html,locale==='ru'?/<b>Зеро<\/b>.*<span>/s:/<b>Zero<\/b>.*<span>/s);
-  if(chapter.id==='launch')assert.ok(html.includes(locale==='ru'?'На карту':'Back to map'));
+  if(chapter.id==='launch')assert.ok(html.includes(locale==='ru'?'Финал':'Finale'));
  }
  assert.equal(renderChapterTransition({chapterId:'hub',locale:'ru'}),'');
+ const ids=missions.map(m=>m.id),project={notes:{[ids[0]]:'Draft','market.profile':'Optional','archived.id':'Old'}};
+ assert.equal(renderSeasonFinale({missions,state:{completedIds:ids.slice(1)},project}),'');
+ for(const locale of ['ru','en']){
+  const finale=renderSeasonFinale({missions,state:{completedIds:ids},project,locale});
+  assert.match(finale,/data-action="finaleProject"/);assert.match(finale,/<strong>1\/18<\/strong>/);
+  assert.match(finale,/<strong>18\/18<\/strong>/);assert.doesNotMatch(finale,/XP/);
+ }
 });
 
 

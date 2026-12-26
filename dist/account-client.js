@@ -63,6 +63,7 @@ function rowOf(data){
 
 export function createAccountClient({config=accountConfig,fetchImpl=globalThis.fetch?.bind(globalThis),storage=()=>globalThis.localStorage,locks=globalThis.navigator?.locks,now=()=>Date.now(),idFactory=()=>globalThis.crypto.randomUUID(),sessionStorage=()=>globalThis.sessionStorage,location=()=>globalThis.location,history=()=>globalThis.history,crypto=globalThis.crypto}={}){
  const settings=configOf(config),configured=!!settings&&typeof fetchImpl==='function';
+ const enabledProviders=Object.freeze(Array.isArray(config?.enabledProviders)?[...new Set(config.enabledProviders.filter(p=>OAUTH_PROVIDERS.has(p)))]:[...OAUTH_PROVIDERS]);
  const storageKey=settings?'buildworld.auth.refresh.v1.'+settings.url:'';
  const attemptKey=settings?'buildworld.auth.oauth.v1.'+settings.url:'';
  let current=null,pending=Promise.resolve(),restoreBlocked=false;
@@ -163,10 +164,11 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
    return good(publicSession(),remember?{warning:'persistence_unavailable'}:{});
  }
  return {
-  configured,get canRemember(){return canRemember()},get canOAuth(){return canOAuth()},session:publicSession,
+  configured,enabledProviders,get canRemember(){return canRemember()},get canOAuth(){return canOAuth()},session:publicSession,
   beginOAuth(provider,{remember=false}={}){return sequential(async()=>{
    if(!configured)return fail('not_configured');
    if(!OAUTH_PROVIDERS.has(provider)||current)return fail('invalid');
+   if(!enabledProviders.includes(provider))return fail('oauth_unavailable');
    if(!canOAuth())return fail('oauth_unavailable');
    try{
     const page=pageUrl(getLocation());
