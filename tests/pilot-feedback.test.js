@@ -72,7 +72,7 @@ test('consent can be withdrawn and diagnostics are separately reversible',()=>{
  assert.equal(createPilotReport(d,context),null);
 });
 
- test('current pilot surfaces can be reported in both locales without collecting account data',()=>{
+test('current pilot surfaces can be reported in both locales without collecting account data',()=>{
  const marketContext={...context,view:'market',storageAvailable:undefined,accountId:'private-account',accessToken:'private-token'};
  assert.equal(pilotDiagnostics(marketContext).view,'market');
  assert.equal(Object.hasOwn(pilotDiagnostics(marketContext),'storageAvailable'),false);
@@ -86,6 +86,6 @@ test('consent can be withdrawn and diagnostics are separately reversible',()=>{
    assert.ok(renderPilotFeedback({locale,draft,context:c}).includes('value="'+blocker+'" selected'));
   }
   const withoutContext=createPilotReport(fill({blocker:'account',consent:true}),c);
-  assert.doesNotMatch(withoutContext,/market|0\\.7\\.0/);
+  assert.ok(!withoutContext.includes('market')&&!withoutContext.includes('0.7.0'));
  }
 });
