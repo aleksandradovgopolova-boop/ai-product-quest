@@ -228,7 +228,13 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
     if(stored===undefined){failedRestoreRaw=raw;return fail('error')}
     if(!stored)return good(null);
     const result=await rotate(stored.refresh_token,{owner:stored.owner});
-    if(!result.ok&&result.status!=='auth_required'&&!current)failedRestoreRaw=raw;
+    if(!result.ok&&!current){
+     const retained=getStorage().getItem(storageKey);
+     if(retained===raw)failedRestoreRaw=raw;
+     // Rejected/expired token does not mean local removal succeeded.
+     // Keep recovery UI reachable; never forget a different tab's record.
+     if(result.status==='auth_required'&&retained!==null)return fail('error');
+    }
     return result;
    })}catch{return fail('error')}
   })},

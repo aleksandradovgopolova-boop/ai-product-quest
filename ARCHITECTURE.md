@@ -100,3 +100,9 @@ Explicit cloud adoption validates the freshly fetched owner/game, revision and d
 ## v0.30.4 — recovery from failed remembered sign-in
 
 A failed remembered-session restore can trap a player behind Retry when the local auth record is malformed or the refresh request fails. Explicit local-only recovery captures the exact failed record in memory and compare-before-removes only that auth key under the existing Web Lock. A newer tab's record is refused, removal is verified, no draft/progress key is touched, and no network request or server revocation is claimed. The player can retry or explicitly forget the remembered sign-in and start a new sign-in. See Supabase sign-out semantics: https://supabase.com/docs/guides/auth/signout. No live Auth or database changes.
+
+## v0.30.5 — explicit archive of unreadable pending account drafts
+
+A verified same-owner, same-game cloud snapshot and an observed unreadable local draft are both required before offering a two-step archive action. The action re-fetches the cloud snapshot and compares the exact observed raw pending value. An owner/game/backend-scoped archive slot preserves the original bytes before removing the pending slot; no existing different archive is overwritten. Quota, denied removal, or observed concurrent changes stop recovery. The archived copy remains downloadable in the account dialog. The pending handle stays blocked until explicit Retry reattaches; no automatic cloud save, retry or guest import during quarantine. An existing different archive requires support/manual resolution; localStorage cannot provide cross-tab transactional CAS and a download is recommended before recovery. No DB schema or credential changes.
+
+Remembered authentication: an expired-token rejection is not synonymous with successful removal of the old local record. A retained observed record keeps the recovery UI reachable; a different record is never offered for deletion.
