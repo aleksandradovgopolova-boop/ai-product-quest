@@ -149,3 +149,28 @@ test('OAuth attempt cannot survive OTP sign in; callback failure to remove verif
  const unclean=o.create({history:{replaceState(){throw new Error('blocked')}}});
  assert.equal((await unclean.completeOAuth()).status,'oauth_unavailable');assert.equal(f.calls.length,1);
 });
+
+test('explicit recovery removes only the failed remembered sign-in, including corrupt storage, without a network request',async()=>{
+ for(const corrupt of [true,false]){
+  const f=fixture(),key='buildworld.auth.refresh.v1.'+config.url;
+  f.values.set(key,corrupt?'broken':JSON.stringify({v:1,owner:'old',refresh_token:'test-refresh'}));
+  f.values.set('guest-progress','keep');f.values.set('account-draft','keep');
+  const a=f.create();
+  assert.equal(a.canForgetRestore,false);assert.equal((await a.forgetFailedRestore()).status,'invalid');
+  if(!corrupt)f.handlers.push(()=>{throw Error('offline')});
+  assert.equal((await a.restore()).ok,false);assert.equal(a.canForgetRestore,true);
+  const calls=f.calls.length;
+  assert.equal((await a.forgetFailedRestore()).ok,true);assert.equal(f.calls.length,calls);
+  assert.equal(f.values.has(key),false);assert.equal(f.values.get('guest-progress'),'keep');assert.equal(f.values.get('account-draft'),'keep');
+  assert.equal(a.canForgetRestore,false);assert.equal(a.session(),null);assert.equal((await a.restore()).data,null);
+ }
+});
+test('failed restore recovery refuses a changed record and failed local removal',async()=>{
+ const f=fixture(),key='buildworld.auth.refresh.v1.'+config.url,a=f.create();
+ f.values.set(key,'broken');assert.equal((await a.restore()).ok,false);
+ f.values.set(key,JSON.stringify({v:1,owner:'new',refresh_token:'new-test'}));
+ assert.equal((await a.forgetFailedRestore()).status,'conflict');assert.ok(f.values.has(key));assert.equal(a.canForgetRestore,false);
+ const blocked=f.create({storage:{...f.storage,removeItem(){}}});
+ f.values.set(key,'broken again');await blocked.restore();
+ assert.equal((await blocked.forgetFailedRestore()).ok,false);assert.equal(f.values.get(key),'broken again');assert.equal(f.calls.length,0);
+});
