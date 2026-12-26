@@ -132,3 +132,12 @@ test('actual campaign/project validators accept current snapshots and preserve b
  assert.equal(d.save(value).status,'saved');
  assert.deepEqual(store.open(owner).read().value,value);
 });
+
+test('pending account snapshots retain optional market artifact under existing owner and revision',async()=>{
+ const {setNote}=await import('../dist/project.js');
+ const f=fixture(),store=f.store({validate:s=>validateCampaignRecord(s.campaign)&&validateProjectRecord(s.project)}),d=store.open(owner);
+ const value={baseRevision:0,campaign:initial(),project:setNote(initialProject(),[],'market.profile','Market hypothesis')};
+ d.read();assert.equal(d.save(value).ok,true);
+ assert.deepEqual(store.open(owner).read().value,value);
+ assert.notEqual(store.open('user-b').read().value?.project?.notes?.['market.profile'],'Market hypothesis');
+});

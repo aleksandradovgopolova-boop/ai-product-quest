@@ -35,3 +35,18 @@
 @media(max-width:620px){.scope-lab-scene{grid-template-columns:1fr;gap:12px}.scope-art{max-height:170px;object-position:60% 48%}}
 @media(prefers-reduced-motion:reduce){.scope-result{animation:none}}
 .nomotion .scope-result{animation:none}
+
+/* An optional reviewed work product, never a mission count or release score. */
+.market-profile-card{background:#30283a;min-width:0;border:0;border-radius:14px}
+.market-profile-card .project-item-content{min-width:0}
+.market-profile-card p{overflow-wrap:anywhere}
+.project-editor:has([data-project-note]) textarea{white-space:pre-wrap}
+.project-readiness{background:#292330;padding:16px 20px;border-radius:14px}
+.project-readiness summary{cursor:pointer;font-weight:700;color:#f4e3d2;min-height:32px}
+.project-readiness[open]>summary{margin-bottom:12px}
+.readiness-agenda{padding-left:22px;display:grid;gap:15px}
+.readiness-check h3{font-size:16px;margin:0 0 5px}
+.readiness-check p{margin:5px 0;line-height:1.5}
+.readiness-check strong{color:#f3c986}
+.readiness-material{white-space:normal;text-align:left;min-height:44px}
+@media(max-width:540px){.project-readiness{padding:14px}.market-profile-card .primary,.market-profile-card .secondary{min-height:44px}}

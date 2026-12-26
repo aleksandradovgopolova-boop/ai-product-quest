@@ -59,3 +59,31 @@ test('strict validation rejects formats the legacy loader would otherwise lose',
  assert.equal(validateProjectRecord({v:1,name:'ok',notes:{},extra:'metadata'}),false);
  assert.equal(validateProjectRecord({v:1,name:'ok',notes:[]}),false);
 });
+
+test('Market artifact is independently editable, bounded on new writes, same v1 key and no mission reward',async()=>{
+ const {MARKET_PROFILE_ID:id,marketProfile}=await import('../dist/market-profile.js');
+ const {renderMarketScene}=await import('../dist/market-scene.js');
+ const p=initialProject(),state=initial(),before=JSON.stringify(state);
+ const text='Buyer: clinics\nEvidence: unknown\n````';
+ assert.ok(canEdit(p,[],id));assert.equal(setNote(p,[],id,'  '),p);
+ const next=setNote(p,[],id,text);
+ assert.equal(next.v,1);assert.equal(next.notes[id],text);assert.equal(noteCount(next),1);
+ assert.equal(availableNotes(next,[],missions).length,0);assert.equal(JSON.stringify(state),before);
+ assert.ok(validateProjectRecord(next));assert.deepEqual(loadProject(JSON.stringify(next)),next);
+ assert.equal(setNote(p,[],id,'x'.repeat(MAX_NOTE+1)).notes[id].length,MAX_NOTE);
+ assert.deepEqual(removeNote(next,id),p);
+ for(const locale of ['ru','en']){
+  const page=renderProject({p:next,missions,completed:[],locale,chapters,chapterFor});
+  const scene=renderMarketScene({locale,project:next});
+  const editor=renderProjectEditor({p:next,mission:marketProfile,draft:text,locale});
+  for(const html of [page,scene])assert.match(html,/data-action="projectEdit" data-value="market.profile"/);
+  assert.match(editor,/Buyer: clinics/);assert.match(editor,/placeholder="/);
+  for(const report of [exportProject(next,missions,locale),exportAgentBrief(next,missions,locale)]){
+   assert.ok(report.includes(marketProfile[locale].card));assert.match(report,/`````text/);assert.doesNotMatch(report,/Archived artifacts|Архив материалов/);
+  }
+ }
+});
+test('historical market.profile text stays lossless until explicitly edited',()=>{
+ const p={v:1,name:'',notes:{'market.profile':' '+ 'x'.repeat(MAX_NOTE+10)+' '}};
+ assert.ok(validateProjectRecord(p));assert.deepEqual(loadProject(JSON.stringify(p)),p);
+});
