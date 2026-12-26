@@ -18,7 +18,7 @@ import {chapterFor,chapterMissions,chapterStatus,activeChapter,chapters} from '.
 test('chapter unlocking and v0.2 completed progress preserved',()=>{let s=initial();assert.equal(chapterStatus(missions,s,'garden'),'open');assert.equal(chapterStatus(missions,s,'design'),'locked');for(let i=0;i<3;i++)s=complete(s);s=load(JSON.stringify(s));assert.equal(s.xp,30);assert.equal(chapterStatus(missions,s,'garden'),'done');assert.equal(chapterStatus(missions,s,'design'),'open');assert.equal(activeChapter(missions,s).id,'design');assert.equal(activeMission(s).id,'design.user-flow');assert.equal(finished(s),false);for(let i=0;i<3;i++)s=complete(s);assert.equal(chapterStatus(missions,s,'design'),'done');assert.equal(s.xp,60)});
 test('each stable mission belongs to exactly one chapter',()=>{assert.equal(new Set(missions.map(m=>m.id)).size,18);for(const m of missions)assert.ok(chapterFor(m));for(const c of chapters)assert.equal(chapterMissions(missions,c).length,3)});
 
-import {locations,locationName} from '../dist/locations.js';
+import {locations,locationName,locationBriefs} from '../dist/locations.js';
 import {runCandidate,fixtures,candidateB} from '../dist/code-lab.js';
 test('all eight map labels are localized and chapter titles use the same source',()=>{assert.equal(locations.length,8);assert.equal(new Set(locations.map(l=>l.id)).size,8);for(const l of locations){assert.match(l.ru,/[А-Яа-яЁё]/);assert.doesNotMatch(l.ru,/[A-Za-z]/);assert.match(l.en,/[A-Za-z]/);assert.doesNotMatch(l.en,/[А-Яа-яЁё]/);assert.equal(locationName(l.id,'ru'),l.ru)}for(const c of chapters)for(const lang of ['ru','en'])assert.equal(c[lang].title,locationName(c.id,lang))});
 test('v0.3 completion unlocks engineering without resetting XP or mastery',()=>{let s=initial();for(let i=0;i<6;i++)s=complete(s);s=recall(s,missions[0].id,true);s=load(JSON.stringify(s));assert.equal(s.xp,60);assert.equal(s.completedIds.length,6);assert.deepEqual(s.masteredIds,[missions[0].id]);assert.equal(chapterStatus(missions,s,'engineering'),'open');assert.equal(activeMission(s).id,'engineering.architecture');assert.equal(activeChapter(missions,s).id,'engineering');assert.equal(finished(s),false)});
@@ -27,7 +27,7 @@ test('code lab executes four fixtures: A fails rate error, B passes all',()=>{co
 
 import {voice, generalVoice, missionVoice} from '../dist/zoe-voice.js';
 test('every mission has distinct step-specific companion lines and bilingual feedback/reward',()=>{assert.deepEqual(Object.keys(voice).sort(),missions.map(m=>m.id).sort());for(const m of missions){const v=voice[m.id];assert.equal(v.prompts.length,m.questions.length);for(const lang of ['ru','en']){const prompts=m.questions.map((_,i)=>missionVoice(m.id,i,null)[lang]);const wins=m.questions.map((_,i)=>missionVoice(m.id,i,'correct')[lang]);assert.equal(new Set(prompts).size,3);assert.equal(new Set(wins).size,3);assert.ok(v.done[lang]);assert.ok(v.retry[lang]);assert.ok(prompts.every(Boolean));assert.ok(wins.every(Boolean))}}for(const v of Object.values(generalVoice))assert.ok(v.ru&&v.en)});
-test('location phases retain educational meaning in both languages',()=>{for(const l of locations){assert.ok(l.phase.ru&&l.phase.en);assert.match(l.phase.ru,/[А-Яа-яЁё]/);assert.match(l.phase.en,/[A-Za-z]/)}});
+test('location phases retain educational meaning in both languages',()=>{for(const l of locations){assert.ok(l.phase.ru&&l.phase.en);assert.match(l.phase.ru,/[А-Яа-яЁё]/);assert.match(l.phase.en,/[A-Za-z]/);assert.ok(locationBriefs[l.id]?.ru&&locationBriefs[l.id]?.en)}});
 
 import {story,beginStory,previousStory,nextStory,replayStory,endStory} from '../dist/story.js';
 test('new session starts title screen; all prologue beats survive reload and are bilingual',()=>{let s=load(null);assert.equal(s.view,'cover');assert.deepEqual(load(JSON.stringify(s)),s);s=beginStory(s);assert.equal(s.view,'prologue');for(let i=0;i<story.length;i++){assert.equal(s.storyStep,i);assert.ok(story[i].line.ru&&story[i].line.en);assert.deepEqual(load(JSON.stringify(s)),s);s=nextStory(s)}assert.equal(s.storyStep,story.length-1);s=endStory(s);assert.equal(s.storySeen,true);assert.equal(s.view,'world');assert.equal(s.xp,0)});
@@ -40,3 +40,15 @@ test('camera prologue introduces Zoe first and keeps the interaction on the cart
 test('title screen and previous dialogue are reversible without affecting learning',()=>{const initialCover=initial();let s=beginStory(initialCover);assert.equal(s.view,'prologue');assert.deepEqual(previousStory(s),s);s=nextStory(s);assert.equal(s.storyStep,1);assert.equal(previousStory(s).storyStep,0);assert.equal(s.xp,0);assert.deepEqual(beginStory(s),s)});
 
 test('optional Market has a restorable view but never gates or awards campaign progress',()=>{const saved={...initial(),view:'market',storySeen:true};const restored=load(JSON.stringify(saved));assert.equal(restored.view,'market');assert.equal(restored.xp,0);assert.deepEqual(restored.completedIds,[]);assert.equal(chapterStatus(missions,restored,'market'),'open');assert.equal(activeChapter(missions,restored).id,'garden');assert.equal(missions.length,18)});
+
+test('first mission checkout evidence is explicitly fictional and supports the unchanged observed-problem decision',async()=>{
+ const {renderOrderTrace}=await import('../dist/first-questions.js');
+ for(const locale of ['ru','en']){
+  const html=renderOrderTrace(locale);
+  assert.equal((html.match(/data-outcome="closed"/g)||[]).length,3);
+  assert.equal((html.match(/data-outcome="confirmed"/g)||[]).length,1);
+  assert.ok(html.includes(locale==='ru'?'Учебные данные':'Fictional data'));
+ }
+ assert.equal(missions[0].questions[0].id,'observe-problem');
+ assert.equal(missions[0].questions[0].correct,1);
+});

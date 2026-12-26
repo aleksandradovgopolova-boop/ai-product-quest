@@ -113,3 +113,21 @@
 .market-sizing-step>.primary{justify-self:end}
 @media(max-width:760px){.market-stage{grid-template-columns:1fr;gap:10px}.market-environment{max-height:clamp(118px,24vh,190px);object-position:center 49%}}
 @media(max-width:420px){.market-sizing-estimate{grid-template-columns:1fr;gap:3px}.market-sizing-estimate dd{text-align:left;margin-bottom:8px}.market-sizing-step>.primary{justify-self:stretch}}
+
+/* Landmark identity stays visible at every progress state. Small status seals
+   sit inside each existing hit area; artwork and map anchors are unchanged. */
+.worldgrid .node-icon{position:relative;border-radius:12px;box-shadow:0 3px 8px #160f1c88}
+.worldgrid .node-glyph{line-height:1;font-size:20px}
+.worldgrid .node.locked .node-icon{background:#292432e8;color:#bcaebe;opacity:1}
+.worldgrid .node-label{border-radius:5px;background:#211a29e8}
+.worldgrid .node.open:not([data-current=true]) .node-icon{animation:none}
+.worldgrid .node[data-current=true] .node-icon{box-shadow:0 0 0 3px #efc68755,0 4px 0 #79513a}
+.worldgrid .node[data-current=true] .node-label{font-weight:800}
+.worldgrid .node[data-value=hub] .node-icon{background:#392c42;color:#efd9c7}
+.worldgrid .node[data-value=hub] .node-label{background:#211a29e8;color:#f2e3d5}
+.worldgrid .node-badge{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;font-size:12px;line-height:1;box-shadow:0 1px 4px #17101d99}
+.worldgrid .node-check{background:#c0ddcd;color:#203c32}
+.worldgrid .node-lock{background:#211a29;color:#e2d1d9}
+.worldgrid .node-lock .lock-shape{width:8px;height:7px;border-width:1px;margin-top:3px}
+.worldgrid .node-lock .lock-shape:before{left:1px;right:1px;top:-5px;height:5px;border-width:1px}
+@media(max-width:720px){.worldgrid .node-glyph{font-size:17px}.worldgrid .node-badge{width:15px;height:15px;font-size:10px;right:-2px;bottom:-2px}}
