@@ -188,3 +188,22 @@ test('expired remembered token with failed removal remains recoverable after sto
  f.values.set(key,JSON.stringify({v:1,owner:'old',refresh_token:'expired'}));f.respond(null,401);
  assert.equal((await a.restore()).status,'auth_required');assert.equal(a.canForgetRestore,false);assert.equal(f.values.has(key),false);
 });
+
+test('explicit account export includes only owned persisted profile and selected game, with no token or extra row fields',async()=>{
+ const f=fixture(),a=f.create();f.respond(session());await a.verifyOtp(user.email,'123456');
+ f.respond([{user_id:user.id,display_name:'Ada',locale:'ru',provider_token:'not-exported'}]);
+ f.respond([{...row,extra:'not-exported'}]);
+ const result=await a.readAccountExport('buildworld');
+ assert.deepEqual(result.data,{format:'zoe-zero-account-export',version:1,account:user,gameId:'buildworld',profile:{display_name:'Ada',locale:'ru'},save:{revision:1,campaign:row.campaign,project:row.project}});
+ assert.equal(f.calls.length,3);assert.ok(f.calls.slice(1).every(c=>c.options.method==='GET'));assert.match(f.calls[2].url,/game_id=eq.buildworld/);
+ assert.equal(f.values.size,0);
+});
+test('account export refuses wrong owner, wrong game, network failure and no session; missing rows are explicit',async()=>{
+ const f=fixture(),a=f.create();assert.equal((await a.readAccountExport('buildworld')).status,'auth_required');assert.equal(f.calls.length,0);
+ f.respond(session());await a.verifyOtp(user.email,'123456');
+ f.respond([{user_id:'other',display_name:'Foreign',locale:'en'}]);assert.equal((await a.readAccountExport('buildworld')).ok,false);
+ f.respond([]);f.respond([{...row,game_id:'other'}]);assert.equal((await a.readAccountExport('buildworld')).ok,false);
+ f.respond([]);f.handlers.push(()=>{throw Error('offline')});assert.equal((await a.readAccountExport('buildworld')).data,null);
+ f.respond([]);f.respond([]);const empty=await a.readAccountExport('buildworld');assert.equal(empty.ok,true);assert.equal(empty.data.profile,null);assert.equal(empty.data.save,null);
+ assert.equal((await a.readAccountExport('BAD')).status,'invalid');
+});

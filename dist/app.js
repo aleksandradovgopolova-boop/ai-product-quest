@@ -174,7 +174,7 @@ async function exportPilot(kind){const sessionDraft=pilotDraft;const report=crea
 app.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action,v=b.dataset.value;if(a==='dismiss'&&b.classList.contains('modalback')&&e.target!==b)return;switch(a){
 case'accountOpen':modal='account';accountMessage='';break;
 case'accountReturnProject':if(modal!=='account'||accountBusy||accountPhase==='choose')return;navigate('project');return;
-case'accountArchiveAsk':case'accountArchiveCancel':case'accountArchiveConfirm':case'accountArchivedBackup':case'accountCloudBackup':case'accountGoogle':case'accountGithub':case'accountRestore':case'accountForgetRestore':case'accountLeavePending':case'accountUseCloudAsk':case'accountUseCloudCancel':case'accountUseCloudConfirm':case'accountLoad':case'accountImport':case'accountFresh':case'accountProfile':case'accountLogout':case'accountDiscardAsk':case'accountDiscardCancel':case'accountDiscardConfirm':case'accountSync':void accountAction(a);return;
+case'accountDataExport':case'accountArchiveAsk':case'accountArchiveCancel':case'accountArchiveConfirm':case'accountArchivedBackup':case'accountCloudBackup':case'accountGoogle':case'accountGithub':case'accountRestore':case'accountForgetRestore':case'accountLeavePending':case'accountUseCloudAsk':case'accountUseCloudCancel':case'accountUseCloudConfirm':case'accountLoad':case'accountImport':case'accountFresh':case'accountProfile':case'accountLogout':case'accountDiscardAsk':case'accountDiscardCancel':case'accountDiscardConfirm':case'accountSync':void accountAction(a);return;
 case'accountRawBackup':{const owner=account.session()?.user.id;if(modal!=='account'||accountBusy||!owner||owner!==recoveryOwner)return;const result=drafts.open(owner).read();if(!result.ok&&typeof result.raw==='string'){const url=URL.createObjectURL(new Blob([result.raw],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='zoe-zero-account-draft-recovery.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}else{recoveryOwner=null;accountMessage=L('Локальная копия изменилась. Повтори подключение.','The local copy changed. Retry connection.');render()}return}
 case'storageBackup':backup();return;
 case'legacyCampaignBackup':exportLegacyCampaign();return;
@@ -297,6 +297,15 @@ async function accountAction(action){if(accountBusy)return;if(accountPhase!=='ch
   else accountMessage=r.status==='conflict'?L('Вход изменился в другой вкладке. Повтори подключение.','Sign-in changed in another tab. Retry connection.'):failure(r);
  }
  if(action==='accountLoad'&&!accountActive)await loadAccount();
+ if(action==='accountDataExport'){
+  const owner=account.session()?.user.id;
+  if(modal!=='account'||!owner||!['active','error'].includes(accountPhase)||(accountActive&&owner!==accountOwner?.user.id))return;
+  const r=await account.readAccountExport(game.id);
+  if(!r.ok||account.session()?.user.id!==owner||r.data?.account.id!==owner||r.data?.gameId!==game.id||(accountActive&&accountOwner?.user.id!==owner)){accountMessage=L('Не удалось получить данные аккаунта. Попробуй снова.','Could not retrieve account data. Please retry.');return}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='zoe-zero-account-export.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  accountMessage=L('Облачный экспорт подготовлен. Локальные черновики в него не включены.','Cloud export prepared. Local drafts are not included.');return;
+ }
  if(action==='accountArchivedBackup'&&modal==='account'){
   const owner=account.session()?.user.id;if(!owner)return;
   const r=drafts.open(owner).readArchive();
