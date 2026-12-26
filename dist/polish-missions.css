@@ -217,3 +217,17 @@ body[data-view=duet] .layout{max-width:1120px}
 .simulation-guard{font-size:.8rem;margin:0;color:#b4dbcb}
 .simulation-guard.bad{color:#ffb1a8}
 @media(max-width:390px){.simulation-metrics{gap:5px}.simulation-metrics b{font-size:1rem}}
+
+/* A readable in-world evidence object instead of a tutorial paragraph. */
+.order-trace{background:#1d1927;border-radius:12px;padding:12px 14px;color:#f5e9e1;min-width:0}
+.order-trace-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.order-trace-head h2{margin:0;font-size:15px;letter-spacing:.005em}
+.order-trace-head span{font-size:11px;color:#cab9c7}
+.order-trace table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;table-layout:auto}
+.order-trace th,.order-trace td{padding:5px 3px}
+.order-trace thead th{font-size:11px;color:#cbbbc9;font-weight:600}
+.order-trace tbody tr+tr{border-top:1px solid #ffffff12}
+.order-trace tbody th{font-family:ui-monospace,monospace;font-weight:600;color:#e3c89e}
+.order-trace td[data-outcome=closed]{color:#f1bdaf}
+.order-trace td[data-outcome=confirmed]{color:#b9dbc8}
+@media(max-width:420px){.order-trace{padding:9px 10px}.order-trace table{font-size:12px}.order-trace thead th{font-size:10px}}

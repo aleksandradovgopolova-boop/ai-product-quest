@@ -41,3 +41,22 @@ The gate opens after Workshop. Three missions: prioritize test risks; recreate a
 
 ## 0.9.0 — earned moments
 Discovery: stop and look; design: high-five for shared scope; engineering: checked changes before promises; quality: catching a price race before real orders. Two distinct character lines per chapter, unlocked solely by completed mission IDs. Optional Base album preserves the lines; no further rewards on revisiting. Existing high-five still illustrates the earned milestone; animations are limited authored poses. Zero's banter changes with active chapter and supports retries. No mockery of mistakes, streak pressure or paywalled progression.
+
+
+## v0.30.12 — reference research and first scene pass (2026-12-26)
+The user requested an original map, story and mission design pass inspired by the games below. Reference their broad design techniques, not stories, characters, visual assets, puzzles, dialogue, layouts or soundtracks. The canonical waterfront illustration/coordinates, approved duo, 18 mission IDs and answers, 21-day suggested pace and learning state remain unchanged.
+
+| Reference | Transferable technique | ZOE & ZERO direction |
+|---|---|---|
+| [The Stanley Parable: Ultra Deluxe](https://www.stanleyparable.com/) | Playful tension between narrator and player | Zoe and Zero disagree about approach; player makes the call. Never punish exploration. |
+| [What Remains of Edith Finch](https://annapurnainteractive.com/games/what-remains-of-edith-finch) | Different interactive modes tell related stories | Each chapter has its own activity and evidence object, rather than one repeated quiz. |
+| [1000xRESIST](https://www.fellowtraveller.games/games/1000xresist/) | Perspectives reinterpret the same event | Revisit one problem as shopper, product owner, engineer and QA; challenge earlier assumptions. |
+| [Outer Wilds](https://www.mobiusdigitalgames.com/outer-wilds.html) | Curiosity and contextual discovery | Evidence journal links observations, hypotheses and later checks; never reset or gate on a timer. |
+| [The Witness](https://apps.apple.com/us/mac/story/id1460709795) | Learn rules through observation | Let learners inspect concrete traces and puzzles before explaining principles. |
+| [Dispatch](https://www.pm-studios.com/games/dispatch) | Team choices and narrative consequences | Agent-task allocation using real constraints, then compare simulated outcomes; existing task dispatcher is the starting point. |
+| [GRIS](https://nomada.studio/gris-game/) | Visual and emotional progression | Landmarks visibly change when chapters complete; restrained lighting and animation, not an identical palette or world. |
+| [Cult of the Lamb](https://www.youtube.com/watch?v=Hcn8b2DZZmc) | Return to a persistent home between field activities | Base and project artifacts reflect completed work; no upkeep, pressure or borrowed cult themes. |
+| [Bright Lights of Svetlov](https://store.steampowered.com/app/1630920/Bright_Lights_of_Svetlov) | Environmental story and everyday objects | Preserve Zoe’s room continuity; meaningful optional objects reveal the duo’s personality. |
+| [Mixtape](https://www.annapurna.com/interactive/mixtape) | Varied coming-of-age vignettes and emotional rhythm | Short original interludes, a warm duo arc and original sound design; no protected music. |
+
+First slice: eight landmark-specific story briefs, distinct waypoint identities even when locked or complete, and an original four-session fictional checkout trace for the first mission. The shop owner and interviewed shopper are distinct unnamed roles, not the same character. The player sees evidence before choosing what is known; a testable cause is still not established. Existing tests/answer IDs are preserved. Next: design the visual restoration of each landmark and a reusable linked evidence journal; develop actual interaction types for interview, prototyping, agent dispatch and QA in vertical slices. Audit at actual rendered sizes before final art approval.
