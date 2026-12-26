@@ -57,3 +57,34 @@
 .practice-challenges .scope-entry button{min-height:44px}
 .market-sizing-entry{margin:0}
 @media(max-width:650px){.practice-challenges{grid-template-columns:1fr;gap:8px}.practice-challenges .scope-entry{align-items:center}}
+
+/* Compact practice station: no dashboard of competing giant cards. */
+.practice-challenges{display:grid;grid-template-columns:1fr;gap:7px}
+.practice-challenges .scope-entry{padding:12px 16px;align-items:center;min-height:74px;border-radius:12px}
+.practice-challenges .scope-entry>div{gap:3px}
+.practice-challenges .scope-entry p{margin:0}
+.practice-challenges .scope-entry button{min-width:90px}
+.agent-work-order{background:#2d2635;border-radius:14px;padding:16px 20px;min-width:0}
+.agent-work-order summary{cursor:pointer;font-weight:700;color:#f4e3d2;min-height:32px}
+.agent-work-order label{display:block;font-weight:650;margin:8px 0 5px;line-height:1.4}
+.agent-work-order select{display:block;width:100%;max-width:100%;min-height:44px;background:#211b2b;color:#f4e3d2;border:1px solid #786278;border-radius:9px;padding:8px 12px;font:inherit}
+.agent-work-order p{overflow-wrap:anywhere}
+.agent-work-order button{min-height:44px}
+@media(max-width:480px){.practice-challenges .scope-entry{padding:12px}.agent-work-order{padding:14px}}
+.practice-challenges h2,.recall-section h2{font-size:18px;margin:0 0 4px;color:#f8e8d6}
+.recall-section{display:grid;gap:10px}
+
+/* The plan itself reads as three waves, not a list of form fields. */
+.dispatch-lab{display:grid;gap:12px}
+.dispatch-tasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dispatch-task{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;min-width:0;white-space:normal}
+.dispatch-task[aria-pressed=true]{background:#514037;color:#ffe0a7;box-shadow:inset 3px 0 #eec981}
+.dispatch-task small,.dispatch-slot small{color:#e4bf88}
+.dispatch-waves{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.dispatch-wave{min-width:0;background:#211c2a;border-radius:10px;padding:8px}
+.dispatch-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dispatch-lanes>small{grid-column:1/-1;color:#d8be98}
+.dispatch-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;width:100%;min-height:48px;white-space:normal}
+.dispatch-slot:disabled{opacity:.78}
+.work-order-preview{margin:12px 0;padding:12px;background:#211c2a;border-radius:10px}
+@media(max-width:540px){.dispatch-tasks{grid-template-columns:1fr}}
