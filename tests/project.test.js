@@ -87,3 +87,26 @@ test('historical market.profile text stays lossless until explicitly edited',()=
  const p={v:1,name:'',notes:{'market.profile':' '+ 'x'.repeat(MAX_NOTE+10)+' '}};
  assert.ok(validateProjectRecord(p));assert.deepEqual(loadProject(JSON.stringify(p)),p);
 });
+
+test('session editor buffers are distinguished from saved artifacts without mutation',async()=>{
+ const {pendingProjectEdits}=await import('../dist/project.js');
+ const p={v:1,name:'Saved',notes:{'market.profile':'Research'}};
+ const cache=new Map([['market.profile','Research'],['design.prototype','  ']]);
+ assert.deepEqual(pendingProjectEdits(p,'Saved',cache),{name:false,notes:[],any:false});
+ cache.set('market.profile','');cache.set('design.prototype','New idea');
+ assert.deepEqual(pendingProjectEdits(p,'New name',cache),{name:true,notes:['market.profile','design.prototype'],any:true});
+ assert.equal(p.notes['market.profile'],'Research');assert.equal(cache.size,2);
+});
+
+test('project renders only pending editor links in both languages without including unsaved text in exports',()=>{
+ const p=setNote(initialProject(),[id],id,'Persisted draft');
+ for(const locale of ['ru','en']){
+  const common={p,missions,completed:[id],locale,chapters,chapterFor};
+  assert.doesNotMatch(renderProject(common),/project-pending-row/);
+  const page=renderProject({...common,pending:{name:true,notes:[id,'market.profile']}});
+  assert.match(page,/project-pending-row/);
+  assert.match(page,new RegExp('data-action="projectDiscardEdit" data-value="'+id+'"'));
+  assert.match(page,/data-action="projectDiscardEdit" data-value="market.profile"/);
+  assert.match(page,/data-action="projectDiscardName"/);
+ }
+});

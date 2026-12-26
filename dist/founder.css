@@ -88,3 +88,8 @@
 .dispatch-slot:disabled{opacity:.78}
 .work-order-preview{margin:12px 0;padding:12px;background:#211c2a;border-radius:10px}
 @media(max-width:540px){.dispatch-tasks{grid-template-columns:1fr}}
+.project-pending{padding:16px 20px;border-radius:14px;background:#362c34}
+.project-pending h2{font-size:18px;margin:0 0 8px;color:#f7d6a0}
+.project-pending-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 0}
+.project-pending-row span{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+.project-pending-row button,.chapter-transition [data-action=chapterCelebrate]{min-height:44px}

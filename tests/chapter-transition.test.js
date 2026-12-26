@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chapters} from '../dist/chapters.js';
-import {chapterTransitions,chapterTransition,renderChapterTransition} from '../dist/chapter-transition.js';
+import {chapterTransitions,chapterHighFives,chapterTransition,renderChapterTransition} from '../dist/chapter-transition.js';
 
 test('every implemented chapter has an ordered story handoff, with no future chapter beyond launch',()=>{
  assert.deepEqual(Object.keys(chapterTransitions),chapters.map(c=>c.id));
@@ -34,4 +34,35 @@ test('handoff renders one immediate, non-gated continue action with localized ch
   if(chapter.id==='launch')assert.ok(html.includes(locale==='ru'?'На карту':'Back to map'));
  }
  assert.equal(renderChapterTransition({chapterId:'hub',locale:'ru'}),'');
+});
+
+
+test('optional high-five is a distinct localized joint celebration for every completed chapter',()=>{
+ assert.deepEqual(Object.keys(chapterHighFives),chapters.map(c=>c.id));
+ assert.ok(Object.isFrozen(chapterHighFives));
+ for(const chapter of chapters){
+  const bonus=chapterHighFives[chapter.id];
+  assert.ok(Object.isFrozen(bonus));
+  for(const locale of ['ru','en']){
+   const initial=renderChapterTransition({chapterId:chapter.id,locale});
+   const celebrated=renderChapterTransition({chapterId:chapter.id,locale,celebrated:true});
+   for(const actor of ['zoe','zero']){
+    assert.notEqual(bonus[actor][locale],chapterTransition(chapter.id)[actor][locale]);
+    assert.match(bonus[actor][locale],locale==='ru'?/[А-Яа-яЁё]/:/[A-Za-z]/);
+    assert.ok(Object.isFrozen(bonus[actor]));
+   }
+   assert.equal((initial.match(/data-action="chapterCelebrate"/g)||[]).length,1);
+   assert.match(initial,locale==='ru'?/Дай пять!<\/button>/:/High five!<\/button>/);
+   assert.doesNotMatch(celebrated,/data-action="chapterCelebrate"/);
+   assert.match(celebrated,/tabindex="-1" data-chapter-highfive-result role="group"/);
+   assert.equal((celebrated.match(/class="chapter-transition-line /g)||[]).length,2);
+   for(const html of [initial,celebrated]){
+    assert.equal((html.match(/data-action="chapterContinue"/g)||[]).length,1);
+    assert.doesNotMatch(html,/\bdisabled\b|localStorage|setTimeout|\bXP\b/);
+   }
+   // No hidden module state: re-rendering an uncelebrated visit offers the same action.
+   assert.equal(renderChapterTransition({chapterId:chapter.id,locale}),initial);
+  }
+ }
+ assert.equal(renderChapterTransition({chapterId:'__proto__',celebrated:true}),'');
 });

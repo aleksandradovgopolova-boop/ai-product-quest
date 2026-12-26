@@ -53,6 +53,12 @@ export function setNote(p,completed,id,text){
  return {...p,notes:{...p.notes,[id]:body}}
 }
 export function removeNote(p,id){if((id!==MARKET_PROFILE_ID&&!Object.hasOwn(prompts,id))||!Object.hasOwn(p.notes,id))return p;const notes={...p.notes};delete notes[id];return {...p,notes}}
+// Uncommitted editor buffers are session-only, not part of a saved snapshot.
+export function pendingProjectEdits(project,nameDraft,noteDrafts){
+ const name=typeof nameDraft==='string'&&nameDraft!==project.name;
+ const notes=[...noteDrafts].filter(([id,text])=>typeof text==='string'&&text!==(project.notes[id]??'')&&(text.trim()||Object.hasOwn(project.notes,id))).map(([id])=>id);
+ return {name,notes,any:name||notes.length>0};
+}
 export const noteCount=p=>Object.keys(p.notes).length;
 export const availableNotes=(p,completed,missions)=>missions.filter(m=>canEdit(p,completed,m.id));
 // Human text is exported inside a fence longer than any backtick run; it never becomes executable Markdown.

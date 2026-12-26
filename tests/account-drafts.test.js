@@ -141,3 +141,35 @@ test('pending account snapshots retain optional market artifact under existing o
  assert.deepEqual(store.open(owner).read().value,value);
  assert.notEqual(store.open('user-b').read().value?.project?.notes?.['market.profile'],'Market hypothesis');
 });
+
+test('malformed or future owner-scoped raw drafts can be exported byte-for-byte without unlocking writes',()=>{
+ const f=fixture(),d=f.store().open(owner);d.read();d.save(pending());
+ const key=f.key(),valid=JSON.parse(f.values.get(key)),writes=f.writes(),clears=f.clears();
+ for(const [raw,status] of [
+  ['  { malformed text\n','invalid'],
+  [JSON.stringify({...valid,v:42},null,2),'unsupported'],
+  [JSON.stringify({...valid,campaign:{v:99}}),'invalid']
+ ]){
+  f.values.set(key,raw);
+  assert.deepEqual(d.read(),{ok:false,status,value:null,canWrite:false,raw});
+  assert.equal(d.save(pending(8)).status,'blocked');
+  assert.equal(d.clear().status,'blocked');
+  assert.equal(f.values.get(key),raw);
+  for(const other of [f.store().open('user-b'),f.store({gameId:'dex'}).open(owner),f.store({namespace:'another-backend'}).open(owner)]){
+   const read=other.read();assert.equal(read.status,'missing');assert.equal(Object.hasOwn(read,'raw'),false);
+  }
+ }
+ assert.equal(f.writes(),writes);assert.equal(f.clears(),clears);
+});
+
+test('recovery raw value is withheld for explicit foreign scope, unavailable storage, and non-string results',()=>{
+ const f=fixture(),d=f.store().open(owner);d.read();d.save(pending());
+ const key=f.key(),valid=JSON.parse(f.values.get(key));
+ for(const raw of [JSON.stringify({...valid,ownerId:'other'}),JSON.stringify({...valid,gameId:'dex'}),JSON.stringify({...valid,v:2,namespace:'another-backend'}),JSON.stringify({...valid,v:null,ownerId:'other'}),{bad:true}]){
+  f.values.set(key,raw);const read=d.read();
+  assert.equal(read.ok,false);assert.equal(read.canWrite,false);assert.equal(Object.hasOwn(read,'raw'),false);
+  assert.equal(d.clear().status,'blocked');assert.equal(f.values.get(key),raw);
+ }
+ f.deny(true);assert.equal(Object.hasOwn(d.read(),'raw'),false);
+ f.deny(false);f.values.set(key,JSON.stringify(valid));assert.equal(Object.hasOwn(d.read(),'raw'),false);
+});
