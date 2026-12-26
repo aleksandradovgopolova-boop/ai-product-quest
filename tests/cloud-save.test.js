@@ -115,3 +115,32 @@ test('non-remembered account keeps pending only in memory, first save is bound t
  const {store,attach}=localFixture();const f=setup();attach(f.cloud,null,'user-a',false);f.cloud.enqueue(campaign(1),project(1));assert.equal(f.cloud.durable,false);
  assert.equal(store.open('user-a').read().status,'missing');await tick();success(f.calls[0],1,'user-b');await tick();assert.equal(f.cloud.status,'invalid');
 });
+
+test('confirmed cloud adoption validates before clearing and keeps the same attachment',async()=>{
+ const {store,attach}=localFixture();let f=setup();attach(f.cloud,row(4,1));f.cloud.enqueue(campaign(2),project(2));f.cloud.detach();
+ f=setup();attach(f.cloud,row(5,8));assert.equal(f.cloud.status,'conflict');
+ const original=store.open('user-a').read().value;
+ for(const [bad,owner] of [[row(6,9,'user-b'),'user-a'],[row(6,9),'user-b'],[row(4,9),'user-a'],[{...row(6,9),game_id:'other'},'user-a'],[{...row(6,9),campaign:{v:99}},'user-a'],[row(2147483648,9),'user-a'],[null,'user-a']]){
+  assert.equal(f.cloud.adoptRemote(bad,owner),null);
+  assert.deepEqual(store.open('user-a').read().value,original);
+  assert.equal(f.cloud.dirty,true);
+ }
+ const remote=row(6,9),snap=f.cloud.adoptRemote(remote,'user-a');
+ assert.deepEqual(snap,{campaign:campaign(9),project:project(9)});
+ assert.equal(f.cloud.status,'clean');assert.equal(f.cloud.revision,6);assert.equal(f.cloud.dirty,false);
+ assert.equal(store.open('user-a').read().status,'missing');
+ f.cloud.enqueue(snap.campaign,snap.project);await tick();assert.equal(f.calls.length,0);
+ f.cloud.enqueue(campaign(10),project(10));await tick();assert.equal(f.calls[0].input.expectedRevision,6);
+ success(f.calls[0]);await tick();assert.equal(f.cloud.revision,7);
+});
+test('confirmed cloud adoption refuses a changed local draft and does not adopt outside conflict',async()=>{
+ const {store,attach}=localFixture();const a=setup();attach(a.cloud,row(4,1));
+ assert.equal(a.cloud.adoptRemote(row(5,8),'user-a'),null);
+ a.cloud.enqueue(campaign(2),project(2));a.cloud.detach();
+ const b=setup();attach(b.cloud,row(5,8));
+ const other=store.open('user-a');other.read();assert.equal(other.save({baseRevision:4,campaign:campaign(3),project:project(3)}).ok,true);
+ assert.equal(b.cloud.adoptRemote(row(6,9),'user-a'),null);
+ assert.equal(b.cloud.status,'conflict');assert.equal(b.cloud.dirty,true);
+ assert.equal(store.open('user-a').read().value.campaign.n,3);
+ await tick();assert.equal(b.calls.length,0);
+});

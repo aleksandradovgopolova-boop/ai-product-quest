@@ -3,7 +3,7 @@
 const record=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const fingerprint=value=>JSON.stringify(value,(_key,v)=>record(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const clone=value=>JSON.parse(JSON.stringify(value));
-const validRevision=value=>Number.isSafeInteger(value)&&value>=0;
+const validRevision=value=>Number.isSafeInteger(value)&&value>=0&&value<=2147483647;
 const isConflict=result=>result?.status===409||result?.status==='conflict'||result?.code==='40001'||result?.data?.code==='40001'||result?.error?.code==='40001';
 
 export function createCloudSave({client,gameId,validate=()=>true,decode=value=>value,onStatus=()=>{}}){
@@ -98,6 +98,20 @@ export function createCloudSave({client,gameId,validate=()=>true,decode=value=>v
   session.pending=null;session.localSaved=false;session.localIssue=null;
   notify();return true;
  }
+ // Adopt the freshly fetched cloud version only after explicit confirmation.
+ // Validate owner, game, revision and decoded payload before removing any draft.
+ // Keep the same attachment and storage baseline: a second read could otherwise
+ // silently pick up a different tab's draft after clearing our own.
+ function adoptRemote(row,ownerId){
+  const session=owned;
+  if(!session||session.status!=='conflict'||session.inflight||!ownerId||ownerId!==session.userId)return null;
+  const parsed=parseRow(row,ownerId);
+  if(!parsed||parsed.revision<session.revision)return null;
+  const data=clone(parsed.data);
+  if(!discardPending())return null;
+  session.revision=parsed.revision;session.baseline=parsed.key;session.pendingBase=parsed.revision;
+  setStatus(session,'clean');return data;
+ }
  function detach(){owned=null;notify()}
  function schedule(session){
   if(session.scheduled||session.inflight||owned!==session||['error','invalid','conflict'].includes(session.status))return;
@@ -169,5 +183,5 @@ export function createCloudSave({client,gameId,validate=()=>true,decode=value=>v
   while(ok&&owned===session&&session.pending&&session.status==='pending')ok=await drain(session,false);
   return ok&&owned===session&&!session.pending;
  }
- return {attach,detach,enqueue,flush,discardPending,get localIssue(){return localIssue()},get durable(){return durable()},get status(){return status()},get dirty(){return dirty()},get revision(){return revision()}};
+ return {attach,detach,enqueue,flush,discardPending,adoptRemote,get localIssue(){return localIssue()},get durable(){return durable()},get status(){return status()},get dirty(){return dirty()},get revision(){return revision()}};
 }
