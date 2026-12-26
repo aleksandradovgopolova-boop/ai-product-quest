@@ -177,3 +177,7 @@ Six optional chapter high-five exchanges, saved-vs-unsaved project editor recove
 ## Candidate update — v0.30.0 (2026-12-26)
 
 Finish the learning route with an optional replayable finale, actual completed and authored-draft counts, and a direct transition to My project. Explicitly distinguish learning progress from real product release. Only configured GitHub provider is offered; Google is not yet configured. Existing assertion suite updated in place, no separate test matrix or new dependencies/assets. Previous PR #27 CI run 51930121489 executed the existing browser harness successfully (2016 assertions). New candidate browser acceptance pending CI. No release merge/deployment or live SQL migration.
+
+## Candidate update — v0.30.1 (2026-12-26)
+
+Read-only cloud backup in account recovery, guarded by current owner/game/schema and a fresh read; no local or remote mutation. Correct discovery recall observation wording in RU/EN. Existing account UI assertions updated in place, no new suite or dependency. CI verification pending; real OAuth and recovery on an authenticated device remain unverified.
