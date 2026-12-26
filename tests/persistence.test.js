@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createPersistence} from '../dist/persistence.js';
+import {createPersistence,readLegacyCampaign} from '../dist/persistence.js';
 import {validateProjectRecord,loadProject} from '../dist/project.js';
 const key='save',value={v:1,n:3};
 const valid=record=>Number.isInteger(record.n);
@@ -55,4 +55,14 @@ test('project adapter protects noncanonical data and preserves archived notes',(
  const invalid={v:1,name:'name',notes:{old:{text:'cannot decode without loss'}}},f=fixture(JSON.stringify(invalid)),p=f.create({validate:validateProjectRecord,decode:loadProject});
  assert.equal(p.read().status,'invalid');assert.equal(p.save({v:1,name:'',notes:{}}).status,'blocked');assert.deepEqual(JSON.parse(f.values.get(key)),invalid);
  const project={v:1,name:'test',notes:{'retired.mission':' retained verbatim '}};f.values.set(key,JSON.stringify(project));const r=p.read();assert.deepEqual(r.value,project);assert.equal(p.save({...r.value,name:'changed'}).status,'saved');assert.equal(JSON.parse(f.values.get(key)).notes['retired.mission'],' retained verbatim ');
+});
+
+test('legacy event-log backup preserves exact strings and reads only fixed campaign keys',()=>{
+ const originals={'ai-product-quest-campaign-v1':' {"eventLog":[]} ','ai-product-quest-flow-v1':'{bad','ai-product-quest-mission-v2':'','ai-product-quest-progress':'{"old":true}'};
+ const f=fixture();for(const [k,v] of Object.entries(originals))f.values.set(k,v);
+ f.values.set('buildworld.auth.refresh.v1.example','secret');f.values.set('buildworld.first-playable.v1','new');
+ const reads=[];const result=readLegacyCampaign({getItem:k=>{reads.push(k);return f.storage.getItem(k)}});
+ assert.deepEqual(result,{status:'found',records:originals});assert.deepEqual(reads,Object.keys(originals));assert.equal(f.writes(),0);
+ assert.deepEqual(readLegacyCampaign(fixture().storage),{status:'missing',records:{}});
+ assert.deepEqual(readLegacyCampaign({getItem(){throw Error('disabled')}}),{status:'unavailable',records:{}});
 });
