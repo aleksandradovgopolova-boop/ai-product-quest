@@ -148,3 +148,10 @@ Reproduced the screenshot issue in the list-mode CSS: ineffective inset on a nor
 - 111/111 Node tests pass. 30 registered assets, 2,764,762 bytes; 768,602 registered opening bytes unchanged. Existing fractional legacy Zero atlas warning. Motion CSS and manifest checks pass.
 - 1,392 PASS, 0 FAIL, DONE in isolated in-browser harness, six viewports × RU/EN. Fourth playground action, exclusive selected action and replay without XP changes covered; idea rig and chapter regression included.
 - Manual browser: Russian playground rendered, settings switched from reduced motion to full, new action selected and dialogue updated while XP stayed 110. Internal Asset Studio candidate inspected; neck and waist repair was present, but stiff symmetric legs and conspicuous segmented trouser silhouette keep it below art acceptance. No Zoe candidate in published runtime or new art/audio. No real-device FPS/audio mix or human user study.
+
+## Candidate update — v0.25.0 (2026-12-26)
+
+- 21 suggested days in three switchable weeks, 18 scored missions; optional first-day team drill and Market, day 14 review and day 21 project. No timer, mandatory calendar gate or extra scored XP.
+- Market opens from the map and route. Four bilingual scenarios with retry and feedback; no dedicated location illustration yet. Team drill has three scenarios. Scene state is transient, existing progress is preserved.
+- Observed: `npm run verify` passed, 200 tests passed, release boundary verified, 30 registered assets (2,764,762 bytes) and motion catalog verified. Pre-existing fractional Zero walk atlas warning remains.
+- Added browser QA assertions for route weeks, focus return, team and Market navigation, feedback and unchanged XP. Not executed: local Chromium launcher points to a missing binary. Desktop/mobile layout and marker geometry still need actual browser acceptance. No deployment, OAuth configuration or user testing in this iteration.

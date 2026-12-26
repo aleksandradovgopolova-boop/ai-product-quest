@@ -12,7 +12,7 @@ export function gameHud({locale,view,title,xp,context}){
 }
 export function gameDock({locale,view}){
  if(storyViews.includes(view))return '';
- const active=['world','mission','receipt','duet','briefing'].includes(view)?'world':view;
+ const active=['world','mission','receipt','duet','briefing','market'].includes(view)?'world':view;
  return `<nav class="nav game-dock inventory-dock" aria-label="${tr(locale,'Игровое меню','Game menu')}">${tabs.map(([id,ru,en,icon])=>`<button data-action="${id}" class="dock-item dock-${icon} ${id===active?'active':''}" ${id===active?'aria-current="page"':''} ${id==='gearOpen'?'aria-haspopup="dialog"':''} aria-label="${tr(locale,ru,en)}"><span class="dock-object" aria-hidden="true"></span><span class="dock-label">${tr(locale,ru,en)}</span></button>`).join('')}</nav>`;
 }
 export function gamePreferences({locale,sound,music,effects,nomotion}){
