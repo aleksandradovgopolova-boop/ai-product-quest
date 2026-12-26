@@ -13,3 +13,19 @@ export function renderIntroVisual({step=0, locale='ru', reducedMotion=false,play
     ${beat===0?'<div class="intro-lens" aria-hidden="true"><i></i><i></i><i></i><i></i><span>REC</span></div>':''}
   </div>`;
 }
+
+// Share a single in-flight decode across cover prewarming and intro renders.
+// A transient failure must not permanently disable the canonical scene.
+const openingAssets=['assets/intro-room.webp','assets/zoe-walk.webp','assets/zero-walk.webp'];
+export function createIntroAssetLoader(decode){
+ let pending=null,ready=false;
+ function warm(){
+  if(!pending)pending=Promise.allSettled(openingAssets.map(src=>Promise.resolve().then(()=>decode(src)))).then(results=>{
+   ready=results.every(result=>result.status==='fulfilled');
+   if(!ready)pending=null;
+   return ready;
+  });
+  return pending;
+ }
+ return {warm,get ready(){return ready}};
+}
