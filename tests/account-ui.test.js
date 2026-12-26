@@ -71,3 +71,15 @@ test('archive recovery requires both a readable cloud version and unreadable loc
   assert.match(renderAccount({...args,phase:'active',archivedDraft:true}),/accountArchivedBackup/);
  }
 });
+
+test('account export and pilot deletion guidance are localized, require live account, and never imply automatic deletion',()=>{
+ for(const locale of ['ru','en']){
+  const args={locale,configured:true,session:{user:{email:'me@example.com'}},phase:'active'};
+  assert.match(renderAccount(args),/data-action="accountDataExport"\s*>/);
+  assert.match(renderAccount({...args,phase:'error'}),/data-action="accountDataExport"\s*>/);
+  assert.match(renderAccount({...args,busy:true}),/data-action="accountDataExport" disabled/);
+  for(const patch of [{session:null},{expired:true},{configured:false},{phase:'choose'}])assert.doesNotMatch(renderAccount({...args,...patch}),/accountDataExport/);
+  assert.match(renderAccount(args),locale==='ru'?/пригласившему тебя модератору/:/moderator who invited you/);
+  assert.doesNotMatch(renderAccount(args),/data-action="accountDelete"/);
+ }
+});

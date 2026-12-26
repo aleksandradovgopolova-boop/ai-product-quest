@@ -281,6 +281,22 @@ export function createAccountClient({config=accountConfig,fetchImpl=globalThis.f
    if(!validGameId(gameId))return fail('invalid');const ready=await ensure();if(!ready.ok)return ready;
    return gameResult(await authorized(gamePath(gameId)),gameId);
   })},
+  // Explicit data portability: only the selected game's persisted server data.
+  // Profile and save are separate reads, not a transactional snapshot.
+  readAccountExport(gameId){return sequential(async()=>{
+   if(!validGameId(gameId))return fail('invalid');
+   const ready=await ensure();if(!ready.ok)return ready;
+   const owner=current.user.id;
+   const profile=profileResult(await authorized(profilePath()));
+   if(!profile.ok)return profile;
+   if(current?.user.id!==owner)return fail('auth_required');
+   const save=gameResult(await authorized(gamePath(gameId)),gameId);
+   if(!save.ok)return save;
+   if(current?.user.id!==owner)return fail('auth_required');
+   return good({format:'zoe-zero-account-export',version:1,account:{id:owner,email:current.user.email},gameId,
+    profile:profile.data===null?null:{display_name:profile.data.display_name,locale:profile.data.locale},
+    save:save.data===null?null:{revision:save.data.revision,campaign:save.data.campaign,project:save.data.project}});
+  })},
   saveGame({gameId,expectedRevision,campaign,project}={}){return sequential(async()=>{
    if(!validGameId(gameId)||!(Number.isSafeInteger(expectedRevision)&&expectedRevision>=0&&expectedRevision<2147483647)||!isRecord(campaign)||!isRecord(project))return fail('invalid');
    const ready=await ensure();if(!ready.ok)return ready;
